@@ -1,0 +1,43 @@
+DineFlow SANMI | Windows | 18/11/2026
+
+> dineflow-sanmi@0.1.0 env:check
+> node scripts/check-env.mjs
+
+DineFlow / SANMI - Environment check
+Platform: win32 x64
+
+Required to develop locally
+Node.js: OK v24.13.0
+npm: OK 11.6.2
+Git: OK git version 2.52.0.windows.1
+
+Editor
+Visual Studio Code (stable): OK 1.146.0
+
+Optional Android tooling (Expo Go on a real device can run over Wi-Fi)
+Android SDK: FOUND
+Android Studio: not detected at standard locations
+Java: OK openjdk version "17.0.20.1" 2026-08-18 LTS
+Android Emulator: FOUND; 0 AVD(s) configured
+ADB: OK Android Debug Bridge version 1.0.41
+ADB devices: 0 ready, 0 not ready
+
+> dineflow-sanmi@0.1.0 test:smoke
+> node --test services/api/test/server.test.mjs
+
+✔ health endpoint reports skeleton mode (80.7185ms)
+✔ info route identifies SANMI; unknown route returns 404 (133.9681ms)
+✔ allows Expo web on loopback without opening CORS to arbitrary origins (187.0884ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 636.7366
+
+GET http://localhost:5000/healthz -> HTTP 200
+{"status":"ok","service":"dineflow-api","mode":"week1-skeleton"}
+GET http://localhost:5000/api/v1/info -> HTTP 200
+{"restaurant":"SANMI","product":"DineFlow","model":"single-restaurant-table-service","apiVersion":"v1","implementation":"skeleton-only","apps":["waiter-mobile","customer-web","staff-web"]}

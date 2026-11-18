@@ -1,0 +1,18 @@
+{
+  "name": "dineflow-sanmi",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SANMI week-1 starter scaffold (mobile, two web apps, API)",
+  "workspaces": ["apps/*", "services/*"],
+  "scripts": {
+    "bootstrap": "node scripts/bootstrap.mjs",
+    "dev:api": "node services/api/src/server.mjs",
+    "dev:customer": "npm run dev --workspace @sanmi/customer-web",
+    "dev:staff": "npm run dev --workspace @sanmi/staff-web",
+    "dev:mobile": "npm run start --workspace @sanmi/waiter-mobile",
+    "dev:mobile:web": "npm run web --workspace @sanmi/waiter-mobile",
+    "env:check": "node scripts/check-env.mjs",
+    "test:smoke": "node --test services/api/test/server.test.mjs"
+  },
+  "engines": {"node": ">=22.12.0"}
+}
