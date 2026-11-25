@@ -1,0 +1,3447 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110c0a">
+  <title>SANMI — Wireframe Tablet Bồi bàn (DineFlow Tuần 2)</title>
+  <style>
+    @font-face {
+      font-family: Lora;
+      src: url("../../apps/customer-web/public/home/assets/lora-variable.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Be Vietnam Pro";
+      src: url("../../apps/customer-web/public/home/assets/be-vietnam-pro-regular.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: dark;
+      --lacquer: #0d0907;
+      --deep: #120d0a;
+      --ink: #16110d;
+      --panel: #1f1712;
+      --panel-warm: #271d16;
+      --panel-raised: #2d2119;
+      --washi: #e8d8be;
+      --washi-deep: #dcc8a8;
+      --washi-edge: #bfa583;
+      --sumi: #22150f;
+      --sumi-muted: #5b4233;
+      --cream: #f2e6d4;
+      --muted: #b9a58f;
+      --dim: #8a7560;
+      --copper: #d5a168;
+      --copper-soft: #a6794b;
+      --red: #992b21;
+      --red-bright: #c44a3a;
+      --red-line: #ba4638;
+      --jade: #789f64;
+      --jade-bg: #1e2819;
+      --jade-border: #557046;
+      --amber: #dba257;
+      --amber-bg: #2a1e11;
+      --amber-border: #8b6332;
+      --line: #3a2b21;
+      --line-strong: #5c4332;
+      --serif: Lora, Georgia, "Noto Serif", serif;
+      --sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --cjk: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", Georgia, serif;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0a0705;
+      color: var(--cream);
+      font: 14px/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+
+    :focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 2px;
+    }
+
+    :where(h1, h2, h3, h4, p, ul, ol, dl, dd) { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+
+    /* Page wrapper for 10-inch landscape tablet preview + external QA simulator deck */
+    .workspace {
+      width: min(100%, 1340px);
+      margin-inline: auto;
+      padding: 18px 20px 44px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .prototype-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding: 12px 16px;
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--copper);
+      background: var(--deep);
+    }
+    .prototype-banner-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+    }
+    .proto-badge {
+      padding: 3px 8px;
+      border: 1px solid var(--red-line);
+      background: rgb(153 43 33 / 24%);
+      color: #f3b5a7;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .proto-title {
+      font: 500 15px/1.3 var(--serif);
+      color: var(--cream);
+    }
+    .proto-note {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .proto-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--dim);
+      font-family: var(--mono);
+    }
+
+    /* 10-inch Android Tablet Landscape Bezel (1280 x 800 target viewport) */
+    .tablet-bezel {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 760px;
+      margin-inline: auto;
+      border: 10px solid #060403;
+      outline: 1px solid #3c2c21;
+      background: var(--ink);
+      box-shadow: 0 24px 60px rgb(0 0 0 / 72%);
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      overflow: hidden;
+    }
+
+    /* Tablet Top Noren / Status Bar */
+    .tablet-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 10px 18px;
+      background: var(--lacquer);
+      border-top: 2px solid var(--red);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      flex: none;
+    }
+    .brand-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: 600 18px/1 var(--serif);
+      letter-spacing: .14em;
+      color: var(--cream);
+    }
+    .seal {
+      padding: 3px 6px;
+      border: 1px solid var(--red-line);
+      background: rgb(153 43 33 / 22%);
+      color: #eb9d8e;
+      font: 500 11px/1 var(--cjk);
+      letter-spacing: .1em;
+    }
+    .staff-chip {
+      padding-left: 12px;
+      border-left: 1px solid var(--line);
+      display: grid;
+      line-height: 1.25;
+    }
+    .staff-name { font-size: 13px; color: var(--cream); }
+    .staff-role { font-size: 11px; color: var(--copper); letter-spacing: .04em; }
+
+    .tablet-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      background: var(--deep);
+      color: var(--muted);
+      font-size: 13px;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .nav-tab:hover {
+      border-color: var(--line-strong);
+      color: var(--cream);
+    }
+    .nav-tab[aria-current="page"] {
+      border-color: var(--copper);
+      border-top: 2px solid var(--red-line);
+      background: var(--panel);
+      color: var(--cream);
+    }
+    .nav-count {
+      padding: 1px 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--lacquer);
+      color: var(--copper);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .topbar-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .net-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 4px 10px;
+      border: 1px solid var(--jade-border);
+      background: var(--jade-bg);
+      color: #d6eac9;
+      font-size: 12px;
+    }
+    .net-pill[data-offline="true"] {
+      border-color: var(--red-line);
+      background: #2f1712;
+      color: #ffc8ba;
+    }
+    .net-pill[data-uncertain="true"] {
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+      color: #f6d5a3;
+    }
+    .net-dot {
+      width: 7px;
+      height: 7px;
+      background: currentColor;
+    }
+
+    .alert-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding: 8px 18px;
+      border-bottom: 1px solid var(--line-strong);
+      background: #1d1510;
+      font-size: 13px;
+    }
+    .alert-ribbon[data-tone="warning"] {
+      background: #251b10;
+      border-bottom-color: var(--amber-border);
+      color: #f5d6a6;
+    }
+    .alert-ribbon[data-tone="ready"] {
+      background: #1b2417;
+      border-bottom-color: var(--jade-border);
+      color: #d8eccb;
+    }
+    .alert-ribbon[data-tone="error"] {
+      background: #2a1511;
+      border-bottom-color: var(--red-line);
+      color: #ffd0c4;
+    }
+    .alert-ribbon[hidden] { display: none; }
+
+    /* Tablet Main Body */
+    .tablet-body {
+      padding: 18px 20px 20px;
+      overflow-y: auto;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgb(68 36 22 / 26%), transparent 70%),
+        var(--ink);
+    }
+
+    .tablet-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 8px 18px;
+      background: var(--lacquer);
+      border-top: 1px solid var(--line);
+      color: var(--dim);
+      font-size: 11.5px;
+    }
+
+    /* Shared UI primitives inside tablet */
+    .screen-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--copper);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 6px;
+      height: 6px;
+      background: var(--red-line);
+      content: "";
+    }
+    .screen-title {
+      margin-top: 4px;
+      font: 500 28px/1.14 var(--serif);
+      letter-spacing: -.03em;
+      color: var(--cream);
+    }
+    .screen-sub {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 7px 15px;
+      border: 1px solid var(--line-strong);
+      background: var(--deep);
+      color: var(--cream);
+      font-size: 13px;
+      letter-spacing: .02em;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--copper);
+      background: var(--panel-warm);
+    }
+    .btn-sm {
+      min-height: 32px;
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+    .btn-primary {
+      background: var(--red);
+      border-color: var(--red-line);
+      color: #fff4e6;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #ad3429;
+      border-color: #d66857;
+    }
+    .btn-jade {
+      background: var(--jade-bg);
+      border-color: var(--jade-border);
+      color: #dcefd0;
+    }
+    .btn-jade:hover:not(:disabled) {
+      background: #273620;
+      border-color: var(--jade);
+    }
+    .btn-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: #f6d5a3;
+    }
+    .btn-amber:hover:not(:disabled) {
+      background: #382715;
+      border-color: var(--amber);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--lacquer);
+      color: var(--muted);
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    .badge::before {
+      width: 5px;
+      height: 5px;
+      background: currentColor;
+      content: "";
+    }
+    .badge[data-tone="active"] { border-color: var(--copper-soft); background: #261b12; color: var(--copper); }
+    .badge[data-tone="ready"] { border-color: var(--jade-border); background: var(--jade-bg); color: #cde5bf; }
+    .badge[data-tone="warn"] { border-color: var(--amber-border); background: var(--amber-bg); color: #f6d5a3; }
+    .badge[data-tone="error"] { border-color: var(--red-line); background: #2f1712; color: #ffc6b8; }
+    .badge[data-tone="closed"] { border-color: var(--line); background: #14100d; color: var(--dim); }
+
+    .callout {
+      padding: 11px 14px;
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--copper-soft);
+      background: var(--panel);
+      font-size: 13px;
+      color: var(--cream);
+    }
+    .callout[data-tone="error"] {
+      border-color: #8f473a;
+      border-left-color: var(--red-line);
+      background: #2a1612;
+      color: #ffd3c7;
+    }
+    .callout[data-tone="warn"] {
+      border-color: var(--amber-border);
+      border-left-color: var(--amber);
+      background: #261c10;
+      color: #f7d9ab;
+    }
+    .callout[data-tone="ready"] {
+      border-color: var(--jade-border);
+      border-left-color: var(--jade);
+      background: #1b2416;
+      color: #daf0cc;
+    }
+    .callout strong { display: block; margin-bottom: 2px; }
+
+    /* Screen 1: Assigned Sessions */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill-tab {
+      min-height: 34px;
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      background: var(--deep);
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .pill-tab[aria-pressed="true"] {
+      border-color: var(--copper);
+      background: var(--panel-warm);
+      color: var(--cream);
+    }
+
+    .sessions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .session-card {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--line-strong);
+      border-top: 2px solid var(--copper-soft);
+      background: var(--panel);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .session-card[data-status="ACTIVE"] { border-top-color: var(--red); }
+    .session-card:hover { border-color: var(--copper); background: var(--panel-warm); }
+    .session-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .session-table {
+      font: 500 22px/1.15 var(--serif);
+      color: var(--cream);
+    }
+    .session-meta {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .session-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: var(--deep);
+    }
+    .stat-label { font-size: 11px; color: var(--dim); }
+    .stat-val { font-size: 14px; color: var(--cream); font-variant-numeric: tabular-nums; }
+    .session-flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Screen 2: Session Detail */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, .85fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .ledger-stack { display: grid; gap: 14px; }
+    .batch-box {
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+    }
+    .batch-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #19120e;
+    }
+    .batch-id {
+      font: 500 15px/1.2 var(--serif);
+      color: var(--cream);
+    }
+    .batch-meta {
+      font-size: 12px;
+      color: var(--dim);
+      font-family: var(--mono);
+    }
+    .item-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px 14px;
+      padding: 11px 14px;
+      border-top: 1px solid var(--line);
+    }
+    .item-row:first-child { border-top: 0; }
+    .item-row-main { min-width: 0; }
+    .item-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 10px;
+    }
+    .item-name {
+      font: 500 15px/1.25 var(--serif);
+      color: var(--cream);
+    }
+    .item-code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--dim);
+    }
+    .item-station {
+      padding: 1px 6px;
+      border: 1px solid var(--line);
+      background: var(--deep);
+      color: var(--copper);
+      font-size: 11px;
+    }
+    .item-note {
+      margin-top: 4px;
+      color: var(--amber);
+      font-size: 12.5px;
+    }
+    .item-subinfo {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    /* Washi paper bill summary sidebar */
+    .bill-sheet {
+      position: relative;
+      padding: 18px;
+      border: 1px solid var(--washi-edge);
+      background: linear-gradient(170deg, var(--washi) 0%, var(--washi-deep) 100%);
+      color: var(--sumi);
+    }
+    .bill-sheet::before {
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgb(138 92 64 / 28%);
+      pointer-events: none;
+      content: "";
+    }
+    .bill-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #b59776;
+    }
+    .bill-sheet h3 {
+      font: 600 18px/1.2 var(--serif);
+      color: #1f120d;
+    }
+    .bill-seal {
+      padding: 2px 6px;
+      border: 1px solid #992b21;
+      color: #992b21;
+      font: 600 11px/1 var(--cjk);
+    }
+    .bill-dl {
+      display: grid;
+      gap: 7px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .bill-dl > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #b99c7c;
+    }
+    .bill-dl dt { color: var(--sumi-muted); }
+    .bill-dl dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .bill-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1.5px solid #8a6c4e;
+      font: 600 18px/1.2 var(--serif);
+      color: #7c241b;
+    }
+    .bill-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--sumi-muted);
+    }
+    .bill-sheet .btn-row { margin-top: 14px; position: relative; z-index: 1; }
+
+    /* Screen 3: Menu Ordering & Draft Panel */
+    .order-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(350px, .92fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .menu-toolbar {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: var(--deep);
+    }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .text-input {
+      flex: 1 1 220px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      background: var(--lacquer);
+      color: var(--cream);
+      font-size: 13px;
+    }
+    .text-input::placeholder { color: var(--dim); }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .dish-card {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+    }
+    .dish-card[data-unavailable="true"] {
+      opacity: .68;
+      border-style: dashed;
+    }
+    .dish-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .dish-name {
+      font: 500 15px/1.25 var(--serif);
+      color: var(--cream);
+    }
+    .dish-price {
+      color: var(--copper);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .dish-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dish-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+    .station-tag {
+      font-size: 11px;
+      color: var(--dim);
+    }
+    .station-tag[data-paused="true"] { color: #f1a695; }
+
+    /* Draft Panel (Per-unit items) */
+    .draft-panel {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line-strong);
+      border-top: 2px solid var(--red);
+      background: var(--panel);
+    }
+    .draft-list {
+      display: grid;
+      gap: 9px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+    .draft-unit {
+      display: grid;
+      gap: 7px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: var(--deep);
+    }
+    .draft-unit[data-has-error="true"] {
+      border-color: var(--red-line);
+      background: #291511;
+    }
+    .draft-unit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .draft-unit-title {
+      font: 500 14px/1.25 var(--serif);
+      color: var(--cream);
+    }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .chip-btn {
+      padding: 2px 7px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .chip-btn:hover { border-color: var(--copper-soft); color: var(--cream); }
+    .allergy-hint {
+      font-size: 11.5px;
+      color: var(--amber);
+    }
+
+    /* Screen 4/5/6/7: Review, Confirm, Uncertain, Item Detail */
+    .focused-layout {
+      max-width: 960px;
+      margin-inline: auto;
+      display: grid;
+      gap: 16px;
+    }
+    .card-box {
+      padding: 18px;
+      border: 1px solid var(--line-strong);
+      border-top: 2px solid var(--copper-soft);
+      background: var(--panel);
+      display: grid;
+      gap: 14px;
+    }
+    .card-box[data-accent="red"] { border-top-color: var(--red); }
+    .review-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .review-table th, .review-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .review-table th {
+      color: var(--dim);
+      font-weight: 400;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .review-row-error {
+      background: #2b1611;
+    }
+    .mono-token {
+      display: inline-block;
+      padding: 3px 8px;
+      border: 1px solid var(--copper-soft);
+      background: var(--lacquer);
+      color: var(--copper);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 8px;
+      padding-left: 14px;
+      border-left: 1px solid var(--line-strong);
+    }
+    .timeline li {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .timeline strong { color: var(--cream); font-weight: 500; }
+
+    textarea.reason-box {
+      width: 100%;
+      min-height: 76px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--lacquer);
+      color: var(--cream);
+      resize: vertical;
+    }
+
+    /* External Simulator & QA Deck (clearly outside the tablet screen) */
+    .qa-deck {
+      border: 1px solid var(--line-strong);
+      border-top: 3px solid var(--copper-soft);
+      background: #120d0a;
+      padding: 18px 20px 22px;
+      display: grid;
+      gap: 18px;
+    }
+    .qa-deck-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .qa-deck-head h2 {
+      margin-top: 4px;
+      font: 500 22px/1.2 var(--serif);
+      color: var(--cream);
+    }
+    .qa-deck-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .qa-panel {
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: #18110d;
+    }
+    .qa-panel h3 {
+      font: 500 15px/1.25 var(--serif);
+      color: var(--copper);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .qa-panel p.help {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .radio-stack {
+      display: grid;
+      gap: 6px;
+    }
+    .radio-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      background: var(--deep);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .radio-item:has(input:checked) {
+      border-color: var(--copper);
+      background: #231912;
+    }
+
+    .kds-station-box {
+      border: 1px solid var(--line);
+      background: var(--deep);
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .kds-station-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kds-ticket {
+      padding: 8px;
+      border: 1px solid var(--line);
+      background: #140f0c;
+      display: grid;
+      gap: 6px;
+    }
+    .kds-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+      font-size: 12px;
+    }
+    .kds-line:first-of-type { border-top: 0; padding-top: 0; }
+
+    .audit-box {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      background: var(--lacquer);
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      display: grid;
+      gap: 6px;
+    }
+    .audit-row {
+      display: grid;
+      grid-template-columns: 74px 74px 110px minmax(0, 1fr);
+      gap: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #241a13;
+    }
+    .audit-time { color: var(--dim); }
+    .audit-actor { color: var(--copper); }
+    .audit-ref { color: #eb9d8e; }
+
+    .sim-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, .95fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 1040px) {
+      .detail-grid, .order-split, .qa-deck-grid, .sim-split {
+        grid-template-columns: 1fr;
+      }
+      .tablet-bezel { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="workspace">
+    <!-- Prototype Header (Outside tablet viewport) -->
+    <header class="prototype-banner">
+      <div class="prototype-banner-left">
+        <span class="proto-badge">Dữ liệu mô phỏng · Wireframe Tuần 2</span>
+        <strong class="proto-title">SANMI / DineFlow — Tablet Bồi Bàn Android (Bám Screen Flow Hình 4a &amp; 4b)</strong>
+        <span class="proto-note">Mô phỏng cục bộ giao diện, KDS theo trạm, duyệt hủy và thu ngân POS. Không kết nối CSDL thật.</span>
+      </div>
+      <div class="proto-specs">
+        <span>Khung chuẩn: 10" Ngang (1280×800)</span>
+        <span>·</span>
+        <span>Múi giờ: Asia/Ho_Chi_Minh</span>
+      </div>
+    </header>
+
+    <!-- 10-INCH TABLET LANDSCAPE VIEWPORT -->
+    <section class="tablet-bezel" aria-label="Màn hình tablet bồi bàn Android 10 inch">
+      <header class="tablet-topbar">
+        <div class="brand-group">
+          <img class="brand-mark" src="../../apps/customer-web/public/home/assets/sanmi-mark.png" alt="" onerror="this.hidden=true">
+          <span class="brand-text">
+            <span>SANMI</span>
+            <span class="seal" aria-hidden="true">三味</span>
+          </span>
+          <div class="staff-chip">
+            <span class="staff-name">Nguyễn Minh Quân (NV-BB01)</span>
+            <span class="staff-role">Vai trò: Bồi bàn · Được cấp 1 vai trò (R-30)</span>
+          </div>
+        </div>
+
+        <nav class="tablet-nav" aria-label="Điều hướng chính trên tablet">
+          <button type="button" class="nav-tab" id="nav-sessions" data-testid="nav-sessions">
+            <span>Phiên được giao</span>
+            <span class="nav-count" id="nav-sessions-count">0</span>
+          </button>
+          <button type="button" class="nav-tab" id="nav-cleaning" data-testid="nav-cleaning">
+            <span>Bàn chờ dọn</span>
+            <span class="nav-count" id="nav-cleaning-count">0</span>
+          </button>
+        </nav>
+
+        <div class="topbar-status">
+          <span class="net-pill" id="tablet-net-pill" role="status">
+            <span class="net-dot"></span>
+            <span id="tablet-net-text">Trực tuyến</span>
+          </span>
+        </div>
+      </header>
+
+      <div class="alert-ribbon" id="tablet-ribbon" hidden>
+        <span id="tablet-ribbon-text"></span>
+        <div class="btn-row" id="tablet-ribbon-actions"></div>
+      </div>
+
+      <main class="tablet-body" id="tablet-main" tabindex="-1"></main>
+
+      <footer class="tablet-footer">
+        <span>DineFlow Waiter Tablet Wireframe · Chỉ hiển thị phiên được giao cho NV-BB01 (FR-ORD-001, AC-SRS-013)</span>
+        <span id="tablet-route-label">Màn hình: Phiên được giao</span>
+      </footer>
+    </section>
+
+    <!-- SIMULATOR & ACCEPTANCE QA DECK (For Reviewer) -->
+    <section class="qa-deck" aria-label="Khay điều khiển mô phỏng dành cho người duyệt">
+      <div class="qa-deck-head">
+        <div>
+          <span class="eyebrow">Khay điều khiển mô phỏng &amp; Kiểm thử (Ngoài màn hình bồi bàn)</span>
+          <h2>Bối cảnh Bếp KDS · Quản lý · Thu ngân · Mạng</h2>
+          <p class="screen-sub">Người duyệt dùng bảng này để kích hoạt các sự kiện từ vai trò khác và bấm hết 3 ca nghiệm thu trong <code>BUOC_TIEP_THEO_OPUS_5_5.md</code>.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm" id="btn-preset-case1" data-testid="preset-case1">Nạp Ca 1: Phục vụ đầu-cuối (B03)</button>
+          <button type="button" class="btn btn-sm" id="btn-preset-case2" data-testid="preset-case2">Nạp Ca 2: Mất mạng &amp; Chưa rõ kết quả</button>
+          <button type="button" class="btn btn-sm" id="btn-preset-case3" data-testid="preset-case3">Nạp Ca 3: Trạm ngừng &amp; Khóa tính tiền</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-reset-all" data-testid="reset-all">Khôi phục mặc định</button>
+        </div>
+      </div>
+
+      <div class="qa-deck-grid">
+        <!-- 1. Network & Delivery Mode -->
+        <div class="qa-panel">
+          <h3>1. Trạng thái Mạng &amp; Kết quả Gửi (FR-ORD-010, ERR-05)</h3>
+          <p class="help">Thay đổi điều kiện truyền tải cho lần bấm <strong>Xác nhận gửi bếp</strong> tiếp theo.</p>
+          <div class="radio-stack" id="net-mode-group">
+            <label class="radio-item">
+              <input type="radio" name="netMode" value="ONLINE" checked>
+              <span><strong>Trực tuyến (Bình thường)</strong> — Gửi và nhận phản hồi tức thì.</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="netMode" value="OFFLINE">
+              <span><strong>Mất mạng trước khi gửi</strong> — Tablet chỉ giữ bản nháp <em>Chưa gửi</em>, KDS không có phiếu (AC-SRS-012).</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="netMode" value="TIMEOUT_SAVED">
+              <span><strong>Mất phản hồi sau bấm gửi (Máy chủ ĐÃ lưu ngầm)</strong> — Hiện <em>Chưa rõ kết quả</em>; nối mạng tra mã sẽ ra đợt cũ (AC-SRS-008).</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="netMode" value="TIMEOUT_NOT_SAVED">
+              <span><strong>Mất phản hồi khi bấm gửi (Máy chủ CHƯA lưu)</strong> — Hiện <em>Chưa rõ kết quả</em>; tra mã báo chưa thấy để gửi lại cùng mã.</span>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="btn-test-replay" data-testid="btn-test-replay">Thử gửi lặp Idempotency-Key gần nhất</button>
+            <button type="button" class="btn btn-sm" id="btn-test-forbidden" data-testid="btn-test-forbidden">Thử mở phiên của NV-BB02 (403)</button>
+          </div>
+          <div id="sim-auth-feedback"></div>
+        </div>
+
+        <!-- 2. Manager Controls -->
+        <div class="qa-panel">
+          <h3>2. Quản lý: Trạm bếp, Món &amp; Duyệt hủy (FR-KIT-006, UC-06)</h3>
+          <p class="help">Quản lý <strong>NV-QL01 · Lê Hoàng Nam</strong> thay đổi điều kiện vận hành khi bồi bàn đang thao tác.</p>
+          <div id="sim-stations-controls"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="btn-toggle-bulgogi" data-testid="toggle-bulgogi"></button>
+            <button type="button" class="btn btn-sm" id="btn-bump-ramen-price" data-testid="bump-ramen-price">Tăng giá Ramen menu +10.000đ (AC-SRS-011)</button>
+          </div>
+          <div id="sim-approvals-box"></div>
+          <div id="sim-no-charge-box"></div>
+        </div>
+
+        <!-- 3. Cashier POS Controls -->
+        <div class="qa-panel">
+          <h3>3. Thu ngân POS: Tính tiền &amp; Đóng phiên (FR-BIL-001..007)</h3>
+          <p class="help">Tác nhân <strong>NV-TN01 (Thu ngân)</strong> thao tác độc lập trên phiên đang chọn trong tablet.</p>
+          <div id="sim-pos-box"></div>
+        </div>
+      </div>
+
+      <!-- KDS Stations & Live Audit Log -->
+      <div class="sim-split">
+        <div class="qa-panel">
+          <h3>4. Mô phỏng KDS theo Trạm (FR-KIT-001..004, AC-SRS-006, AC-SRS-007)</h3>
+          <p class="help">Chứng minh bản nháp <em>Chưa gửi</em> không xuất hiện ở đây. Chỉ sau khi server xác nhận lưu mới tách phiếu theo từng trạm và tiến triển độc lập từng suất.</p>
+          <div id="sim-kds-board" style="display:grid; gap:10px;"></div>
+        </div>
+
+        <div class="qa-panel">
+          <h3>5. Nhật ký Kiểm soát &amp; Audit Log (AC-SRS-014)</h3>
+          <p class="help">Ghi nhận các thao tác nhạy cảm, khóa chống gửi lặp và sự kiện sau commit.</p>
+          <div class="audit-box" id="sim-audit-log"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "sanmi.waiter.wireframe.v2";
+
+      const STATIONS = {
+        "ST-GRILL": { id: "ST-GRILL", name: "Trạm Nướng & Áp chảo", glyph: "烤" },
+        "ST-WOK": { id: "ST-WOK", name: "Trạm Chảo lửa & Xào", glyph: "炒" },
+        "ST-NOODLE": { id: "ST-NOODLE", name: "Trạm Mì & Nước dùng", glyph: "麺" },
+        "ST-STEAM": { id: "ST-STEAM", name: "Trạm Hấp & Cuộn", glyph: "蒸" },
+        "ST-BAR": { id: "ST-BAR", name: "Trạm Đồ uống & Bàn trà", glyph: "茶" }
+      };
+
+      const INITIAL_MENU = [
+        { id: "M-BULGOGI", name: "Bulgogi", cuisine: "Hàn Quốc", price: 189000, stationId: "ST-GRILL", available: true, desc: "Bò thái mỏng ướp tương và lê, nướng thơm cùng hành, mè." },
+        { id: "M-GALBI", name: "Sườn bò Galbi", cuisine: "Hàn Quốc", price: 239000, stationId: "ST-GRILL", available: true, desc: "Sườn bò ướp tương, lê và tỏi, nướng xém cạnh trên vỉ." },
+        { id: "M-PAJEON", name: "Bánh hành Pajeon", cuisine: "Hàn Quốc", price: 99000, stationId: "ST-GRILL", available: true, desc: "Bánh hành lá áp chảo giòn viền, ăn kèm nước tương pha giấm." },
+        { id: "M-KUNGPAO", name: "Gà Cung Bảo", cuisine: "Trung Quốc", price: 169000, stationId: "ST-WOK", available: true, desc: "Gà đảo lửa lớn với ớt khô và đậu phộng rang kiểu Tứ Xuyên." },
+        { id: "M-MAPO", name: "Đậu phụ Tứ Xuyên", cuisine: "Trung Quốc", price: 129000, stationId: "ST-WOK", available: true, desc: "Đậu phụ mềm trong sốt tương đậu, ớt và tiêu Tứ Xuyên." },
+        { id: "M-YANGCHOW", name: "Cơm chiên Dương Châu", cuisine: "Trung Quốc", price: 139000, stationId: "ST-WOK", available: true, desc: "Cơm rang lửa lớn với tôm, trứng, xá xíu và đậu Hà Lan." },
+        { id: "M-KARAAGE", name: "Karaage", cuisine: "Nhật Bản", price: 129000, stationId: "ST-WOK", available: false, desc: "Gà ướp gừng và tương Nhật chiên giòn." },
+        { id: "M-RAMEN", name: "Ramen", cuisine: "Nhật Bản", price: 179000, stationId: "ST-NOODLE", available: true, desc: "Mì tươi trong nước dùng nóng, ăn cùng xá xíu và trứng lòng đào." },
+        { id: "M-UDON", name: "Udon Kitsune", cuisine: "Nhật Bản", price: 139000, stationId: "ST-NOODLE", available: true, desc: "Mì udon sợi dày trong nước dashi, đậu phụ chiên nấu ngọt." },
+        { id: "M-KIMCHI", name: "Kimchi jjigae", cuisine: "Hàn Quốc", price: 139000, stationId: "ST-NOODLE", available: true, desc: "Canh kimchi hầm thịt heo và đậu phụ, vị chua cay." },
+        { id: "M-DANDAN", name: "Mì Dan Dan", cuisine: "Trung Quốc", price: 139000, stationId: "ST-NOODLE", available: true, desc: "Mì trộn thịt băm, cải muối và dầu ớt Tứ Xuyên." },
+        { id: "M-TERIYAKI", name: "Cá hồi Teriyaki", cuisine: "Nhật Bản", price: 199000, stationId: "ST-GRILL", available: true, desc: "Cá hồi áp chảo phủ sốt tương ngọt, rắc mè rang." },
+        { id: "M-KIMBAP", name: "Kimbap", cuisine: "Hàn Quốc", price: 109000, stationId: "ST-STEAM", available: true, desc: "Cơm cuộn rong biển với trứng, cà rốt và củ cải muối." },
+        { id: "M-XLB", name: "Tiểu long bao", cuisine: "Trung Quốc", price: 119000, stationId: "ST-STEAM", available: true, desc: "Bánh bao hấp nhỏ nhân thịt heo và nước dùng bên trong." },
+        { id: "M-HARGOW", name: "Há cảo tôm", cuisine: "Trung Quốc", price: 109000, stationId: "ST-STEAM", available: true, desc: "Vỏ bánh trong ôm nhân tôm băm và măng giòn." },
+        { id: "M-TEA-HOT", name: "Trà xanh nóng", cuisine: "Đồ uống", price: 49000, stationId: "ST-BAR", available: true, desc: "Trà xanh pha nóng, hương dịu và vị thanh." },
+        { id: "M-BARLEY", name: "Trà lúa mạch rang", cuisine: "Đồ uống", price: 49000, stationId: "ST-BAR", available: true, desc: "Trà lúa mạch rang phục vụ lạnh, thơm nhẹ vị ngũ cốc." },
+        { id: "M-LEMON-TEA", name: "Hồng trà chanh", cuisine: "Đồ uống", price: 55000, stationId: "ST-BAR", available: true, desc: "Hồng trà ủ lạnh với chanh tươi, chua dịu." },
+        { id: "M-SODA", name: "Soda chanh", cuisine: "Đồ uống", price: 59000, stationId: "ST-BAR", available: true, desc: "Soda pha chanh tươi dùng kèm đá." }
+      ];
+
+      function buildInitialState() {
+        return {
+          currentWaiter: { id: "NV-BB01", name: "Nguyễn Minh Quân" },
+          netMode: "ONLINE",
+          route: { screen: "sessions", sessionId: "SES-261124-01", itemId: null, tableCode: null },
+          sessionFilter: "ALL",
+          menuFilter: "ALL",
+          menuQuery: "",
+          onlyAvailable: true,
+          simFeedback: "",
+          lastDeliveredSnapshot: null,
+          cancelReasonDraft: "",
+          cancelTargetSnapshotStatus: null,
+          sequences: { batch: 1, item: 5, ticket: 4, req: 1, bill: 1, key: 1 },
+          stations: {
+            "ST-GRILL": { ...STATIONS["ST-GRILL"], accepting: true, pauseReason: "" },
+            "ST-WOK": { ...STATIONS["ST-WOK"], accepting: true, pauseReason: "" },
+            "ST-NOODLE": { ...STATIONS["ST-NOODLE"], accepting: true, pauseReason: "" },
+            "ST-STEAM": { ...STATIONS["ST-STEAM"], accepting: true, pauseReason: "" },
+            "ST-BAR": { ...STATIONS["ST-BAR"], accepting: true, pauseReason: "" }
+          },
+          menu: structuredClone(INITIAL_MENU),
+          tables: {
+            B01: { code: "B01", capacity: 2, zone: "Góc cửa sổ", status: "WAITING_CLEANING", closedSessionId: "SES-261124-00", cleanedBy: null, cleanedAt: null },
+            B03: { code: "B03", capacity: 4, zone: "Sảnh đèn lồng", status: "IN_SERVICE", closedSessionId: null, cleanedBy: null, cleanedAt: null },
+            B04: { code: "B04", capacity: 4, zone: "Sảnh đèn lồng", status: "IN_SERVICE", closedSessionId: null, cleanedBy: null, cleanedAt: null },
+            B05: { code: "B05", capacity: 6, zone: "Gian gỗ trầm", status: "IN_SERVICE", closedSessionId: null, cleanedBy: null, cleanedAt: null }
+          },
+          sessions: [
+            {
+              id: "SES-261124-01",
+              tableCode: "B03",
+              guests: 4,
+              reservationCode: "SM-8H3K",
+              scheduledTime: "18:30",
+              openedAt: "18:27",
+              waiterId: "NV-BB01",
+              waiterName: "Nguyễn Minh Quân",
+              status: "ACTIVE",
+              lockReason: "",
+              bill: null
+            },
+            {
+              id: "SES-261124-02",
+              tableCode: "B05",
+              guests: 5,
+              reservationCode: null,
+              scheduledTime: "Vãng lai",
+              openedAt: "18:05",
+              waiterId: "NV-BB01",
+              waiterName: "Nguyễn Minh Quân",
+              status: "PENDING_PAYMENT",
+              lockReason: "Đã yêu cầu tính tiền lúc 19:08 — Khóa gửi đợt gọi mới theo FR-BIL-001.",
+              bill: { id: "BILL-261124-00", status: "PENDING_PAYMENT", total: 656000, method: null, tendered: null, change: null, paidAt: null }
+            },
+            {
+              id: "SES-261124-03",
+              tableCode: "B04",
+              guests: 3,
+              reservationCode: "SM-9P2M",
+              scheduledTime: "18:45",
+              openedAt: "18:42",
+              waiterId: "NV-BB02",
+              waiterName: "Trần Thu Hà",
+              status: "ACTIVE",
+              lockReason: "",
+              bill: null
+            }
+          ],
+          batches: [
+            {
+              id: "OB-261124-00",
+              sessionId: "SES-261124-02",
+              batchNo: 1,
+              createdAt: "18:10",
+              idempotencyKey: "REQ-B05-001",
+              requestHash: "init-b05",
+              status: "COMPLETED"
+            }
+          ],
+          items: [
+            {
+              id: "OI-0001", batchId: "OB-261124-00", sessionId: "SES-261124-02",
+              menuId: "M-GALBI", name: "Sườn bò Galbi", price: 239000, stationId: "ST-GRILL",
+              note: "Nướng vừa chín tới", status: "SERVED", ticketId: "KT-0001", exceptionReason: "",
+              history: ["18:10 Gửi bếp (PENDING)", "18:14 Bếp nhận (PREPARING)", "18:24 Sẵn sàng (READY)", "18:26 NV-BB01 xác nhận đã phục vụ"]
+            },
+            {
+              id: "OI-0002", batchId: "OB-261124-00", sessionId: "SES-261124-02",
+              menuId: "M-GALBI", name: "Sườn bò Galbi", price: 239000, stationId: "ST-GRILL",
+              note: "", status: "SERVED", ticketId: "KT-0001", exceptionReason: "",
+              history: ["18:10 Gửi bếp (PENDING)", "18:14 Bếp nhận (PREPARING)", "18:24 Sẵn sàng (READY)", "18:26 NV-BB01 xác nhận đã phục vụ"]
+            },
+            {
+              id: "OI-0003", batchId: "OB-261124-00", sessionId: "SES-261124-02",
+              menuId: "M-MAPO", name: "Đậu phụ Tứ Xuyên", price: 129000, stationId: "ST-WOK",
+              note: "Ít dầu ớt", status: "SERVED", ticketId: "KT-0002", exceptionReason: "",
+              history: ["18:10 Gửi bếp (PENDING)", "18:12 Bếp nhận (PREPARING)", "18:20 Sẵn sàng (READY)", "18:22 NV-BB01 xác nhận đã phục vụ"]
+            },
+            {
+              id: "OI-0004", batchId: "OB-261124-00", sessionId: "SES-261124-02",
+              menuId: "M-TEA-HOT", name: "Trà xanh nóng", price: 49000, stationId: "ST-BAR",
+              note: "", status: "SERVED", ticketId: "KT-0003", exceptionReason: "",
+              history: ["18:10 Gửi bếp (PENDING)", "18:12 Sẵn sàng (READY)", "18:14 NV-BB01 xác nhận đã phục vụ"]
+            }
+          ],
+          tickets: [
+            { id: "KT-0001", batchId: "OB-261124-00", sessionId: "SES-261124-02", tableCode: "B05", stationId: "ST-GRILL", createdAt: "18:10" },
+            { id: "KT-0002", batchId: "OB-261124-00", sessionId: "SES-261124-02", tableCode: "B05", stationId: "ST-WOK", createdAt: "18:10" },
+            { id: "KT-0003", batchId: "OB-261124-00", sessionId: "SES-261124-02", tableCode: "B05", stationId: "ST-BAR", createdAt: "18:10" }
+          ],
+          approvals: [],
+          draftsBySession: {},
+          uncertainBySession: {},
+          idempotencyStore: {
+            "REQ-B05-001": { hash: "init-b05", batchId: "OB-261124-00" }
+          },
+          auditLog: [
+            { time: "18:27:04", actor: "NV-LT01", ref: "UC-03 · AC-SRS-003", text: "Check-in SM-8H3K (4 khách, 18:30) tại bàn B03; mở phiên SES-261124-01 và giao NV-BB01." },
+            { time: "19:08:15", actor: "NV-BB01", ref: "FR-BIL-001", text: "Yêu cầu tính tiền phiên SES-261124-02 (Bàn B05); khóa gọi thêm đợt mới." }
+          ]
+        };
+      }
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.sessions)) {
+              repairTicketIds(parsed);
+              return parsed;
+            }
+          }
+        } catch {
+          // Ignore restricted storage contexts.
+        }
+        return buildInitialState();
+      }
+
+      function repairTicketIds(saved) {
+        const seen = new Set();
+        let nextTicket = saved.tickets.reduce(
+          (next, ticket) => Math.max(next, Number(ticket.id.slice(3)) + 1),
+          saved.sequences.ticket
+        );
+        for (const ticket of saved.tickets) {
+          if (seen.has(ticket.id)) {
+            const duplicateId = ticket.id;
+            ticket.id = "KT-" + String(nextTicket++).padStart(4, "0");
+            // Older wireframes could share a ticket ID across batches and stations.
+            for (const item of saved.items) {
+              if (item.ticketId === duplicateId && item.batchId === ticket.batchId && item.stationId === ticket.stationId) {
+                item.ticketId = ticket.id;
+              }
+            }
+          }
+          seen.add(ticket.id);
+        }
+        saved.sequences.ticket = nextTicket;
+      }
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Safe no-op if storage disabled.
+        }
+      }
+
+      function nowClock() {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, "0");
+        return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+
+      function nowHm() {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, "0");
+        return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function money(vnd) {
+        return Number(vnd).toLocaleString("vi-VN") + " ₫";
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function foldText(str) {
+        return String(str ?? "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+          .trim();
+      }
+
+      function addAudit(actor, ref, text) {
+        state.auditLog.unshift({ time: nowClock(), actor, ref, text });
+        if (state.auditLog.length > 60) state.auditLog.length = 60;
+      }
+
+      function nextSeq(name, prefix, width = 4) {
+        const val = state.sequences[name]++;
+        return prefix + String(val).padStart(width, "0");
+      }
+
+      function sessionById(id) {
+        return state.sessions.find(s => s.id === id) || null;
+      }
+
+      function getMenu(menuId) {
+        return state.menu.find(m => m.id === menuId) || null;
+      }
+
+      function sessionBatches(sessionId) {
+        return state.batches.filter(b => b.sessionId === sessionId);
+      }
+
+      function sessionItems(sessionId) {
+        return state.items.filter(i => i.sessionId === sessionId);
+      }
+
+      function computeSessionTotal(sessionId) {
+        return sessionItems(sessionId)
+          .filter(i => i.status !== "CANCELLED")
+          .reduce((sum, i) => sum + i.price, 0);
+      }
+
+      function unresolvedItems(sessionId) {
+        return sessionItems(sessionId).filter(i => i.status !== "SERVED" && i.status !== "CANCELLED");
+      }
+
+      function syncBatchStatuses() {
+        for (const batch of state.batches) {
+          const items = state.items.filter(i => i.batchId === batch.id);
+          if (!items.length) continue;
+          const allDone = items.every(i => i.status === "SERVED" || i.status === "CANCELLED");
+          const anyDone = items.some(i => i.status === "SERVED" || i.status === "CANCELLED");
+          batch.status = allDone ? "COMPLETED" : anyDone ? "PARTIALLY_RESOLVED" : "SUBMITTED";
+        }
+      }
+
+      function orderPayloadSignature(sessionId, units) {
+        return JSON.stringify([sessionId, units.map(u => [u.menuId, u.note.trim(), u.priceSnapshot, u.stationId])]);
+      }
+
+      function createDraft(sessionId) {
+        const s = sessionById(sessionId);
+        let idempotencyKey;
+        do {
+          idempotencyKey = `REQ-${s ? s.tableCode : "TAB"}-${nextSeq("key", "", 3)}`;
+        } while (state.idempotencyStore[idempotencyKey]);
+        const draft = {
+          sessionId,
+          idempotencyKey,
+          units: [],
+          lastError: null,
+          localSavedAt: null
+        };
+        state.draftsBySession[sessionId] = draft;
+        return draft;
+      }
+
+      function addDishToDraft(sessionId, menuId) {
+        const session = sessionById(sessionId);
+        if (!session || session.status !== "ACTIVE" || state.uncertainBySession[sessionId]) return;
+        const dish = getMenu(menuId);
+        if (!dish || !dish.available) return;
+        const draft = state.draftsBySession[sessionId] || createDraft(sessionId);
+        draft.units.push({
+          uid: "U-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+          menuId: dish.id,
+          name: dish.name,
+          priceSnapshot: dish.price,
+          stationId: dish.stationId,
+          note: "",
+          errorReason: ""
+        });
+        draft.lastError = null;
+        draft.localSavedAt = nowHm();
+        persist();
+        render();
+      }
+
+      function removeDraftUnit(sessionId, uid) {
+        const draft = state.draftsBySession[sessionId];
+        if (!draft) return;
+        draft.units = draft.units.filter(u => u.uid !== uid);
+        draft.lastError = null;
+        draft.localSavedAt = nowHm();
+        persist();
+        render();
+      }
+
+      function updateDraftNote(sessionId, uid, value) {
+        const draft = state.draftsBySession[sessionId];
+        if (!draft) return;
+        const unit = draft.units.find(u => u.uid === uid);
+        if (!unit) return;
+        unit.note = value.slice(0, 120);
+        draft.localSavedAt = nowHm();
+        persist();
+      }
+
+      function saveDraftOfflineExplicit(sessionId) {
+        const draft = state.draftsBySession[sessionId];
+        if (!draft) return;
+        draft.localSavedAt = nowHm();
+        addAudit(state.currentWaiter.id, "FR-ORD-010 · AC-SRS-012", `Lưu tạm nháp cục bộ (${draft.units.length} suất) ở trạng thái Chưa gửi trên tablet (bếp chưa có phiếu).`);
+        persist();
+        render();
+      }
+
+      /* Authoritative server-side submission simulation */
+      function executeServerOrderSubmit(actorId, sessionId, units, idempotencyKey) {
+        const session = sessionById(sessionId);
+        if (!session) {
+          return { ok: false, status: 404, code: "NOT_FOUND", message: "Không tìm thấy phiên phục vụ." };
+        }
+        if (session.waiterId !== actorId) {
+          addAudit(actorId, "AC-SRS-013 · FR-ORD-001", `Backend từ chối (403): ${actorId} không phụ trách phiên ${session.id} (Bàn ${session.tableCode} thuộc ${session.waiterId}).`);
+          return { ok: false, status: 403, code: "FORBIDDEN", message: `Bạn không được phép gửi món cho phiên ${session.id} (do ${session.waiterId} phụ trách).` };
+        }
+        const hash = orderPayloadSignature(sessionId, units);
+        const prior = state.idempotencyStore[idempotencyKey];
+        if (prior) {
+          const existingBatch = state.batches.find(b => b.id === prior.batchId);
+          // Preserve replay of saved demo orders created before the signature included menu versions.
+          const matchesPayload = prior.sessionId
+            ? prior.hash === hash
+            : prior.hash === units.map(u => `${u.menuId}|${u.note.trim()}`).join(";;");
+          if (existingBatch?.sessionId !== sessionId || !matchesPayload) {
+            return { ok: false, status: 409, code: "ERR-06", message: `Mã yêu cầu ${idempotencyKey} đã dùng cho nội dung đợt gọi khác.` };
+          }
+          addAudit(actorId, "FR-ORD-006 · AC-SRS-008", `Nhận yêu cầu trùng mã ${idempotencyKey}; trả lại đợt cũ ${existingBatch.id}, không tạo thêm đợt gọi.`);
+          return { ok: true, replayed: true, batch: existingBatch };
+        }
+
+        if (session.status !== "ACTIVE") {
+          const reason = session.status === "PENDING_PAYMENT"
+            ? `Phiên ${session.id} đã chuyển sang Chờ tính tiền nên đã khóa gửi đợt mới.`
+            : `Phiên ${session.id} đã đóng nên không thể gửi thêm món.`;
+          return { ok: false, status: 409, code: "ERR-06", message: reason + " Hệ thống đã tải lại trạng thái phiên mới nhất." };
+        }
+
+        if (!units.length) {
+          return { ok: false, status: 400, code: "EMPTY_DRAFT", message: "Đợt gọi chưa có suất món nào." };
+        }
+
+        const itemErrors = [];
+        for (const u of units) {
+          const dish = getMenu(u.menuId);
+          const station = state.stations[dish ? dish.stationId : u.stationId];
+          if (!dish || !dish.available) {
+            itemErrors.push({ uid: u.uid, code: "ERR-03", reason: `${u.name} hiện đã Hết món (ERR-03).` });
+          } else if (!station || !station.accepting) {
+            itemErrors.push({ uid: u.uid, code: "ERR-04", reason: `${station ? station.name : u.stationId} đang ngừng nhận món mới${station && station.pauseReason ? " (" + station.pauseReason + ")" : ""} (ERR-04).` });
+          } else if (dish.price !== u.priceSnapshot || dish.stationId !== u.stationId) {
+            const changes = [];
+            if (dish.price !== u.priceSnapshot) changes.push(`giá từ ${money(u.priceSnapshot)} sang ${money(dish.price)}`);
+            if (dish.stationId !== u.stationId) changes.push(`trạm từ ${state.stations[u.stationId]?.name ?? u.stationId} sang ${station.name}`);
+            itemErrors.push({
+              uid: u.uid,
+              code: "MENU_CHANGED",
+              reason: `${u.name} đổi ${changes.join(" và ")}. Kiểm tra lại trước khi gửi.`,
+              menuUpdate: { priceSnapshot: dish.price, stationId: dish.stationId }
+            });
+          }
+        }
+
+        if (itemErrors.length) {
+          const menuChanged = itemErrors.every(error => error.code === "MENU_CHANGED");
+          return {
+            ok: false,
+            status: 409,
+            code: itemErrors[0].code,
+            message: menuChanged
+              ? "Giá hoặc trạm của món đã thay đổi. Kiểm tra dữ liệu mới và xác nhận lại trước khi gửi."
+              : `Từ chối cả đợt gọi do có ${itemErrors.length} suất cần kiểm tra. Xem từng suất để cập nhật hoặc bỏ món lỗi.`,
+            itemErrors
+          };
+        }
+
+        /* Commit OrderBatch, OrderItems, KitchenTickets atomically */
+        const batchNum = sessionBatches(session.id).length + 1;
+        const batchId = `OB-261124-${String(state.sequences.batch++).padStart(2, "0")}`;
+        const createdAt = nowHm();
+
+        const batch = {
+          id: batchId,
+          sessionId: session.id,
+          batchNo: batchNum,
+          createdAt,
+          idempotencyKey,
+          requestHash: hash,
+          status: "SUBMITTED"
+        };
+        state.batches.push(batch);
+
+        const stationTicketMap = {};
+        for (const u of units) {
+          const dish = getMenu(u.menuId);
+          const stId = dish.stationId;
+          if (!stationTicketMap[stId]) {
+            const ktId = nextSeq("ticket", "KT-", 4);
+            const ticket = {
+              id: ktId,
+              batchId,
+              sessionId: session.id,
+              tableCode: session.tableCode,
+              stationId: stId,
+              createdAt
+            };
+            state.tickets.push(ticket);
+            stationTicketMap[stId] = ticket;
+          }
+          const itemId = nextSeq("item", "OI-", 4);
+          state.items.push({
+            id: itemId,
+            batchId,
+            sessionId: session.id,
+            menuId: dish.id,
+            name: dish.name,
+            price: dish.price,
+            stationId: stId,
+            note: u.note.trim(),
+            status: "PENDING",
+            ticketId: stationTicketMap[stId].id,
+            exceptionReason: "",
+            history: [`${createdAt} Lưu đợt ${batchId} · Định tuyến tới ${stId} (${stationTicketMap[stId].id}) · Giá chốt ${money(dish.price)}`]
+          });
+        }
+
+        state.idempotencyStore[idempotencyKey] = { hash, batchId, sessionId };
+        state.lastDeliveredSnapshot = {
+          sessionId: session.id,
+          idempotencyKey,
+          units: structuredClone(units)
+        };
+        const ticketList = Object.entries(stationTicketMap).map(([st, t]) => `${st}:${t.id}`).join(", ");
+        addAudit(actorId, "FR-ORD-005 · AC-SRS-006", `Lưu ${batchId} (${units.length} suất, khóa ${idempotencyKey}) tại bàn ${session.tableCode}; phát phiếu KDS [${ticketList}].`);
+        return { ok: true, replayed: false, batch, tickets: Object.values(stationTicketMap) };
+      }
+
+      function submitCurrentOrder(sessionId, retrying = false) {
+        const uncertain = state.uncertainBySession[sessionId];
+        const order = retrying ? uncertain : state.draftsBySession[sessionId];
+        if (!order?.units.length || (!retrying && uncertain)) return;
+        const { units, idempotencyKey } = order;
+        state.simFeedback = "";
+
+        if (state.netMode === "OFFLINE") {
+          if (retrying) return lookupUncertainRequest(sessionId);
+          order.localSavedAt = nowHm();
+          order.lastError = {
+            code: "OFFLINE",
+            message: "Thiết bị đang mất mạng. Đợt gọi chưa được gửi xuống bếp và vẫn giữ cục bộ với nhãn Chưa gửi (FR-ORD-010)."
+          };
+          addAudit(state.currentWaiter.id, "FR-ORD-010 · AC-SRS-012", `Chặn gửi vì Offline; giữ bản nháp ${idempotencyKey} cục bộ (Chưa gửi).`);
+          state.route = { screen: "review", sessionId, itemId: null, tableCode: null };
+          persist();
+          render();
+          return;
+        }
+
+        const netMode = state.netMode;
+        const result = netMode === "TIMEOUT_NOT_SAVED"
+          ? null
+          : executeServerOrderSubmit(state.currentWaiter.id, sessionId, units, idempotencyKey);
+        if (netMode === "TIMEOUT_SAVED" || netMode === "TIMEOUT_NOT_SAVED") state.netMode = "ONLINE";
+        if (!result || (result.ok && netMode === "TIMEOUT_SAVED")) {
+          if (!result) {
+            addAudit(state.currentWaiter.id, "ERR-05 · AC-SRS-008", `Bấm gửi mã ${idempotencyKey} nhưng mất kết nối trước khi tới máy chủ (máy chủ CHƯA lưu).`);
+          }
+          delete state.draftsBySession[sessionId];
+          state.uncertainBySession[sessionId] = {
+            sessionId,
+            idempotencyKey,
+            units: structuredClone(units),
+            lookupChecked: false,
+            lookupResult: null,
+            startedAt: nowHm()
+          };
+          state.route = { screen: "uncertain", sessionId, itemId: null, tableCode: null };
+          persist();
+          render();
+          return;
+        }
+
+        if (result.ok) {
+          delete state.draftsBySession[sessionId];
+          delete state.uncertainBySession[sessionId];
+          state.simFeedback = result.replayed
+            ? `Đã đối chiếu mã yêu cầu ${idempotencyKey}: trả lại đợt gọi ${result.batch.id} đã lưu trước đó (không tạo trùng).`
+            : `Đã lưu đợt gọi ${result.batch.id} (${units.length} suất) và phát phiếu xuống các trạm bếp.`;
+          state.route = { screen: "session", sessionId, itemId: null, tableCode: null };
+          persist();
+          render();
+          return;
+        }
+
+        if (retrying) {
+          order.lookupChecked = true;
+          order.lookupResult = {
+            state: "REJECTED",
+            message: [result.message, ...(result.itemErrors ?? []).map(error => error.reason)].join(" "),
+            itemErrors: result.itemErrors
+          };
+        } else {
+          order.lastError = { code: result.code, message: result.message };
+          applyItemErrorsToDraft(order, result.itemErrors);
+          if (result.code === "ERR-06") state.simFeedback = result.message;
+        }
+        const screen = retrying ? "uncertain" : result.code === "ERR-06" ? "session" : "review";
+        state.route = { screen, sessionId, itemId: null, tableCode: null };
+        persist();
+        render();
+      }
+
+      function applyItemErrorsToDraft(draft, itemErrors) {
+        const errMap = new Map((itemErrors || []).map(e => [e.uid, e]));
+        for (const u of draft.units) {
+          const error = errMap.get(u.uid);
+          u.errorReason = error?.reason ?? "";
+          if (error?.menuUpdate) Object.assign(u, error.menuUpdate);
+        }
+      }
+
+      function lookupUncertainRequest(sessionId) {
+        const u = state.uncertainBySession[sessionId];
+        if (!u) return;
+        if (state.netMode === "OFFLINE") {
+          u.lookupChecked = true;
+          u.lookupResult = { state: "OFFLINE", message: "Chưa kết nối lại được máy chủ để tra cứu mã yêu cầu. Hãy kiểm tra mạng và thử lại." };
+          persist();
+          render();
+          return;
+        }
+        const record = state.idempotencyStore[u.idempotencyKey];
+        const batch = record && state.batches.find(b => b.id === record.batchId && b.sessionId === sessionId);
+        if (batch) {
+          delete state.uncertainBySession[sessionId];
+          state.simFeedback = `Tìm thấy đợt đã lưu: Mã yêu cầu ${u.idempotencyKey} đã ghi nhận đợt ${batch.id} trước đó. Đã mở lại đúng đợt cũ (chỉ có 1 đợt).`;
+          addAudit(state.currentWaiter.id, "ERR-05 · AC-SRS-008", `Tra cứu ${u.idempotencyKey} -> ĐÃ TỒN TẠI (${batch.id}). Điều hướng về chi tiết phiên, không gửi lặp.`);
+          state.route = { screen: "session", sessionId, itemId: null, tableCode: null };
+          persist();
+          render();
+          return;
+        }
+
+        const session = sessionById(sessionId);
+        if (session.status !== "ACTIVE") {
+          u.lookupChecked = true;
+          u.lookupResult = { state: "LOCKED", message: `Máy chủ chưa lưu mã ${u.idempotencyKey}, nhưng phiên đã chuyển ${session.status} nên không thể gửi lại đợt này.` };
+          persist();
+          render();
+          return;
+        }
+
+        u.lookupChecked = true;
+        u.lookupResult = { state: "NOT_FOUND", message: `Máy chủ chưa ghi nhận mã ${u.idempotencyKey}. Phiên vẫn đang phục vụ; bạn có thể chủ động gửi lại đúng mã và nội dung này.` };
+        addAudit(state.currentWaiter.id, "ERR-05 · FR-ORD-006", `Tra cứu ${u.idempotencyKey} -> CHƯA LƯU trên server. Sẵn sàng cho phép bồi bàn gửi lại cùng mã.`);
+        persist();
+        render();
+      }
+
+      function retryUncertainSameKey(sessionId) {
+        const u = state.uncertainBySession[sessionId];
+        if (!u || !u.lookupChecked || u.lookupResult?.state !== "NOT_FOUND") return;
+        submitCurrentOrder(sessionId, true);
+      }
+
+      function isUncertainRequestUnsent(u) {
+        return ["NOT_FOUND", "LOCKED", "REJECTED"].includes(u?.lookupResult?.state)
+          && !state.idempotencyStore[u.idempotencyKey];
+      }
+
+      function editUncertainAsNew(sessionId) {
+        const u = state.uncertainBySession[sessionId];
+        if (!isUncertainRequestUnsent(u) || sessionById(sessionId)?.status !== "ACTIVE") return;
+        const draft = createDraft(sessionId);
+        draft.units = structuredClone(u.units);
+        draft.localSavedAt = nowHm();
+        applyItemErrorsToDraft(draft, u.lookupResult.itemErrors);
+        delete state.uncertainBySession[sessionId];
+        state.simFeedback = "Máy chủ chưa lưu yêu cầu cũ. Rà soát nội dung trước khi gửi bản nháp bằng mã mới.";
+        state.route = { screen: "review", sessionId, itemId: null, tableCode: null };
+        persist();
+        render();
+      }
+
+      function discardUncertain(sessionId) {
+        const u = state.uncertainBySession[sessionId];
+        if (!isUncertainRequestUnsent(u)) return;
+        delete state.uncertainBySession[sessionId];
+        state.route = { screen: "session", sessionId, itemId: null, tableCode: null };
+        persist();
+        render();
+      }
+
+      function markItemServed(itemId) {
+        const item = state.items.find(i => i.id === itemId);
+        if (!item) return;
+        const session = sessionById(item.sessionId);
+        if (!session || session.waiterId !== state.currentWaiter.id) return;
+        if (item.status !== "READY") {
+          state.simFeedback = `Không thể xác nhận Đã phục vụ: suất ${item.name} hiện ở trạng thái ${item.status} (không phải READY). Đã tải lại trạng thái mới nhất.`;
+          persist();
+          render();
+          return;
+        }
+        item.status = "SERVED";
+        item.history.push(`${nowHm()} ${state.currentWaiter.id} xác nhận Đã phục vụ tại bàn ${session.tableCode}`);
+        syncBatchStatuses();
+        refreshPendingBill(session);
+        addAudit(state.currentWaiter.id, "UC-05 · FR-KIT-003 · AC-SRS-007", `Xác nhận Đã phục vụ suất ${item.id} (${item.name}) tại bàn ${session.tableCode}.`);
+        state.simFeedback = `Đã xác nhận phục vụ suất ${item.name} (${item.id}).`;
+        state.route = { screen: "session", sessionId: item.sessionId, itemId: null, tableCode: null };
+        persist();
+        render();
+      }
+
+      function submitItemCancel(itemId, reason) {
+        const item = state.items.find(i => i.id === itemId);
+        if (!item) return;
+        const cleanReason = String(reason ?? "").trim();
+        if (!cleanReason) {
+          state.simFeedback = "Bắt buộc nhập lý do hủy suất món (BR-ORD-10).";
+          render();
+          return;
+        }
+
+        if (state.cancelTargetSnapshotStatus && state.cancelTargetSnapshotStatus !== item.status) {
+          addAudit(state.currentWaiter.id, "ERR-06", `Từ chối hủy suất ${item.id} do trạng thái đã đổi từ ${state.cancelTargetSnapshotStatus} sang ${item.status}.`);
+          state.cancelTargetSnapshotStatus = item.status;
+          state.simFeedback = `Trạng thái suất ${item.id} vừa thay đổi thành ${statusLabel(item.status).text} (ERR-06). Đã tải lại chi tiết suất mới nhất.`;
+          state.route = { screen: "item", sessionId: item.sessionId, itemId: item.id, tableCode: null };
+          persist();
+          render();
+          return;
+        }
+
+        if (item.status === "SERVED") {
+          state.simFeedback = "Suất đã phục vụ không có thao tác hủy thông thường (FR-ORD-008).";
+          render();
+          return;
+        }
+
+        if (item.status === "PENDING" || item.status === "NEEDS_RESOLUTION") {
+          const wasException = item.status === "NEEDS_RESOLUTION";
+          item.status = "CANCELLED";
+          item.history.push(`${nowHm()} ${state.currentWaiter.id} hủy trực tiếp suất ${wasException ? "ngoại lệ" : "chưa chế biến"} · Lý do: ${cleanReason}`);
+          syncBatchStatuses();
+          refreshPendingBill(sessionById(item.sessionId));
+          addAudit(state.currentWaiter.id, "FR-ORD-008 · AC-SRS-010", `Hủy trực tiếp suất ${item.id} (${item.name}) — Lý do: ${cleanReason}.`);
+          state.cancelReasonDraft = "";
+          state.simFeedback = `Đã hủy hợp lệ suất ${item.name} (${item.id}). Suất đã hủy không tính vào hóa đơn.`;
+          state.route = { screen: "item", sessionId: item.sessionId, itemId: item.id, tableCode: null };
+          persist();
+          render();
+          return;
+        }
+
+        /* PREPARING or READY -> ApprovalRequest required */
+        const existingPending = state.approvals.find(a => a.itemId === item.id && a.status === "PENDING");
+        if (existingPending) {
+          state.simFeedback = `Đã có yêu cầu duyệt hủy ${existingPending.id} đang chờ quản lý xử lý.`;
+          render();
+          return;
+        }
+        const reqId = nextSeq("req", "APR-", 4);
+        state.approvals.unshift({
+          id: reqId,
+          itemId: item.id,
+          sessionId: item.sessionId,
+          itemName: item.name,
+          itemStatusAtRequest: item.status,
+          requestedBy: state.currentWaiter.id,
+          reason: cleanReason,
+          status: "PENDING",
+          createdAt: nowHm(),
+          decidedBy: null,
+          decidedAt: null
+        });
+        item.history.push(`${nowHm()} ${state.currentWaiter.id} gửi yêu cầu hủy ${reqId} (chờ Quản lý duyệt vì đang ${item.status}) · Lý do: ${cleanReason}`);
+        addAudit(state.currentWaiter.id, "UC-06 · FR-ORD-008 · AC-SRS-010", `Tạo yêu cầu duyệt hủy ${reqId} cho suất ${item.id} (${item.status}) — Lý do: ${cleanReason}.`);
+        state.cancelReasonDraft = "";
+        state.simFeedback = `Đã gửi yêu cầu ${reqId} tới Quản lý (vì món đang ở trạng thái ${statusLabel(item.status).text}). Theo dõi kết quả ngay tại màn hình này.`;
+        state.route = { screen: "item", sessionId: item.sessionId, itemId: item.id, tableCode: null };
+        persist();
+        render();
+      }
+
+      function refreshPendingBill(session) {
+        if (!session || session.status.startsWith("CLOSED") || session.bill?.status === "PAID") return;
+        if (session.status !== "PENDING_PAYMENT" || unresolvedItems(session.id).length) {
+          session.bill = null;
+          return;
+        }
+        const total = computeSessionTotal(session.id);
+        if (total <= 0) {
+          session.bill = null;
+          return;
+        }
+        if (session.bill) {
+          session.bill.total = total;
+          return;
+        }
+        session.bill = {
+          id: session.reopenedBillId ?? nextSeq("bill", "BILL-261124-", 2),
+          status: "PENDING_PAYMENT",
+          total,
+          method: null,
+          tendered: null,
+          change: null,
+          paidAt: null
+        };
+      }
+
+      function waiterRequestPayment(sessionId) {
+        const s = sessionById(sessionId);
+        if (!s || s.waiterId !== state.currentWaiter.id) return;
+        if (s.status !== "ACTIVE") {
+          state.simFeedback = `Phiên ${s.id} đã ở trạng thái ${statusLabelSession(s.status).text}.`;
+          render();
+          return;
+        }
+        if (state.uncertainBySession[sessionId]) {
+          state.simFeedback = "Phiên đang có đợt gọi Chưa rõ kết quả. Cần tra cứu đối chiếu trước khi khóa tính tiền.";
+          render();
+          return;
+        }
+        switchToPendingPayment(s, state.currentWaiter.id);
+      }
+
+      function confirmTableCleaned(tableCode) {
+        const table = state.tables[tableCode];
+        if (!table) return;
+        if (table.status !== "WAITING_CLEANING") {
+          state.simFeedback = `Không thể xác nhận dọn bàn ${tableCode}: bàn đang ở trạng thái ${table.status}, chưa phải Chờ dọn (FR-TAB-006).`;
+          render();
+          return;
+        }
+        table.status = "AVAILABLE";
+        table.cleanedBy = state.currentWaiter.id;
+        table.cleanedAt = nowHm();
+        addAudit(state.currentWaiter.id, "FR-TAB-006 · UC-09 · AC-SRS-017", `Xác nhận đã dọn thực tế bàn ${tableCode}; bàn chuyển về Sẵn sàng (AVAILABLE) cho lễ tân.`);
+        state.simFeedback = `Bàn ${tableCode} đã xác nhận dọn xong và chuyển sang trạng thái Sẵn sàng cho lễ tân đón lượt khách mới.`;
+        state.route = { screen: "sessions", sessionId: state.route.sessionId, itemId: null, tableCode: null };
+        persist();
+        render();
+      }
+
+      /* Simulator actions (KDS, Manager, POS, Presets) */
+      function kdsAdvance(itemId, nextStatus) {
+        const item = state.items.find(i => i.id === itemId);
+        if (!item) return;
+        if (nextStatus === "NEEDS_RESOLUTION") {
+          item.status = "NEEDS_RESOLUTION";
+          item.exceptionReason = "Hết nguyên liệu tại bếp";
+          item.history.push(`${nowHm()} Bếp (${item.stationId}) báo Không thể chế biến: ${item.exceptionReason}`);
+          addAudit("NV-BEP", "FR-KIT-004 · ERR-07", `Suất ${item.id} (${item.name}) chuyển Cần xử lý; chặn lập hóa đơn cho tới khi giải quyết.`);
+        } else if (nextStatus === "PREPARING" && item.status === "PENDING") {
+          item.status = "PREPARING";
+          item.history.push(`${nowHm()} Bếp (${item.stationId}) bắt đầu chế biến (PREPARING)`);
+          addAudit("NV-BEP", "FR-KIT-002", `Suất ${item.id} (${item.name}) -> Đang chế biến tại ${item.stationId}.`);
+        } else if (nextStatus === "READY" && (item.status === "PREPARING" || item.status === "PENDING")) {
+          item.status = "READY";
+          item.history.push(`${nowHm()} Bếp (${item.stationId}) hoàn tất -> Sẵn sàng phục vụ (READY)`);
+          addAudit("NV-BEP", "FR-KIT-003 · AC-SRS-007", `Suất ${item.id} (${item.name}) tại ${item.stationId} đã Sẵn sàng phục vụ; thông báo tới tablet.`);
+        }
+        syncBatchStatuses();
+        persist();
+        render();
+      }
+
+      function managerToggleStation(stationId) {
+        const st = state.stations[stationId];
+        if (!st) return;
+        st.accepting = !st.accepting;
+        st.pauseReason = st.accepting ? "" : "Quá tải thiết bị";
+        addAudit("NV-QL01", "FR-KIT-006 · ERR-04", `${st.name} (${stationId}) -> ${st.accepting ? "Mở nhận món mới" : "Ngừng nhận món mới (giữ nguyên phiếu cũ)"}.`);
+        persist();
+        render();
+      }
+
+      function managerDecideApproval(reqId, decision) {
+        const req = state.approvals.find(a => a.id === reqId);
+        if (!req || req.status !== "PENDING") return;
+        if (req.requestedBy === "NV-QL01") return; // R-31
+        const item = state.items.find(i => i.id === req.itemId);
+        req.decidedBy = "NV-QL01";
+        req.decidedAt = nowHm();
+        if (!item || item.status !== req.itemStatusAtRequest) {
+          req.status = "EXPIRED";
+          const reason = item ? `suất đã chuyển sang ${statusLabel(item.status).text}` : "suất không còn tồn tại";
+          if (item) item.history.push(`${req.decidedAt} Yêu cầu hủy ${req.id} hết hiệu lực vì ${reason}.`);
+          addAudit("NV-QL01", "UC-06 · FR-MGT-004", `Yêu cầu hủy ${req.id} hết hiệu lực vì ${reason}.`);
+          state.simFeedback = `Yêu cầu hủy ${req.id} đã hết hiệu lực. Tải lại chi tiết suất trước khi tạo yêu cầu mới.`;
+          persist();
+          render();
+          return;
+        }
+        req.status = decision;
+        if (decision === "APPROVED") {
+          item.status = "CANCELLED";
+          item.history.push(`${nowHm()} NV-QL01 duyệt yêu cầu ${req.id} -> Suất đã hủy (CANCELLED)`);
+          syncBatchStatuses();
+          refreshPendingBill(sessionById(item.sessionId));
+          addAudit("NV-QL01", "UC-06 · AC-SRS-010 · R-31", `Duyệt hủy ${req.id} cho suất ${item.id} (${item.name}). Không tính tiền suất này.`);
+        } else {
+          item.history.push(`${nowHm()} NV-QL01 từ chối yêu cầu ${req.id} -> Tiếp tục xử lý ở trạng thái ${item.status}`);
+          addAudit("NV-QL01", "UC-06 · R-31", `Từ chối yêu cầu hủy ${req.id} cho suất ${item.id}.`);
+        }
+        persist();
+        render();
+      }
+
+      function posSwitchPending(sessionId) {
+        const s = sessionById(sessionId);
+        if (!s || s.status !== "ACTIVE") return;
+        switchToPendingPayment(s, "NV-TN01");
+      }
+
+      function switchToPendingPayment(s, actorId) {
+        s.status = "PENDING_PAYMENT";
+        s.lockReason = `${actorId} yêu cầu tính tiền lúc ${nowHm()}. Phiên đã khóa gửi đợt gọi mới (FR-BIL-001).`;
+        refreshPendingBill(s);
+        addAudit(actorId, "FR-BIL-001 · UC-07", `Chuyển phiên ${s.id} (Bàn ${s.tableCode}) sang Chờ tính tiền; khóa thêm đợt mới.`);
+        state.simFeedback = `Phiên ${s.id} đã chuyển Chờ tính tiền.`;
+        persist();
+        render();
+      }
+
+      function posReopenActive(sessionId, reason) {
+        const s = sessionById(sessionId);
+        if (!s || s.status !== "PENDING_PAYMENT" || s.bill?.status === "PAID") return;
+        const cleanReason = reason.trim();
+        if (!cleanReason) {
+          state.simFeedback = "Nhập lý do để hủy yêu cầu tính tiền.";
+          render();
+          return;
+        }
+        const priorBillId = s.bill?.id;
+        if (priorBillId) s.reopenedBillId = priorBillId;
+        s.status = "ACTIVE";
+        s.lockReason = "";
+        s.bill = null;
+        addAudit("NV-TN01", "FR-BIL-006", `Thu ngân hủy yêu cầu tính tiền cho phiên ${s.id}${priorBillId ? ` và vô hiệu hóa hóa đơn ${priorBillId}` : ""}. Lý do: ${cleanReason}.`);
+        state.simFeedback = `Phiên ${s.id} đã mở lại để nhận đợt gọi món mới.`;
+        persist();
+        render();
+      }
+
+      function posPayBill(sessionId, method) {
+        const s = sessionById(sessionId);
+        if (!s || s.status !== "PENDING_PAYMENT") return;
+        const bill = s.bill;
+        if (!bill || bill.status !== "PENDING_PAYMENT" || bill.total <= 0 || unresolvedItems(sessionId).length) {
+          state.simFeedback = `Phiên ${s.id} chưa có hóa đơn đủ điều kiện thanh toán.`;
+          render();
+          return;
+        }
+        const total = bill.total;
+        const tendered = method === "CASH" ? Math.ceil((total + 50000) / 50000) * 50000 : total;
+        const change = tendered - total;
+        s.bill = {
+          ...bill,
+          status: "PAID",
+          total,
+          method,
+          tendered,
+          change,
+          paidAt: nowHm()
+        };
+        s.status = "CLOSED_PAID";
+        s.lockReason = `Hóa đơn ${s.bill.id} đã thanh toán ${money(total)} (${method === "CASH" ? "Tiền mặt" : "Chuyển khoản đã đối chiếu"}) lúc ${s.bill.paidAt}. Phiên đã đóng.`;
+        moveTableToCleaning(s);
+        addAudit("NV-TN01", "AC-SRS-005 · AC-SRS-015 · UC-07", `Chốt 1 hóa đơn ${s.bill.id} (${money(total)}) cho ${sessionBatches(sessionId).length} đợt; đóng phiên ${s.id}, bàn ${s.tableCode} -> Chờ dọn.`);
+        state.simFeedback = `Thu ngân đã thanh toán xong hóa đơn ${s.bill.id} (${money(total)}). Bàn ${s.tableCode} đã chuyển sang Bàn chờ dọn.`;
+        persist();
+        render();
+      }
+
+      function canCloseNoCharge(s) {
+        return (s.status === "ACTIVE" || s.status === "PENDING_PAYMENT")
+          && s.bill?.status !== "PAID"
+          && !state.uncertainBySession[s.id]
+          && unresolvedItems(s.id).length === 0
+          && computeSessionTotal(s.id) === 0;
+      }
+
+      function managerCloseNoCharge(sessionId, reason) {
+        const s = sessionById(sessionId);
+        if (!s || !canCloseNoCharge(s)) return;
+        const cleanReason = reason.trim();
+        if (!cleanReason) {
+          state.simFeedback = "Quản lý cần nhập lý do để kết thúc phiên không thu tiền.";
+          render();
+          return;
+        }
+        s.bill = null;
+        s.status = "CLOSED_NO_CHARGE";
+        s.lockReason = `Quản lý NV-QL01 kết thúc không thu tiền lúc ${nowHm()}. Lý do: ${cleanReason}.`;
+        moveTableToCleaning(s);
+        addAudit("NV-QL01", "FR-BIL-007 · UC-08 · AC-SRS-016", `Đóng phiên ${s.id} ở bàn ${s.tableCode} không thu tiền. Lý do: ${cleanReason}.`);
+        state.simFeedback = `Phiên ${s.id} đã kết thúc không thu tiền. Bàn ${s.tableCode} đang chờ dọn.`;
+        persist();
+        render();
+      }
+
+      function moveTableToCleaning(s) {
+        const table = state.tables[s.tableCode];
+        if (!table) return;
+        table.status = "WAITING_CLEANING";
+        table.closedSessionId = s.id;
+      }
+
+      function applyPreset(preset) {
+        state = buildInitialState();
+        if (preset === 1) {
+          state.netMode = "ONLINE";
+          state.route = { screen: "session", sessionId: "SES-261124-01", itemId: null, tableCode: null };
+          state.simFeedback = "Đã nạp Ca 1: Phiên B03 (4 khách · 18:30 · mã SM-8H3K). Bấm '+ Thêm đợt gọi' để gọi Bulgogi, Gà Cung Bảo, 2 suất Ramen và đồ uống.";
+        } else if (preset === 2) {
+          state.netMode = "OFFLINE";
+          const draft = createDraft("SES-261124-01");
+          const ramen = getMenu("M-RAMEN");
+          const bulgogi = getMenu("M-BULGOGI");
+          draft.units.push(
+            { uid: "U-OFF1", menuId: bulgogi.id, name: bulgogi.name, priceSnapshot: bulgogi.price, stationId: bulgogi.stationId, note: "Ít ngọt", errorReason: "" },
+            { uid: "U-OFF2", menuId: ramen.id, name: ramen.name, priceSnapshot: ramen.price, stationId: ramen.stationId, note: "Không hành", errorReason: "" }
+          );
+          draft.localSavedAt = nowHm();
+          state.route = { screen: "menu", sessionId: "SES-261124-01", itemId: null, tableCode: null };
+          state.simFeedback = "Đã nạp Ca 2: Đang ở chế độ Offline với bản nháp Chưa gửi tại B03 (KDS chưa có phiếu). Thử lưu/gửi rồi chuyển sang chế độ Mất phản hồi ở Khay bên dưới.";
+        } else if (preset === 3) {
+          state.netMode = "ONLINE";
+          state.stations["ST-WOK"].accepting = false;
+          state.stations["ST-WOK"].pauseReason = "Quá tải chảo lửa";
+          const draft = createDraft("SES-261124-01");
+          const kungpao = getMenu("M-KUNGPAO");
+          const ramen = getMenu("M-RAMEN");
+          draft.units.push(
+            { uid: "U-C3A", menuId: kungpao.id, name: kungpao.name, priceSnapshot: kungpao.price, stationId: kungpao.stationId, note: "Ít cay", errorReason: "" },
+            { uid: "U-C3B", menuId: ramen.id, name: ramen.name, priceSnapshot: ramen.price, stationId: ramen.stationId, note: "Trứng lòng đào", errorReason: "" }
+          );
+          draft.localSavedAt = nowHm();
+          state.route = { screen: "review", sessionId: "SES-261124-01", itemId: null, tableCode: null };
+          state.simFeedback = "Đã nạp Ca 3: Trạm ST-WOK vừa ngừng nhận món khi đang ở màn Xem lại đợt gọi. Bấm 'Gửi bếp -> Xác nhận gửi bếp' để kiểm chứng từ chối toàn đợt & giữ nháp.";
+        }
+        persist();
+        render();
+      }
+
+      /* Labels */
+      function statusLabelSession(status) {
+        if (status === "ACTIVE") return { text: "Đang phục vụ", tone: "active" };
+        if (status === "PENDING_PAYMENT") return { text: "Chờ tính tiền", tone: "warn" };
+        if (status === "CLOSED_PAID") return { text: "Đã đóng (Đã thu)", tone: "closed" };
+        return { text: "Đã đóng (Không thu)", tone: "closed" };
+      }
+
+      function statusLabel(status) {
+        switch (status) {
+          case "PENDING": return { text: "Chờ chế biến", tone: "active" };
+          case "PREPARING": return { text: "Đang chế biến", tone: "warn" };
+          case "READY": return { text: "Sẵn sàng phục vụ", tone: "ready" };
+          case "SERVED": return { text: "Đã phục vụ", tone: "closed" };
+          case "NEEDS_RESOLUTION": return { text: "Cần xử lý", tone: "error" };
+          case "CANCELLED": return { text: "Đã hủy", tone: "closed" };
+          default: return { text: status, tone: "closed" };
+        }
+      }
+
+      /* Rendering */
+      function render() {
+        renderTopbar();
+        renderTabletMain();
+        renderSimulatorDeck();
+      }
+
+      function renderTopbar() {
+        const mySessions = state.sessions.filter(s => s.waiterId === state.currentWaiter.id);
+        const activeCount = mySessions.filter(s => s.status === "ACTIVE" || s.status === "PENDING_PAYMENT").length;
+        const cleaningTables = Object.values(state.tables).filter(t => t.status === "WAITING_CLEANING");
+
+        document.getElementById("nav-sessions-count").textContent = String(activeCount);
+        document.getElementById("nav-cleaning-count").textContent = String(cleaningTables.length);
+
+        const navSessions = document.getElementById("nav-sessions");
+        const navCleaning = document.getElementById("nav-cleaning");
+        const isCleanRoute = state.route.screen === "cleaning" || state.route.screen === "confirm-clean";
+        navSessions.setAttribute("aria-current", isCleanRoute ? "false" : "page");
+        navCleaning.setAttribute("aria-current", isCleanRoute ? "page" : "false");
+
+        const pill = document.getElementById("tablet-net-pill");
+        const pillText = document.getElementById("tablet-net-text");
+        const uncertainCount = Object.keys(state.uncertainBySession).length;
+        pill.dataset.offline = state.netMode === "OFFLINE" ? "true" : "false";
+        pill.dataset.uncertain = uncertainCount > 0 ? "true" : "false";
+        if (state.netMode === "OFFLINE") {
+          pillText.textContent = "Mất mạng · Nháp cục bộ";
+        } else if (state.netMode === "TIMEOUT_SAVED" || state.netMode === "TIMEOUT_NOT_SAVED") {
+          pillText.textContent = "Mạng chập chờn · Giả lập đứt phản hồi";
+        } else {
+          pillText.textContent = "Trực tuyến · Kết nối ổn định";
+        }
+
+        const ribbon = document.getElementById("tablet-ribbon");
+        const ribbonText = document.getElementById("tablet-ribbon-text");
+        const ribbonActions = document.getElementById("tablet-ribbon-actions");
+        const readyItems = state.items.filter(i => {
+          const s = sessionById(i.sessionId);
+          return s && s.waiterId === state.currentWaiter.id && i.status === "READY";
+        });
+        const exceptionItems = state.items.filter(i => {
+          const s = sessionById(i.sessionId);
+          return s && s.waiterId === state.currentWaiter.id && i.status === "NEEDS_RESOLUTION";
+        });
+
+        ribbonActions.innerHTML = "";
+        if (uncertainCount > 0) {
+          const sid = Object.keys(state.uncertainBySession)[0];
+          ribbon.hidden = false;
+          ribbon.dataset.tone = "warning";
+          ribbonText.textContent = `Cảnh báo: Phiên ${sid} có đợt gọi Chưa rõ kết quả — cần tra mã yêu cầu trước khi gửi mới.`;
+          const btn = document.createElement("button");
+          btn.className = "btn btn-sm btn-amber";
+          btn.textContent = "Mở đối chiếu mã";
+          btn.onclick = () => { state.route = { screen: "uncertain", sessionId: sid, itemId: null, tableCode: null }; render(); };
+          ribbonActions.appendChild(btn);
+        } else if (exceptionItems.length > 0) {
+          const first = exceptionItems[0];
+          ribbon.hidden = false;
+          ribbon.dataset.tone = "error";
+          ribbonText.textContent = `Bếp báo không thể chế biến: ${first.name} (${first.exceptionReason}) — Đang chặn lập hóa đơn.`;
+          const btn = document.createElement("button");
+          btn.className = "btn btn-sm btn-primary";
+          btn.textContent = "Xử lý suất";
+          btn.onclick = () => { state.route = { screen: "item", sessionId: first.sessionId, itemId: first.id, tableCode: null }; render(); };
+          ribbonActions.appendChild(btn);
+        } else if (readyItems.length > 0) {
+          const first = readyItems[0];
+          const s = sessionById(first.sessionId);
+          ribbon.hidden = false;
+          ribbon.dataset.tone = "ready";
+          ribbonText.textContent = `Bếp báo Sẵn sàng phục vụ (${readyItems.length} suất): ${first.name} tại bàn ${s.tableCode}.`;
+          const btn = document.createElement("button");
+          btn.className = "btn btn-sm btn-jade";
+          btn.textContent = `Mở bàn ${s.tableCode}`;
+          btn.onclick = () => { state.route = { screen: "session", sessionId: s.id, itemId: null, tableCode: null }; render(); };
+          ribbonActions.appendChild(btn);
+        } else {
+          ribbon.hidden = true;
+        }
+
+        const routeTitles = {
+          sessions: "Phiên được giao",
+          session: `Chi tiết phiên ${state.route.sessionId || ""}`,
+          menu: "Thực đơn gọi món & Bản nháp",
+          review: "Xem lại đợt gọi",
+          confirm: "Xác nhận gửi bếp",
+          uncertain: "Đợt gọi · Chưa rõ kết quả",
+          item: `Chi tiết suất ${state.route.itemId || ""}`,
+          "cancel-item": `Yêu cầu hủy suất ${state.route.itemId || ""}`,
+          cleaning: "Bàn chờ dọn",
+          "confirm-clean": `Xác nhận dọn bàn ${state.route.tableCode || ""}`
+        };
+        document.getElementById("tablet-route-label").textContent = "Màn hình: " + (routeTitles[state.route.screen] || state.route.screen);
+      }
+
+      function renderTabletMain() {
+        const main = document.getElementById("tablet-main");
+        const feedbackHtml = state.simFeedback
+          ? `<div class="callout" style="margin-bottom:14px;" id="tablet-feedback"><strong>Thông báo thao tác</strong>${escapeHtml(state.simFeedback)}</div>`
+          : "";
+
+        let content = "";
+        switch (state.route.screen) {
+          case "sessions": content = renderSessionsScreen(); break;
+          case "session": content = renderSessionDetailScreen(state.route.sessionId); break;
+          case "menu": content = renderMenuScreen(state.route.sessionId); break;
+          case "review": content = renderReviewScreen(state.route.sessionId); break;
+          case "confirm": content = renderConfirmSendScreen(state.route.sessionId); break;
+          case "uncertain": content = renderUncertainScreen(state.route.sessionId); break;
+          case "item": content = renderItemDetailScreen(state.route.itemId); break;
+          case "cancel-item": content = renderCancelItemScreen(state.route.itemId); break;
+          case "cleaning": content = renderCleaningScreen(); break;
+          case "confirm-clean": content = renderConfirmCleanScreen(state.route.tableCode); break;
+          default: content = renderSessionsScreen();
+        }
+        main.innerHTML = feedbackHtml + content;
+        bindMainEvents();
+      }
+
+      function renderSessionsScreen() {
+        const mySessions = state.sessions.filter(s => s.waiterId === state.currentWaiter.id);
+        const filtered = mySessions.filter(s => {
+          if (state.sessionFilter === "ALL") return true;
+          if (state.sessionFilter === "CLOSED") return s.status.startsWith("CLOSED");
+          return s.status === state.sessionFilter;
+        });
+
+        const cards = filtered.map(s => {
+          const st = statusLabelSession(s.status);
+          const batches = sessionBatches(s.id);
+          const items = sessionItems(s.id);
+          const readyCount = items.filter(i => i.status === "READY").length;
+          const draft = state.draftsBySession[s.id];
+          const uncertain = state.uncertainBySession[s.id];
+          const total = computeSessionTotal(s.id);
+
+          return `
+            <article class="session-card" data-status="${s.status}" data-testid="session-card-${s.tableCode}">
+              <div class="session-card-head">
+                <div>
+                  <div class="eyebrow">${escapeHtml(s.id)}</div>
+                  <h2 class="session-table">Bàn ${escapeHtml(s.tableCode)} · ${s.guests} khách</h2>
+                  <p class="session-meta">${s.reservationCode ? `Đặt bàn ${escapeHtml(s.reservationCode)} · ${escapeHtml(s.scheduledTime)}` : "Khách vãng lai"} · Mở lúc ${escapeHtml(s.openedAt)}</p>
+                </div>
+                <span class="badge" data-tone="${st.tone}">${st.text}</span>
+              </div>
+              <div class="session-stats">
+                <div><div class="stat-label">Đợt đã lưu</div><div class="stat-val">${batches.length} đợt</div></div>
+                <div><div class="stat-label">Tổng suất hợp lệ</div><div class="stat-val">${items.filter(i => i.status !== "CANCELLED").length} suất</div></div>
+                <div><div class="stat-label">Tạm tính</div><div class="stat-val">${money(total)}</div></div>
+              </div>
+              <div class="session-flags">
+                ${readyCount > 0 ? `<span class="badge" data-tone="ready">${readyCount} suất sẵn sàng phục vụ</span>` : ""}
+                ${draft && draft.units.length ? `<span class="badge" data-tone="warn">Nháp: Chưa gửi (${draft.units.length} suất)</span>` : ""}
+                ${uncertain ? `<span class="badge" data-tone="error">Chưa rõ kết quả (${escapeHtml(uncertain.idempotencyKey)})</span>` : ""}
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" data-open-session="${s.id}" data-testid="open-session-${s.tableCode}">Mở chi tiết phiên</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <div class="screen-head">
+            <div>
+              <span class="eyebrow">FR-ORD-001 · AC-SRS-013</span>
+              <h1 class="screen-title">Phiên phục vụ được giao</h1>
+              <p class="screen-sub">Chỉ hiển thị các bàn do ${escapeHtml(state.currentWaiter.name)} phụ trách chính. Phiên của bồi bàn khác (Bàn B04 · NV-BB02) bị ẩn và chặn truy cập.</p>
+            </div>
+          </div>
+          <div class="filter-strip">
+            <div class="pill-tabs" role="group" aria-label="Lọc trạng thái phiên">
+              ${[
+                ["ALL", "Tất cả"],
+                ["ACTIVE", "Đang phục vụ"],
+                ["PENDING_PAYMENT", "Chờ tính tiền"],
+                ["CLOSED", "Đã đóng"]
+              ].map(([key, label]) => `
+                <button type="button" class="pill-tab" data-session-filter="${key}" aria-pressed="${state.sessionFilter === key}">${label}</button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="sessions-grid">${cards || `<div class="callout">Không có phiên nào trong bộ lọc này.</div>`}</div>
+        `;
+      }
+
+      function renderSessionDetailScreen(sessionId) {
+        const s = sessionById(sessionId);
+        if (!s) return `<div class="callout" data-tone="error">Không tìm thấy phiên.</div>`;
+        const st = statusLabelSession(s.status);
+        const batches = sessionBatches(s.id);
+        const draft = state.draftsBySession[s.id];
+        const uncertain = state.uncertainBySession[s.id];
+        const total = computeSessionTotal(s.id);
+        const pendingItems = unresolvedItems(s.id);
+        let billNote = "Các đợt gọi trong phiên được tổng hợp vào một hóa đơn chung.";
+        if (s.status === "CLOSED_NO_CHARGE") {
+          billNote = "Phiên kết thúc không thu tiền.";
+        } else if (s.bill?.status === "PAID") {
+          billNote = `Đã thanh toán lúc ${s.bill.paidAt}.`;
+        } else if (s.status === "PENDING_PAYMENT") {
+          if (pendingItems.length) {
+            billNote = `Còn ${pendingItems.length} suất chưa xử lý (${pendingItems.map(item => item.name).join(", ")}). Hóa đơn được lập khi mọi suất đã phục vụ hoặc hủy hợp lệ.`;
+          } else if (!s.bill) {
+            billNote = "Phiên không có khoản phải thu. Quản lý có thể kết thúc phiên không thu tiền.";
+          } else {
+            billNote = "Hóa đơn đã lập và đang chờ thu ngân thanh toán.";
+          }
+        }
+
+        const lockBanner = s.status !== "ACTIVE"
+          ? `<div class="callout" data-tone="${s.status === "PENDING_PAYMENT" ? "warn" : "error"}">
+               <strong>Đã khóa gửi đợt gọi mới (FR-BIL-001)</strong>
+               ${escapeHtml(s.lockReason || "Phiên không còn ở trạng thái đang phục vụ.")}
+             </div>`
+          : "";
+
+        const uncertainBanner = uncertain
+          ? `<div class="callout" data-tone="warn">
+               <strong>Có yêu cầu gửi bếp Chưa rõ kết quả (${escapeHtml(uncertain.idempotencyKey)})</strong>
+               Cần tra cứu mã yêu cầu với máy chủ trước khi tạo thêm đợt gọi mới (ERR-05).
+               <div class="btn-row" style="margin-top:8px;">
+                 <button type="button" class="btn btn-sm btn-amber" id="btn-goto-uncertain" data-testid="goto-uncertain">Tra cứu mã yêu cầu ngay</button>
+               </div>
+             </div>`
+          : "";
+
+        const draftBanner = draft && draft.units.length && s.status === "ACTIVE"
+          ? `<div class="callout" data-tone="warn">
+               <strong>Đang có bản nháp cục bộ · Nhãn: Chưa gửi (${draft.units.length} suất)</strong>
+               Bản nháp này chưa được lưu trên máy chủ và chưa xuất hiện tại KDS bếp (FR-ORD-010, AC-SRS-012).
+               <div class="btn-row" style="margin-top:8px;">
+                 <button type="button" class="btn btn-sm btn-amber" id="btn-resume-draft" data-testid="resume-draft">Sửa / Xem lại bản nháp</button>
+               </div>
+             </div>`
+          : "";
+
+        const batchesHtml = batches.length
+          ? batches.map(b => {
+              const bItems = state.items.filter(i => i.batchId === b.id);
+              const batchText = b.status === "COMPLETED" ? "Hoàn tất (COMPLETED)" : b.status === "PARTIALLY_RESOLVED" ? "Đang xử lý dở (PARTIAL)" : "Đã gửi bếp (SUBMITTED)";
+              return `
+                <article class="batch-box" data-testid="batch-${b.id}">
+                  <div class="batch-head">
+                    <div>
+                      <span class="batch-id">Đợt #${b.batchNo} · ${escapeHtml(b.id)}</span>
+                      <span class="batch-meta"> · Gửi lúc ${escapeHtml(b.createdAt)} · Khóa: ${escapeHtml(b.idempotencyKey)}</span>
+                    </div>
+                    <span class="badge" data-tone="${b.status === "COMPLETED" ? "ready" : "active"}">${batchText}</span>
+                  </div>
+                  <div>
+                    ${bItems.map(item => {
+                      const ist = statusLabel(item.status);
+                      return `
+                        <div class="item-row" data-testid="item-row-${item.id}">
+                          <div class="item-row-main">
+                            <div class="item-title-line">
+                              <span class="item-name">${escapeHtml(item.name)}</span>
+                              <span class="item-code">${escapeHtml(item.id)}</span>
+                              <span class="item-station">${escapeHtml(item.stationId)} · ${escapeHtml(item.ticketId)}</span>
+                              <span class="badge" data-tone="${ist.tone}">${ist.text}</span>
+                            </div>
+                            ${item.note ? `<div class="item-note">Ghi chú: ${escapeHtml(item.note)}</div>` : ""}
+                            ${item.exceptionReason ? `<div class="item-note" style="color:#ffbfb2;">Bếp báo lỗi: ${escapeHtml(item.exceptionReason)}</div>` : ""}
+                            <div class="item-subinfo">Giá chốt: ${money(item.price)}</div>
+                          </div>
+                          <div class="item-actions">
+                            ${item.status === "READY" ? `<button type="button" class="btn btn-sm btn-jade" data-serve-item="${item.id}" data-testid="serve-${item.id}">Xác nhận Đã phục vụ</button>` : ""}
+                            <button type="button" class="btn btn-sm" data-open-item="${item.id}" data-testid="detail-${item.id}">Chi tiết suất</button>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </article>
+              `;
+            }).join("")
+          : `<div class="callout">Phiên chưa có đợt gọi món nào đã lưu trên máy chủ. Bấm <strong>+ Thêm đợt gọi</strong> để mở thực đơn.</div>`;
+
+        const canAddOrder = s.status === "ACTIVE" && !uncertain;
+        return `
+          <div class="screen-head">
+            <div>
+              <span class="eyebrow">${escapeHtml(s.id)} · BÀN ${escapeHtml(s.tableCode)}</span>
+              <h1 class="screen-title">Chi tiết phiên · Bàn ${escapeHtml(s.tableCode)} (${s.guests} khách)</h1>
+              <p class="screen-sub">${s.reservationCode ? `Mã đặt bàn ${escapeHtml(s.reservationCode)} (${escapeHtml(s.scheduledTime)}) · ` : ""}Mở lúc ${escapeHtml(s.openedAt)} · Phụ trách: ${escapeHtml(s.waiterName)}</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-back-sessions" data-testid="back-sessions">← Danh sách phiên</button>
+              <button type="button" class="btn btn-primary" id="btn-add-batch" data-testid="add-batch" ${canAddOrder ? "" : "disabled"}>
+                ${draft && draft.units.length ? "Tiếp tục bản nháp" : "+ Thêm đợt gọi"}
+              </button>
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <div class="ledger-stack">
+              ${lockBanner}
+              ${uncertainBanner}
+              ${draftBanner}
+              ${batchesHtml}
+            </div>
+
+            <aside class="bill-sheet" aria-label="Tính tiền phiên">
+              <div class="bill-sheet-head">
+                <h3>${s.bill ? `Hóa đơn ${escapeHtml(s.bill.id)}` : `Tính tiền bàn ${escapeHtml(s.tableCode)}`}</h3>
+                <span class="bill-seal">勘定</span>
+              </div>
+              <dl class="bill-dl">
+                <div><dt>Trạng thái phiên</dt><dd>${st.text}</dd></div>
+                <div><dt>Số đợt đã lưu</dt><dd>${batches.length} đợt</dd></div>
+                <div><dt>Suất tính tiền</dt><dd>${sessionItems(s.id).filter(i => i.status !== "CANCELLED").length} suất</dd></div>
+                <div><dt>Suất đã hủy (0đ)</dt><dd>${sessionItems(s.id).filter(i => i.status === "CANCELLED").length} suất</dd></div>
+                <div><dt>Suất chưa xử lý xong</dt><dd>${pendingItems.length} suất</dd></div>
+              </dl>
+              <div class="bill-total">
+                <span>${s.bill ? "Tổng hóa đơn" : "Tổng tạm tính"}</span>
+                <span data-testid="session-total">${money(s.bill?.total ?? total)}</span>
+              </div>
+              <p class="bill-note" data-testid="session-bill-note">${escapeHtml(billNote)}</p>
+              <div class="btn-row">
+                ${s.status === "ACTIVE" ? `<button type="button" class="btn btn-primary" id="btn-request-bill" data-testid="request-bill" ${uncertain ? "disabled" : ""}>Yêu cầu tính tiền</button>` : ""}
+                ${state.tables[s.tableCode]?.status === "WAITING_CLEANING" ? `<button type="button" class="btn btn-jade" id="btn-goto-clean-table" data-testid="goto-clean-${s.tableCode}">Đi xác nhận dọn bàn ${escapeHtml(s.tableCode)}</button>` : ""}
+              </div>
+            </aside>
+          </div>
+        `;
+      }
+
+      function renderMenuScreen(sessionId) {
+        const s = sessionById(sessionId);
+        if (!s || s.status !== "ACTIVE") {
+          return `<div class="callout" data-tone="error">Phiên không còn cho phép gọi món.</div>`;
+        }
+        const draft = state.draftsBySession[sessionId] || createDraft(sessionId);
+        const query = foldText(state.menuQuery);
+        const filteredDishes = state.menu.filter(d => {
+          if (state.menuFilter !== "ALL" && d.cuisine !== state.menuFilter) return false;
+          if (state.onlyAvailable && !d.available) return false;
+          if (query && !foldText(d.name + " " + d.desc + " " + d.cuisine).includes(query)) return false;
+          return true;
+        });
+
+        const dishesHtml = filteredDishes.map(d => {
+          const st = state.stations[d.stationId];
+          return `
+            <article class="dish-card" data-unavailable="${!d.available}" data-testid="dish-card-${d.id}">
+              <div class="dish-top">
+                <h3 class="dish-name">${escapeHtml(d.name)}</h3>
+                <span class="dish-price">${money(d.price)}</span>
+              </div>
+              <p class="dish-desc">${escapeHtml(d.desc)}</p>
+              <div class="dish-foot">
+                <span class="station-tag" data-paused="${!st.accepting}">${escapeHtml(d.cuisine)} · ${escapeHtml(d.stationId)}${!st.accepting ? " (Ngừng nhận)" : ""}</span>
+                ${d.available
+                  ? `<button type="button" class="btn btn-sm btn-primary" data-add-dish="${d.id}" data-testid="add-${d.id}">+ 1 suất</button>`
+                  : `<span class="badge" data-tone="error">Hết món</span>`}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        const allergyWords = ["di ung", "hai san", "dau phong", "tom", "me", "sua", "trung"];
+        const draftHtml = draft.units.length
+          ? draft.units.map((u, idx) => {
+              const hasAllergy = allergyWords.some(w => foldText(u.note).includes(w));
+              return `
+                <div class="draft-unit" data-has-error="${Boolean(u.errorReason)}" data-testid="draft-unit-${idx}">
+                  <div class="draft-unit-head">
+                    <span class="draft-unit-title">Suất #${idx + 1} · ${escapeHtml(u.name)}</span>
+                    <div class="btn-row">
+                      <span style="font-size:12px; color:var(--copper);">${money(u.priceSnapshot)}</span>
+                      <button type="button" class="btn btn-sm" data-remove-unit="${u.uid}" data-testid="remove-unit-${idx}" aria-label="Xóa suất">Bỏ</button>
+                    </div>
+                  </div>
+                  <input type="text" class="text-input" data-note-uid="${u.uid}" data-testid="note-unit-${idx}" value="${escapeHtml(u.note)}" maxlength="120" placeholder="Ghi chú riêng cho suất #${idx + 1} (cay, dị ứng…)">
+                  <div class="quick-chips">
+                    ${["Ít cay", "Không hành", "Sốt để riêng", "Khách báo dị ứng"].map(chip => `
+                      <button type="button" class="chip-btn" data-chip-uid="${u.uid}" data-chip-text="${chip}">${chip}</button>
+                    `).join("")}
+                  </div>
+                  ${hasAllergy ? `<div class="allergy-hint">Lưu ý FR-ORD-004: Thông tin dị ứng đi kèm phiếu bếp, không thay thế cam kết an toàn tuyệt đối.</div>` : ""}
+                  ${u.errorReason ? `<div class="allergy-hint" style="color:#ffb4a4;">${escapeHtml(u.errorReason)}</div>` : ""}
+                </div>
+              `;
+            }).join("")
+          : `<div class="callout">Chưa chọn suất nào. Bấm <strong>+ 1 suất</strong> ở thực đơn; thêm nhiều lần cùng một món để ghi chú riêng từng suất (BR-ORD-07).</div>`;
+
+        return `
+          <div class="screen-head">
+            <div>
+              <span class="eyebrow">FR-ORD-002 · FR-ORD-003 · FR-ORD-004 · BR-ORD-07</span>
+              <h1 class="screen-title">Thực đơn gọi món · Bàn ${escapeHtml(s.tableCode)}</h1>
+              <p class="screen-sub">Mỗi lần bấm thêm tạo một suất độc lập để theo dõi bếp và ghi chú riêng. Bản nháp chưa gửi không xuất hiện ở KDS.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-back-session-from-menu" data-testid="back-session-menu">← Chi tiết phiên</button>
+            </div>
+          </div>
+
+          <div class="order-split">
+            <div>
+              <div class="menu-toolbar">
+                <div class="search-row">
+                  <input type="search" class="text-input" id="menu-search-input" data-testid="menu-search" value="${escapeHtml(state.menuQuery)}" placeholder="Tìm món Hàn, Trung, Nhật hoặc đồ uống…">
+                  <label class="check-label">
+                    <input type="checkbox" id="menu-only-available" ${state.onlyAvailable ? "checked" : ""}>
+                    <span>Chỉ món còn bán</span>
+                  </label>
+                </div>
+                <div class="pill-tabs">
+                  ${["ALL", "Hàn Quốc", "Trung Quốc", "Nhật Bản", "Đồ uống"].map(c => `
+                    <button type="button" class="pill-tab" data-menu-cat="${c}" aria-pressed="${state.menuFilter === c}">${c === "ALL" ? "Tất cả" : c}</button>
+                  `).join("")}
+                </div>
+              </div>
+              <div class="menu-grid">${dishesHtml || `<div class="callout">Không tìm thấy món khớp từ khóa.</div>`}</div>
+            </div>
+
+            <aside class="draft-panel" aria-label="Bản nháp đợt gọi">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <span class="eyebrow">Bản nháp đợt mới</span>
+                  <h2 style="font:500 19px/1.2 var(--serif); margin-top:2px;">Phiếu nháp (${draft.units.length} suất)</h2>
+                </div>
+                <span class="badge" data-tone="warn">Chưa gửi</span>
+              </div>
+              <div style="font-size:12px; color:var(--dim);">
+                Mã yêu cầu: <span class="mono-token">${escapeHtml(draft.idempotencyKey)}</span>
+                ${draft.localSavedAt ? ` · Lưu cục bộ lúc ${escapeHtml(draft.localSavedAt)}` : ""}
+              </div>
+              <div class="draft-list">${draftHtml}</div>
+              <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:8px; border-top:1px solid var(--line);">
+                <span style="color:var(--muted);">Tạm tính đợt này</span>
+                <strong style="font:600 18px/1 var(--serif); color:var(--copper);">${money(draft.units.reduce((a, b) => a + b.priceSnapshot, 0))}</strong>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn" id="btn-save-draft-local" data-testid="save-draft-local" ${draft.units.length ? "" : "disabled"}>Lưu nháp cục bộ</button>
+                <button type="button" class="btn btn-primary" id="btn-goto-review" data-testid="goto-review" ${draft.units.length ? "" : "disabled"}>Xem lại đợt gọi →</button>
+              </div>
+            </aside>
+          </div>
+        `;
+      }
+
+      function renderReviewScreen(sessionId) {
+        const s = sessionById(sessionId);
+        const draft = state.draftsBySession[sessionId];
+        if (!s || !draft) return `<div class="callout">Không có bản nháp để xem lại.</div>`;
+        const total = draft.units.reduce((a, b) => a + b.priceSnapshot, 0);
+
+        return `
+          <div class="screen-head">
+            <div>
+              <span class="eyebrow">FR-ORD-005 · FR-ORD-007 · ERR-03 · ERR-04</span>
+              <h1 class="screen-title">Xem lại đợt gọi · Bàn ${escapeHtml(s.tableCode)}</h1>
+              <p class="screen-sub">Kiểm tra từng suất, ghi chú và trạm chế biến dự kiến trước khi chuyển sang bước Xác nhận gửi bếp.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-edit-draft" data-testid="edit-draft">← Sửa món (Về thực đơn)</button>
+            </div>
+          </div>
+
+          <div class="focused-layout">
+            ${draft.lastError ? `
+              <div class="callout" data-tone="error" data-testid="review-error-box">
+                <strong>Không thể gửi đợt gọi (${escapeHtml(draft.lastError.code)})</strong>
+                ${escapeHtml(draft.lastError.message)}
+              </div>
+            ` : ""}
+
+            <div class="card-box" data-accent="red">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                <div>
+                  <span class="badge" data-tone="warn">Nháp · Chưa gửi bếp</span>
+                  <span style="margin-left:8px; font-size:12.5px; color:var(--muted);">Mã yêu cầu (Idempotency-Key): <span class="mono-token">${escapeHtml(draft.idempotencyKey)}</span></span>
+                </div>
+                <strong style="font:600 18px/1 var(--serif); color:var(--copper);">Tổng đợt: ${money(total)}</strong>
+              </div>
+
+              <table class="review-table">
+                <thead>
+                  <tr>
+                    <th>Suất</th>
+                    <th>Món &amp; Ghi chú riêng</th>
+                    <th>Trạm dự kiến</th>
+                    <th>Giá</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${draft.units.map((u, idx) => {
+                    const st = state.stations[u.stationId];
+                    return `
+                      <tr class="${u.errorReason ? "review-row-error" : ""}" data-testid="review-row-${idx}">
+                        <td>#${idx + 1}</td>
+                        <td>
+                          <strong>${escapeHtml(u.name)}</strong>
+                          ${u.note ? `<div style="font-size:12px; color:var(--amber);">Ghi chú: ${escapeHtml(u.note)}</div>` : `<div style="font-size:12px; color:var(--dim);">Không có ghi chú</div>`}
+                          ${u.errorReason ? `<div style="font-size:12px; color:#ffb4a4; margin-top:3px;"><strong>Lỗi:</strong> ${escapeHtml(u.errorReason)}</div>` : ""}
+                        </td>
+                        <td>${escapeHtml(u.stationId)} (${st ? (st.accepting ? "Hoạt động" : "Ngừng nhận") : "Chưa cấu hình"})</td>
+                        <td style="font-variant-numeric:tabular-nums;">${money(u.priceSnapshot)}</td>
+                        <td><button type="button" class="btn btn-sm" data-review-remove="${u.uid}" data-testid="review-remove-${idx}">Bỏ suất</button></td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+
+              <div class="btn-row" style="justify-content:space-between;">
+                <button type="button" class="btn" id="btn-review-back-menu">← Sửa món hoặc thêm ghi chú</button>
+                <button type="button" class="btn btn-primary" id="btn-open-confirm-send" data-testid="open-confirm-send" ${draft.units.length ? "" : "disabled"}>
+                  Gửi bếp →
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderConfirmSendScreen(sessionId) {
+        const s = sessionById(sessionId);
+        const draft = state.draftsBySession[sessionId];
+        if (!s || !draft) return `<div class="callout">Không có dữ liệu đợt gọi.</div>`;
+        const stationsInvolved = [...new Set(draft.units.map(u => u.stationId))];
+
+        return `
+          <div class="screen-head">
+            <div>
+              <span class="eyebrow">HÌNH 4A · XÁC NHẬN GỬI BẾP (FR-ORD-005, FR-ORD-006)</span>
+              <h1 class="screen-title">Xác nhận gửi bếp · Bàn ${escapeHtml(s.tableCode)}</h1>
+              <p class="screen-sub">Đợt gọi sau khi máy chủ xác nhận sẽ chốt giá tại thời điểm gửi và tách phiếu KDS tới từng trạm.</p>
+            </div>
+          </div>
+
+          <div class="focused-layout">
+            <div class="card-box" data-accent="red">
+              <div class="callout" data-tone="${state.netMode === "OFFLINE" ? "warn" : "active"}">
+                <strong>Kiểm tra trước khi gửi</strong>
+                ${state.netMode === "OFFLINE"
+                  ? "Tablet đang mất mạng. Nếu bấm xác nhận, hệ thống giữ bản nháp ở nhãn Chưa gửi trên thiết bị và không tạo phiếu bếp (FR-ORD-010)."
+                  : `Sẽ gửi ${draft.units.length} suất tới ${stationsInvolved.length} trạm (${stationsInvolved.join(", ")}) với mã chống gửi trùng ${draft.idempotencyKey}.`}
+              </div>
+              <dl class="bill-dl" style="color:var(--cream); border-top:1px solid var(--line); padding-top:8px;">
+                <div style="border-bottom-color:var(--line);"><dt style="color:var(--dim);">Phiên &amp; Bàn</dt><dd>${escapeHtml(s.id)} · Bàn ${escapeHtml(s.tableCode)}</dd></div>
+                <div style="border-bottom-color:var(--line);"><dt style="color:var(--dim);">Mã yêu cầu (Idempotency-Key)</dt><dd class="mono-token">${escapeHtml(draft.idempotencyKey)}</dd></div>
+                <div style="border-bottom-color:var(--line);"><dt style="color:var(--dim);">Tổng số suất</dt><dd>${draft.units.length} suất</dd></div>
+                <div style="border-bottom-color:var(--line);"><dt style="color:var(--dim);">Tổng tiền đợt gọi</dt><dd style="color:var(--copper);">${money(draft.units.reduce((a, b) => a + b.priceSnapshot, 0))}</dd></div>
+              </dl>
+              <div class="btn-row" style="justify-content:space-between;">
+                <button type="button" class="btn" id="btn-back-to-review" data-testid="back-to-review">← Quay lại Xem lại đợt gọi</button>
+                <button type="button" class="btn btn-primary" id="btn-confirm-send-now" data-testid="confirm-send-now">Xác nhận gửi bếp</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderUncertainScreen(sessionId) {
+        const s = sessionById(sessionId);
+        const u = state.uncertainBySession[sessionId];
+        if (!s || !u) return `<div class="callout">Không còn yêu cầu nào ở trạng thái Chưa rõ kết quả.</div>`;
+        const knownUnsent = isUncertainRequestUnsent(u);
+
+        return `
+          <div class="screen-head">
+            <div>
+              <span class="eyebrow">HÌNH 4A · ERR-05 · AC-SRS-008 · SRS §12.1</span>
+              <h1 class="screen-title">Đợt gọi · Chưa rõ kết quả</h1>
+              <p class="screen-sub">Đã bấm gửi cho bàn ${escapeHtml(s.tableCode)} nhưng mất phản hồi từ máy chủ. Bắt buộc tra mã yêu cầu trước khi gửi lại để tránh trùng đơn.</p>
+            </div>
+          </div>
+
+          <div class="focused-layout">
+            <div class="card-box" data-accent="red">
+              <div class="callout" data-tone="warn" data-testid="uncertain-banner">
+                <strong>${knownUnsent ? "Trạng thái: Máy chủ chưa lưu đợt gọi" : "Trạng thái: Chưa rõ kết quả (ERR-05)"}</strong>
+                Mã yêu cầu đã phát đi: <span class="mono-token">${escapeHtml(u.idempotencyKey)}</span> (${u.units.length} suất lúc ${escapeHtml(u.startedAt)}).
+              </div>
+
+              ${u.lookupChecked ? `
+                <div class="callout" data-tone="${u.lookupResult.state === "NOT_FOUND" ? "ready" : "error"}" data-testid="lookup-outcome">
+                  <strong>${u.lookupResult.state === "REJECTED" ? "Kết quả gửi lại" : "Kết quả tra cứu máy chủ"}</strong>
+                  ${escapeHtml(u.lookupResult.message)}
+                </div>
+              ` : ""}
+
+              <table class="review-table">
+                <thead>
+                  <tr><th>Suất</th><th>Món</th><th>Ghi chú</th><th>Giá</th></tr>
+                </thead>
+                <tbody>
+                  ${u.units.map((it, idx) => `
+                    <tr>
+                      <td>#${idx + 1}</td>
+                      <td>${escapeHtml(it.name)}</td>
+                      <td>${escapeHtml(it.note || "—")}</td>
+                      <td>${money(it.priceSnapshot)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+
+              <div class="btn-row" style="justify-content:space-between;">
+                <div class="btn-row">
+                  <button type="button" class="btn" id="btn-uncertain-back-session">Về chi tiết phiên</button>
+                  ${knownUnsent ? `<button type="button" class="btn" id="btn-discard-uncertain" data-testid="discard-uncertain">Bỏ yêu cầu chưa gửi</button>` : ""}
+                  ${knownUnsent && s.status === "ACTIVE" ? `<button type="button" class="btn" id="btn-edit-uncertain-as-new" data-testid="edit-uncertain-as-new">Sửa bản nháp bằng mã mới</button>` : ""}
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-amber" id="btn-lookup-idempotency" data-testid="lookup-idempotency">Tra cứu theo mã yêu cầu</button>
+                  ${u.lookupChecked && u.lookupResult?.state === "NOT_FOUND"
+                    ? `<button type="button" class="btn btn-primary" id="btn-retry-same-key" data-testid="retry-same-key" ${state.netMode === "OFFLINE" ? "disabled" : ""}>Gửi lại cùng mã (${escapeHtml(u.idempotencyKey)}) &amp; nội dung</button>`
+                    : ""}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderItemDetailScreen(itemId) {
+        const item = state.items.find(i => i.id === itemId);
+        if (!item) return `<div class="callout">Không tìm thấy suất món.</div>`;
+        const s = sessionById(item.sessionId);
+        const st = statusLabel(item.status);
+        const pendingApproval = state.approvals.find(a => a.itemId === item.id && a.status === "PENDING");
+        const latestApproval = state.approvals.find(a => a.itemId === item.id);
+        const canRequestCancel = item.status === "PENDING" || item.status === "PREPARING" || item.status === "READY" || item.status === "NEEDS_RESOLUTION";
+
+        return `
+          <div class="screen-head">
+            <div>
+              <span class="eyebrow">HÌNH 4B · CHI TIẾT SUẤT MÓN · AC-SRS-007 · AC-SRS-010</span>
+              <h1 class="screen-title">${escapeHtml(item.name)} (${escapeHtml(item.id)})</h1>
+              <p class="screen-sub">Bàn ${escapeHtml(s.tableCode)} · Đợt ${escapeHtml(item.batchId)} · Trạm ${escapeHtml(item.stationId)} (${escapeHtml(item.ticketId)})</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-back-to-session" data-testid="back-to-session">← Chi tiết phiên</button>
+            </div>
+          </div>
+
+          <div class="focused-layout">
+            <div class="card-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <span class="badge" data-tone="${st.tone}" data-testid="item-detail-status">${st.text}</span>
+                <strong style="font:600 18px/1 var(--serif); color:var(--copper);">Giá chốt: ${money(item.price)}</strong>
+              </div>
+
+              ${item.note ? `<div class="callout" data-tone="warn"><strong>Ghi chú cho suất này</strong>${escapeHtml(item.note)}</div>` : ""}
+              ${item.status === "NEEDS_RESOLUTION" ? `<div class="callout" data-tone="error"><strong>Bếp báo không thể chế biến (ERR-07)</strong>Lý do: ${escapeHtml(item.exceptionReason)}. Suất này đang chặn lập hóa đơn cho tới khi giải quyết hủy.</div>` : ""}
+              ${pendingApproval ? `<div class="callout" data-tone="warn" data-testid="pending-approval-banner"><strong>Yêu cầu hủy ${escapeHtml(pendingApproval.id)} · Chờ Quản lý duyệt</strong>Lý do: ${escapeHtml(pendingApproval.reason)}. Duyệt hoặc từ chối tại Khay Quản lý bên dưới để theo dõi kết quả.</div>` : ""}
+              ${!pendingApproval && latestApproval && latestApproval.status === "REJECTED" ? `<div class="callout" data-tone="error"><strong>Yêu cầu hủy ${escapeHtml(latestApproval.id)} bị Quản lý từ chối</strong>Quản lý ${escapeHtml(latestApproval.decidedBy)} lúc ${escapeHtml(latestApproval.decidedAt)} từ chối hủy; suất tiếp tục quy trình bếp.</div>` : ""}
+              ${latestApproval?.status === "EXPIRED" ? `<div class="callout" data-tone="warn" data-testid="expired-approval-banner"><strong>Yêu cầu hủy ${escapeHtml(latestApproval.id)} đã hết hiệu lực</strong>Trạng thái suất đã thay đổi. Nếu vẫn cần hủy, gửi yêu cầu mới từ trạng thái hiện tại.</div>` : ""}
+              ${item.status === "SERVED" ? `<div class="callout">Suất đã phục vụ không có thao tác hủy thông thường (FR-ORD-008).</div>` : ""}
+
+              <div>
+                <h3 style="font:500 15px/1.3 var(--serif); margin-bottom:8px; color:var(--copper);">Lịch sử trạng thái của riêng suất này</h3>
+                <ul class="timeline">
+                  ${item.history.map(h => `<li>${escapeHtml(h)}</li>`).join("")}
+                </ul>
+              </div>
+
+              <div class="btn-row" style="justify-content:space-between; padding-top:8px; border-top:1px solid var(--line);">
+                <div class="btn-row">
+                  ${canRequestCancel && !pendingApproval ? `<button type="button" class="btn" id="btn-open-cancel-item" data-testid="open-cancel-item">Nhập lý do hủy →</button>` : ""}
+                </div>
+                <div class="btn-row">
+                  ${item.status === "READY" ? `<button type="button" class="btn btn-jade" id="btn-confirm-served-detail" data-testid="confirm-served-detail">Xác nhận Đã phục vụ</button>` : ""}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCancelItemScreen(itemId) {
+        const item = state.items.find(i => i.id === itemId);
+        if (!item) return `<div class="callout">Không tìm thấy suất món.</div>`;
+        const st = statusLabel(item.status);
+        const needsApproval = item.status === "PREPARING" || item.status === "READY";
+
+        return `
+          <div class="screen-head">
+            <div>
+              <span class="eyebrow">HÌNH 4B · YÊU CẦU HỦY SUẤT (FR-ORD-008 · UC-06 · BR-ORD-10)</span>
+              <h1 class="screen-title">Yêu cầu hủy · ${escapeHtml(item.name)} (${escapeHtml(item.id)})</h1>
+              <p class="screen-sub">Trạng thái lúc mở biểu mẫu: ${st.text}. ${needsApproval ? "Vì món đang chế biến hoặc sẵn sàng, yêu cầu sẽ gửi Quản lý duyệt (UC-06)." : "Suất chưa chế biến / lỗi bếp được bồi bàn hủy có lưu vết."}</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-back-item-detail">← Chi tiết suất</button>
+            </div>
+          </div>
+
+          <div class="focused-layout">
+            <div class="card-box" data-accent="red">
+              <div class="callout" data-tone="${needsApproval ? "warn" : "active"}">
+                <strong>Quy tắc hủy món (AC-SRS-010)</strong>
+                ${needsApproval
+                  ? "Món đang chế biến hoặc đã hoàn tất cần Quản lý duyệt trước khi hủy chính thức. Người gửi không thể tự duyệt (R-31)."
+                  : "Món chưa bắt đầu chế biến sẽ chuyển sang Đã hủy ngay sau khi ghi nhận lý do và không tính tiền vào hóa đơn."}
+              </div>
+              <div>
+                <label for="cancel-reason-input" style="display:block; margin-bottom:6px; font-size:13px;">Lý do hủy suất (bắt buộc):</label>
+                <div class="quick-chips" style="margin-bottom:8px;">
+                  ${["Khách đổi ý trước khi lên bếp", "Ghi nhầm số lượng suất", "Khách báo không đợi thêm được", "Giải quyết món bếp báo hết nguyên liệu"].map(r => `
+                    <button type="button" class="chip-btn" data-reason-chip="${r}">${r}</button>
+                  `).join("")}
+                </div>
+                <textarea class="reason-box" id="cancel-reason-input" data-testid="cancel-reason-input" placeholder="Nhập lý do hủy cụ thể…">${escapeHtml(state.cancelReasonDraft)}</textarea>
+              </div>
+              <div class="btn-row" style="justify-content:space-between;">
+                <button type="button" class="btn" id="btn-cancel-abort">Giữ lại suất này</button>
+                <button type="button" class="btn btn-primary" id="btn-submit-cancel-item" data-testid="submit-cancel-item">
+                  ${needsApproval ? "Gửi yêu cầu chờ Quản lý duyệt" : "Xác nhận hủy suất"}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCleaningScreen() {
+        const waiting = Object.values(state.tables).filter(t => t.status === "WAITING_CLEANING");
+        const inService = Object.values(state.tables).filter(t => t.status === "IN_SERVICE");
+        const available = Object.values(state.tables).filter(t => t.status === "AVAILABLE");
+
+        return `
+          <div class="screen-head">
+            <div>
+              <span class="eyebrow">HÌNH 4B · FR-TAB-006 · UC-09 · AC-SRS-017</span>
+              <h1 class="screen-title">Bàn chờ dọn</h1>
+              <p class="screen-sub">Chỉ các bàn có phiên đã đóng mới chuyển sang Chờ dọn. Lễ tân chỉ thấy bàn Sẵn sàng sau khi bồi bàn xác nhận đã dọn thực tế.</p>
+            </div>
+          </div>
+
+          <div class="sessions-grid">
+            ${waiting.map(t => `
+              <article class="session-card" data-status="ACTIVE" data-testid="clean-card-${t.code}">
+                <div class="session-card-head">
+                  <div>
+                    <div class="eyebrow">CHỜ DỌN THỰC TẾ</div>
+                    <h2 class="session-table">Bàn ${escapeHtml(t.code)} · ${t.capacity} chỗ</h2>
+                    <p class="session-meta">Khu vực: ${escapeHtml(t.zone)} · Phiên vừa đóng: ${escapeHtml(t.closedSessionId || "—")}</p>
+                  </div>
+                  <span class="badge" data-tone="warn">Chờ dọn</span>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" data-open-confirm-clean="${t.code}" data-testid="open-clean-${t.code}">Đã dọn thực tế →</button>
+                </div>
+              </article>
+            `).join("") || `<div class="callout">Hiện không còn bàn nào đang Chờ dọn.</div>`}
+          </div>
+
+          <div style="margin-top:20px; display:grid; gap:10px;">
+            <h2 style="font:500 17px/1.2 var(--serif); color:var(--copper);">Đối chiếu trạng thái các bàn khác</h2>
+            <div class="sessions-grid">
+              ${inService.map(t => `
+                <article class="session-card" style="border-top-color:var(--line-strong);">
+                  <div class="session-card-head">
+                    <div>
+                      <h3 style="font:500 17px/1.2 var(--serif);">Bàn ${escapeHtml(t.code)} · ${t.capacity} chỗ</h3>
+                      <p class="session-meta">Đang có phiên hoạt động hoặc chờ thanh toán — chưa đủ điều kiện dọn (FR-TAB-006).</p>
+                    </div>
+                    <span class="badge" data-tone="active">Đang phục vụ</span>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-sm" data-try-clean-blocked="${t.code}">Kiểm tra xác nhận dọn</button>
+                  </div>
+                </article>
+              `).join("")}
+              ${available.map(t => `
+                <article class="session-card" style="border-top-color:var(--jade-border);" data-testid="available-table-${t.code}">
+                  <div class="session-card-head">
+                    <div>
+                      <h3 style="font:500 17px/1.2 var(--serif);">Bàn ${escapeHtml(t.code)} · ${t.capacity} chỗ</h3>
+                      <p class="session-meta">${t.cleanedBy ? `Đã dọn xong bởi ${escapeHtml(t.cleanedBy)} lúc ${escapeHtml(t.cleanedAt)} · Đã mở cho lễ tân.` : "Đang sẵn sàng đón khách."}</p>
+                    </div>
+                    <span class="badge" data-tone="ready">Sẵn sàng</span>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderConfirmCleanScreen(tableCode) {
+        const t = state.tables[tableCode];
+        if (!t) return `<div class="callout">Không tìm thấy bàn.</div>`;
+        return `
+          <div class="screen-head">
+            <div>
+              <span class="eyebrow">HÌNH 4B · XÁC NHẬN ĐÃ DỌN (FR-TAB-006 · AC-SRS-017)</span>
+              <h1 class="screen-title">Xác nhận đã dọn bàn ${escapeHtml(t.code)}</h1>
+              <p class="screen-sub">Xác nhận sau khi đã thu dọn chén đĩa và lau sạch mặt bàn thực tế.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-back-cleaning">← Danh sách bàn chờ dọn</button>
+            </div>
+          </div>
+          <div class="focused-layout">
+            <div class="card-box">
+              <div class="callout" data-tone="ready">
+                <strong>Điều kiện hợp lệ đã thỏa mãn</strong>
+                Phiên ${escapeHtml(t.closedSessionId || "trước đó")} của bàn ${escapeHtml(t.code)} (${t.capacity} chỗ · ${escapeHtml(t.zone)}) đã đóng. Khi xác nhận, trạng thái bàn sẽ chuyển về Sẵn sàng cho lễ tân.
+              </div>
+              <div class="btn-row" style="justify-content:space-between;">
+                <button type="button" class="btn" id="btn-abort-clean">Chưa dọn xong, quay lại</button>
+                <button type="button" class="btn btn-jade" id="btn-confirm-clean-now" data-testid="confirm-clean-now">Xác nhận đã dọn thực tế (Chuyển Sẵn sàng)</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindMainEvents() {
+        document.querySelectorAll("[data-session-filter]").forEach(btn => {
+          btn.onclick = () => { state.sessionFilter = btn.dataset.sessionFilter; state.simFeedback = ""; render(); };
+        });
+        document.querySelectorAll("[data-open-session]").forEach(btn => {
+          btn.onclick = () => {
+            state.simFeedback = "";
+            state.route = { screen: "session", sessionId: btn.dataset.openSession, itemId: null, tableCode: null };
+            persist();
+            render();
+          };
+        });
+        const backSessions = document.getElementById("btn-back-sessions");
+        if (backSessions) backSessions.onclick = () => { state.simFeedback = ""; state.route = { screen: "sessions", sessionId: state.route.sessionId, itemId: null, tableCode: null }; render(); };
+
+        const addBatchBtn = document.getElementById("btn-add-batch");
+        if (addBatchBtn) addBatchBtn.onclick = () => {
+          state.simFeedback = "";
+          if (!state.draftsBySession[state.route.sessionId]) createDraft(state.route.sessionId);
+          state.route = { screen: "menu", sessionId: state.route.sessionId, itemId: null, tableCode: null };
+          persist();
+          render();
+        };
+
+        const resumeDraft = document.getElementById("btn-resume-draft");
+        if (resumeDraft) resumeDraft.onclick = () => {
+          state.simFeedback = "";
+          state.route = { screen: "menu", sessionId: state.route.sessionId, itemId: null, tableCode: null };
+          render();
+        };
+
+        const gotoUncertain = document.getElementById("btn-goto-uncertain");
+        if (gotoUncertain) gotoUncertain.onclick = () => {
+          state.route = { screen: "uncertain", sessionId: state.route.sessionId, itemId: null, tableCode: null };
+          render();
+        };
+
+        const reqBill = document.getElementById("btn-request-bill");
+        if (reqBill) reqBill.onclick = () => waiterRequestPayment(state.route.sessionId);
+
+        const gotoCleanTable = document.getElementById("btn-goto-clean-table");
+        if (gotoCleanTable) gotoCleanTable.onclick = () => {
+          const s = sessionById(state.route.sessionId);
+          state.route = { screen: "confirm-clean", sessionId: s.id, itemId: null, tableCode: s.tableCode };
+          render();
+        };
+
+        document.querySelectorAll("[data-serve-item]").forEach(btn => {
+          btn.onclick = () => markItemServed(btn.dataset.serveItem);
+        });
+        document.querySelectorAll("[data-open-item]").forEach(btn => {
+          btn.onclick = () => {
+            state.simFeedback = "";
+            state.route = { screen: "item", sessionId: state.route.sessionId, itemId: btn.dataset.openItem, tableCode: null };
+            persist();
+            render();
+          };
+        });
+
+        /* Menu ordering handlers */
+        const backSessionMenu = document.getElementById("btn-back-session-from-menu");
+        if (backSessionMenu) backSessionMenu.onclick = () => {
+          state.route = { screen: "session", sessionId: state.route.sessionId, itemId: null, tableCode: null };
+          render();
+        };
+        const searchInput = document.getElementById("menu-search-input");
+        if (searchInput) {
+          searchInput.oninput = e => {
+            state.menuQuery = e.target.value;
+            render();
+            const restored = document.getElementById("menu-search-input");
+            if (restored) { restored.focus(); restored.setSelectionRange(restored.value.length, restored.value.length); }
+          };
+        }
+        const onlyAvail = document.getElementById("menu-only-available");
+        if (onlyAvail) onlyAvail.onchange = e => { state.onlyAvailable = e.target.checked; render(); };
+
+        document.querySelectorAll("[data-menu-cat]").forEach(btn => {
+          btn.onclick = () => { state.menuFilter = btn.dataset.menuCat; render(); };
+        });
+        document.querySelectorAll("[data-add-dish]").forEach(btn => {
+          btn.onclick = () => addDishToDraft(state.route.sessionId, btn.dataset.addDish);
+        });
+        document.querySelectorAll("[data-remove-unit]").forEach(btn => {
+          btn.onclick = () => removeDraftUnit(state.route.sessionId, btn.dataset.removeUnit);
+        });
+        document.querySelectorAll("[data-note-uid]").forEach(inp => {
+          inp.oninput = e => updateDraftNote(state.route.sessionId, inp.dataset.noteUid, e.target.value);
+        });
+        document.querySelectorAll("[data-chip-uid]").forEach(btn => {
+          btn.onclick = () => {
+            const draft = state.draftsBySession[state.route.sessionId];
+            const unit = draft?.units.find(u => u.uid === btn.dataset.chipUid);
+            if (!unit) return;
+            unit.note = unit.note ? `${unit.note}, ${btn.dataset.chipText}` : btn.dataset.chipText;
+            draft.localSavedAt = nowHm();
+            persist();
+            render();
+          };
+        });
+        const saveLocal = document.getElementById("btn-save-draft-local");
+        if (saveLocal) saveLocal.onclick = () => saveDraftOfflineExplicit(state.route.sessionId);
+        const gotoReview = document.getElementById("btn-goto-review");
+        if (gotoReview) gotoReview.onclick = () => {
+          state.simFeedback = "";
+          state.route = { screen: "review", sessionId: state.route.sessionId, itemId: null, tableCode: null };
+          persist();
+          render();
+        };
+
+        /* Review & Confirm handlers */
+        const editDraft = document.getElementById("btn-edit-draft");
+        if (editDraft) editDraft.onclick = () => { state.route = { screen: "menu", sessionId: state.route.sessionId, itemId: null, tableCode: null }; render(); };
+        const reviewBackMenu = document.getElementById("btn-review-back-menu");
+        if (reviewBackMenu) reviewBackMenu.onclick = () => { state.route = { screen: "menu", sessionId: state.route.sessionId, itemId: null, tableCode: null }; render(); };
+
+        document.querySelectorAll("[data-review-remove]").forEach(btn => {
+          btn.onclick = () => removeDraftUnit(state.route.sessionId, btn.dataset.reviewRemove);
+        });
+        const openConfirmSend = document.getElementById("btn-open-confirm-send");
+        if (openConfirmSend) openConfirmSend.onclick = () => {
+          state.route = { screen: "confirm", sessionId: state.route.sessionId, itemId: null, tableCode: null };
+          render();
+        };
+
+        const backToReview = document.getElementById("btn-back-to-review");
+        if (backToReview) backToReview.onclick = () => { state.route = { screen: "review", sessionId: state.route.sessionId, itemId: null, tableCode: null }; render(); };
+        const confirmSendNow = document.getElementById("btn-confirm-send-now");
+        if (confirmSendNow) confirmSendNow.onclick = () => submitCurrentOrder(state.route.sessionId);
+
+        /* Uncertain screen handlers */
+        const uBack = document.getElementById("btn-uncertain-back-session");
+        if (uBack) uBack.onclick = () => { state.route = { screen: "session", sessionId: state.route.sessionId, itemId: null, tableCode: null }; render(); };
+        const uDiscard = document.getElementById("btn-discard-uncertain");
+        if (uDiscard) uDiscard.onclick = () => discardUncertain(state.route.sessionId);
+        const uEdit = document.getElementById("btn-edit-uncertain-as-new");
+        if (uEdit) uEdit.onclick = () => editUncertainAsNew(state.route.sessionId);
+        const uLookup = document.getElementById("btn-lookup-idempotency");
+        if (uLookup) uLookup.onclick = () => lookupUncertainRequest(state.route.sessionId);
+        const uRetry = document.getElementById("btn-retry-same-key");
+        if (uRetry) uRetry.onclick = () => retryUncertainSameKey(state.route.sessionId);
+
+        /* Item Detail & Cancel handlers */
+        const backSessionItem = document.getElementById("btn-back-to-session");
+        if (backSessionItem) backSessionItem.onclick = () => { state.simFeedback = ""; state.route = { screen: "session", sessionId: state.route.sessionId, itemId: null, tableCode: null }; render(); };
+        const confirmServedDetail = document.getElementById("btn-confirm-served-detail");
+        if (confirmServedDetail) confirmServedDetail.onclick = () => markItemServed(state.route.itemId);
+        const openCancelItem = document.getElementById("btn-open-cancel-item");
+        if (openCancelItem) openCancelItem.onclick = () => {
+          const item = state.items.find(i => i.id === state.route.itemId);
+          state.cancelTargetSnapshotStatus = item ? item.status : null;
+          state.cancelReasonDraft = "";
+          state.route = { screen: "cancel-item", sessionId: state.route.sessionId, itemId: state.route.itemId, tableCode: null };
+          render();
+        };
+
+        const backItemDetail = document.getElementById("btn-back-item-detail");
+        if (backItemDetail) backItemDetail.onclick = () => { state.route = { screen: "item", sessionId: state.route.sessionId, itemId: state.route.itemId, tableCode: null }; render(); };
+        const cancelAbort = document.getElementById("btn-cancel-abort");
+        if (cancelAbort) cancelAbort.onclick = () => { state.route = { screen: "item", sessionId: state.route.sessionId, itemId: state.route.itemId, tableCode: null }; render(); };
+
+        const reasonBox = document.getElementById("cancel-reason-input");
+        if (reasonBox) reasonBox.oninput = e => { state.cancelReasonDraft = e.target.value; };
+        document.querySelectorAll("[data-reason-chip]").forEach(btn => {
+          btn.onclick = () => {
+            state.cancelReasonDraft = btn.dataset.reasonChip;
+            const box = document.getElementById("cancel-reason-input");
+            if (box) box.value = state.cancelReasonDraft;
+          };
+        });
+        const submitCancelBtn = document.getElementById("btn-submit-cancel-item");
+        if (submitCancelBtn) submitCancelBtn.onclick = () => {
+          const box = document.getElementById("cancel-reason-input");
+          submitItemCancel(state.route.itemId, box ? box.value : state.cancelReasonDraft);
+        };
+
+        /* Cleaning handlers */
+        document.querySelectorAll("[data-open-confirm-clean]").forEach(btn => {
+          btn.onclick = () => {
+            state.simFeedback = "";
+            state.route = { screen: "confirm-clean", sessionId: state.route.sessionId, itemId: null, tableCode: btn.dataset.openConfirmClean };
+            render();
+          };
+        });
+        document.querySelectorAll("[data-try-clean-blocked]").forEach(btn => {
+          btn.onclick = () => confirmTableCleaned(btn.dataset.tryCleanBlocked);
+        });
+        const backCleaning = document.getElementById("btn-back-cleaning");
+        if (backCleaning) backCleaning.onclick = () => { state.route = { screen: "cleaning", sessionId: state.route.sessionId, itemId: null, tableCode: null }; render(); };
+        const abortClean = document.getElementById("btn-abort-clean");
+        if (abortClean) abortClean.onclick = () => { state.route = { screen: "cleaning", sessionId: state.route.sessionId, itemId: null, tableCode: null }; render(); };
+        const confirmCleanNow = document.getElementById("btn-confirm-clean-now");
+        if (confirmCleanNow) confirmCleanNow.onclick = () => confirmTableCleaned(state.route.tableCode);
+      }
+
+      function renderSimulatorDeck() {
+        document.querySelectorAll('input[name="netMode"]').forEach(r => {
+          r.checked = r.value === state.netMode;
+        });
+
+        /* Stations & Manager toggles */
+        const stBox = document.getElementById("sim-stations-controls");
+        stBox.innerHTML = Object.values(state.stations).map(st => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:5px 0; border-bottom:1px solid #2b2019; font-size:12.5px;">
+            <span><strong>${escapeHtml(st.id)}</strong> · ${escapeHtml(st.name)}</span>
+            <button type="button" class="btn btn-sm ${st.accepting ? "" : "btn-primary"}" data-toggle-station="${st.id}" data-testid="toggle-${st.id}">
+              ${st.accepting ? "Đang nhận (Ngừng)" : "Đang ngừng (Mở lại)"}
+            </button>
+          </div>
+        `).join("");
+        stBox.querySelectorAll("[data-toggle-station]").forEach(btn => {
+          btn.onclick = () => managerToggleStation(btn.dataset.toggleStation);
+        });
+
+        const bulgogi = getMenu("M-BULGOGI");
+        const bulBtn = document.getElementById("btn-toggle-bulgogi");
+        bulBtn.textContent = `Bulgogi: ${bulgogi.available ? "Còn bán (Đánh dấu Hết)" : "Hết món (Mở bán lại)"}`;
+
+        const approvalsBox = document.getElementById("sim-approvals-box");
+        const pendingAppr = state.approvals.filter(a => a.status === "PENDING");
+        approvalsBox.innerHTML = pendingAppr.length
+          ? pendingAppr.map(a => `
+              <div class="callout" data-tone="warn" style="font-size:12px;">
+                <strong>Yêu cầu hủy ${escapeHtml(a.id)} · ${escapeHtml(a.itemName)} (${escapeHtml(a.itemId)})</strong>
+                Người gửi: ${escapeHtml(a.requestedBy)} · Lý do: ${escapeHtml(a.reason)}
+                <div class="btn-row" style="margin-top:6px;">
+                  <button type="button" class="btn btn-sm btn-jade" data-approve-req="${a.id}" data-testid="approve-${a.id}">Quản lý Duyệt hủy</button>
+                  <button type="button" class="btn btn-sm btn-primary" data-reject-req="${a.id}" data-testid="reject-${a.id}">Từ chối</button>
+                </div>
+              </div>
+            `).join("")
+          : `<div class="help" style="font-size:12px; color:var(--dim);">Chưa có yêu cầu hủy món nào chờ Quản lý duyệt (UC-06).</div>`;
+        approvalsBox.querySelectorAll("[data-approve-req]").forEach(b => { b.onclick = () => managerDecideApproval(b.dataset.approveReq, "APPROVED"); });
+        approvalsBox.querySelectorAll("[data-reject-req]").forEach(b => { b.onclick = () => managerDecideApproval(b.dataset.rejectReq, "REJECTED"); });
+
+        const activeTarget = sessionById(state.route.sessionId) || state.sessions[0];
+        const canClose = canCloseNoCharge(activeTarget);
+        const noChargeBox = document.getElementById("sim-no-charge-box");
+        noChargeBox.innerHTML = `
+          <form id="sim-no-charge-form" style="display:grid; gap:6px;">
+            <label for="sim-no-charge-reason">Lý do kết thúc không thu tiền · Bàn ${escapeHtml(activeTarget.tableCode)}</label>
+            <input type="text" class="text-input" id="sim-no-charge-reason" data-testid="sim-no-charge-reason" maxlength="160" required ${canClose ? "" : "disabled"}>
+            <button type="submit" class="btn btn-sm" data-testid="sim-close-no-charge" ${canClose ? "" : "disabled"}>Quản lý kết thúc không thu tiền</button>
+          </form>
+        `;
+        document.getElementById("sim-no-charge-form").onsubmit = event => {
+          event.preventDefault();
+          managerCloseNoCharge(activeTarget.id, document.getElementById("sim-no-charge-reason").value);
+        };
+
+        /* POS controls for selected session */
+        const posBox = document.getElementById("sim-pos-box");
+        const blockers = unresolvedItems(activeTarget.id);
+        const total = computeSessionTotal(activeTarget.id);
+        const bill = activeTarget.bill;
+        const canPay = activeTarget.status === "PENDING_PAYMENT" && bill?.status === "PENDING_PAYMENT" && !blockers.length;
+        const canReopen = activeTarget.status === "PENDING_PAYMENT" && bill?.status !== "PAID";
+        posBox.innerHTML = `
+          <div style="padding:10px; border:1px solid var(--line); background:var(--deep); display:grid; gap:6px; font-size:12.5px;">
+            <div>Phiên mục tiêu: <strong>${escapeHtml(activeTarget.id)} (Bàn ${escapeHtml(activeTarget.tableCode)})</strong></div>
+            <div>Trạng thái: <strong>${statusLabelSession(activeTarget.status).text}</strong> · Tạm tính: <strong>${money(total)}</strong></div>
+            <div>Suất chưa giải quyết: <strong>${blockers.length}</strong>${blockers.length ? ` (${escapeHtml(blockers.map(x => x.name).join(", "))})` : ""}</div>
+            ${bill ? `<div data-testid="sim-pos-bill">Hóa đơn <strong>${escapeHtml(bill.id)} · ${money(bill.total)}</strong> · ${bill.status === "PAID" ? "Đã thanh toán" : "Chờ thanh toán"}</div>` : ""}
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-amber" id="sim-pos-lock" data-testid="sim-pos-lock" ${activeTarget.status !== "ACTIVE" ? "disabled" : ""}>Chuyển Chờ tính tiền (Khóa order)</button>
+          </div>
+          <form id="sim-pos-reopen-form" class="btn-row">
+            <label for="sim-pos-reopen-reason">Lý do hủy tính tiền</label>
+            <input type="text" class="text-input" id="sim-pos-reopen-reason" data-testid="sim-pos-reopen-reason" maxlength="160" required ${canReopen ? "" : "disabled"}>
+            <button type="submit" class="btn btn-sm" id="sim-pos-reopen" data-testid="sim-pos-reopen" ${canReopen ? "" : "disabled"}>Hủy tính tiền</button>
+          </form>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-jade" id="sim-pos-pay-cash" data-testid="sim-pos-pay-cash" ${canPay ? "" : "disabled"}>Chốt Thanh toán Tiền mặt (Đóng phiên)</button>
+            <button type="button" class="btn btn-sm btn-jade" id="sim-pos-pay-bank" data-testid="sim-pos-pay-bank" ${canPay ? "" : "disabled"}>Chốt Chuyển khoản đã đối chiếu</button>
+          </div>
+        `;
+        document.getElementById("sim-pos-lock").onclick = () => posSwitchPending(activeTarget.id);
+        document.getElementById("sim-pos-reopen-form").onsubmit = event => {
+          event.preventDefault();
+          posReopenActive(activeTarget.id, document.getElementById("sim-pos-reopen-reason").value);
+        };
+        document.getElementById("sim-pos-pay-cash").onclick = () => posPayBill(activeTarget.id, "CASH");
+        document.getElementById("sim-pos-pay-bank").onclick = () => posPayBill(activeTarget.id, "TRANSFER");
+
+        /* KDS Board grouped by station */
+        const kdsBoard = document.getElementById("sim-kds-board");
+        const kdsHtml = Object.values(state.stations).map(st => {
+          const stTickets = state.tickets.filter(t => t.stationId === st.id);
+          const ticketRows = stTickets.map(t => {
+            const tItems = state.items.filter(i => i.ticketId === t.id);
+            const activeLines = tItems.filter(i => i.status !== "SERVED" && i.status !== "CANCELLED");
+            if (!activeLines.length && t.sessionId === "SES-261124-02") return "";
+            return `
+              <div class="kds-ticket" data-testid="kds-ticket-${t.id}">
+                <div style="display:flex; justify-content:space-between; font-size:12px;">
+                  <strong>${escapeHtml(t.id)} · Bàn ${escapeHtml(t.tableCode)} (${escapeHtml(t.batchId)})</strong>
+                  <span style="color:var(--dim);">${escapeHtml(t.createdAt)}</span>
+                </div>
+                ${tItems.map(it => {
+                  const ist = statusLabel(it.status);
+                  return `
+                    <div class="kds-line" data-testid="kds-item-${it.id}">
+                      <div>
+                        <span><strong>${escapeHtml(it.name)}</strong> (${escapeHtml(it.id)})</span>
+                        <span class="badge" data-tone="${ist.tone}">${ist.text}</span>
+                        ${it.note ? `<div style="color:var(--amber); font-size:11.5px;">Ghi chú: ${escapeHtml(it.note)}</div>` : ""}
+                      </div>
+                      <div class="btn-row">
+                        ${it.status === "PENDING" ? `<button type="button" class="btn btn-sm" data-kds-prep="${it.id}" data-testid="kds-prep-${it.id}">Bắt đầu</button>` : ""}
+                        ${it.status === "PREPARING" ? `<button type="button" class="btn btn-sm btn-jade" data-kds-ready="${it.id}" data-testid="kds-ready-${it.id}">Sẵn sàng</button>` : ""}
+                        ${(it.status === "PENDING" || it.status === "PREPARING") ? `<button type="button" class="btn btn-sm btn-primary" data-kds-fail="${it.id}" data-testid="kds-fail-${it.id}">Không làm được</button>` : ""}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `;
+          }).filter(Boolean).join("");
+
+          return `
+            <div class="kds-station-box" data-testid="kds-station-${st.id}">
+              <div class="kds-station-head">
+                <strong style="font-size:13px;">${escapeHtml(st.glyph)} ${escapeHtml(st.id)} — ${escapeHtml(st.name)}</strong>
+                <span class="badge" data-tone="${st.accepting ? "ready" : "error"}">${st.accepting ? "Đang nhận" : "Ngừng nhận mới"}</span>
+              </div>
+              ${ticketRows || `<div style="font-size:12px; color:var(--dim);">Chưa có phiếu bếp đang hoạt động tại trạm này.</div>`}
+            </div>
+          `;
+        }).join("");
+        kdsBoard.innerHTML = kdsHtml;
+        kdsBoard.querySelectorAll("[data-kds-prep]").forEach(b => { b.onclick = () => kdsAdvance(b.dataset.kdsPrep, "PREPARING"); });
+        kdsBoard.querySelectorAll("[data-kds-ready]").forEach(b => { b.onclick = () => kdsAdvance(b.dataset.kdsReady, "READY"); });
+        kdsBoard.querySelectorAll("[data-kds-fail]").forEach(b => { b.onclick = () => kdsAdvance(b.dataset.kdsFail, "NEEDS_RESOLUTION"); });
+
+        /* Audit Log */
+        const auditEl = document.getElementById("sim-audit-log");
+        auditEl.innerHTML = state.auditLog.map(entry => `
+          <div class="audit-row">
+            <span class="audit-time">${escapeHtml(entry.time)}</span>
+            <span class="audit-actor">${escapeHtml(entry.actor)}</span>
+            <span class="audit-ref">${escapeHtml(entry.ref)}</span>
+            <span>${escapeHtml(entry.text)}</span>
+          </div>
+        `).join("");
+      }
+
+      /* Global Topbar & Simulator Deck Event Wiring */
+      document.getElementById("nav-sessions").onclick = () => {
+        state.simFeedback = "";
+        state.route = { screen: "sessions", sessionId: state.route.sessionId, itemId: null, tableCode: null };
+        render();
+      };
+      document.getElementById("nav-cleaning").onclick = () => {
+        state.simFeedback = "";
+        state.route = { screen: "cleaning", sessionId: state.route.sessionId, itemId: null, tableCode: null };
+        render();
+      };
+
+      document.getElementById("net-mode-group").onchange = e => {
+        if (e.target.name === "netMode") {
+          state.netMode = e.target.value;
+          persist();
+          render();
+        }
+      };
+
+      document.getElementById("btn-toggle-bulgogi").onclick = () => {
+        const b = getMenu("M-BULGOGI");
+        b.available = !b.available;
+        addAudit("NV-QL01", "FR-MGT-002 · ERR-03", `Quản lý cập nhật Bulgogi -> ${b.available ? "Còn bán" : "Hết món"}.`);
+        persist();
+        render();
+      };
+
+      document.getElementById("btn-bump-ramen-price").onclick = () => {
+        const r = getMenu("M-RAMEN");
+        r.price += 10000;
+        addAudit("NV-QL01", "AC-SRS-011 · R-15", `Cập nhật giá Ramen trên thực đơn thành ${money(r.price)}. Giá suất Ramen đã gửi trước đó giữ nguyên.`);
+        persist();
+        render();
+      };
+
+      document.getElementById("btn-test-replay").onclick = () => {
+        const box = document.getElementById("sim-auth-feedback");
+        if (!state.lastDeliveredSnapshot) {
+          box.innerHTML = `<div class="callout" data-tone="warn">Chưa có đợt gọi nào vừa gửi để thử gửi lặp Idempotency-Key. Hãy gửi ít nhất 1 đợt ở B03 trước.</div>`;
+          return;
+        }
+        const snap = state.lastDeliveredSnapshot;
+        const res = executeServerOrderSubmit(state.currentWaiter.id, snap.sessionId, snap.units, snap.idempotencyKey);
+        box.innerHTML = `<div class="callout" data-tone="ready"><strong>Kết quả gửi lặp cùng khóa ${escapeHtml(snap.idempotencyKey)}:</strong> Trả về đợt cũ <strong>${escapeHtml(res.batch.id)}</strong> (replayed = true). Tổng số đợt trong phiên vẫn giữ nguyên, không tạo trùng!</div>`;
+        persist();
+        render();
+      };
+
+      document.getElementById("btn-test-forbidden").onclick = () => {
+        const box = document.getElementById("sim-auth-feedback");
+        const res = executeServerOrderSubmit(state.currentWaiter.id, "SES-261124-03", [{ menuId: "M-RAMEN", note: "" }], "REQ-UNAUTH-01");
+        box.innerHTML = `<div class="callout" data-tone="error"><strong>Từ chối quyền (${res.status} ${res.code}):</strong> ${escapeHtml(res.message)}</div>`;
+        persist();
+        render();
+      };
+
+      document.getElementById("btn-preset-case1").onclick = () => applyPreset(1);
+      document.getElementById("btn-preset-case2").onclick = () => applyPreset(2);
+      document.getElementById("btn-preset-case3").onclick = () => applyPreset(3);
+      document.getElementById("btn-reset-all").onclick = () => {
+        state = buildInitialState();
+        persist();
+        render();
+      };
+
+      for (const session of state.sessions) refreshPendingBill(session);
+      persist();
+      render();
+    })();
+  </script>
+</body>
+</html>
