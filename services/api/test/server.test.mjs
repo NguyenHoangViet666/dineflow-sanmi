@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { fileURLToPath } from 'node:url';
 import { createApp } from '../src/app.mjs';
+import { createCustomerFiles } from '../src/customer-files.mjs';
 
-async function withServer(check) {
-  const server = createApp();
+async function withServer(check, options) {
+  const server = createApp(options);
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   try {
@@ -42,4 +44,31 @@ test('allows Expo web on loopback without opening CORS to arbitrary origins', as
     });
     assert.equal(external.headers.get('Access-Control-Allow-Origin'), null);
   });
+});
+
+test('serves the customer pages on the API origin with an explicit mode', async () => {
+  const root = fileURLToPath(new URL('../../../apps/customer-web/public/home/', import.meta.url));
+  const customerFiles = createCustomerFiles(root);
+  await withServer(async (base) => {
+    const entry = await fetch(base + '/', { redirect: 'manual' });
+    assert.equal(entry.status, 302);
+    assert.equal(entry.headers.get('Location'), '/home/');
+
+    const index = await fetch(base + '/home/');
+    assert.equal(index.status, 200);
+    assert.match(await index.text(), /<title>SANMI/);
+
+    const booking = await fetch(base + '/home/dat-ban.html');
+    assert.equal(booking.status, 200);
+    const html = await booking.text();
+    assert.match(html, /<meta name="sanmi-reservation-mode" content="api">/);
+    assert.doesNotMatch(html, /<meta name="sanmi-reservation-mode" content="demo">/);
+
+    const css = await fetch(base + '/home/styles.css', { method: 'HEAD' });
+    assert.match(css.headers.get('Content-Type'), /^text\/css/);
+    assert.equal(await css.text(), '');
+
+    const missing = await fetch(base + '/home/reservations.sqlite');
+    assert.equal(missing.status, 404);
+  }, { customerFiles });
 });

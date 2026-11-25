@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110c0a">
+  <meta name="sanmi-reservation-mode" content="demo">
+  <meta name="description" content="Tra cứu và xem trạng thái đặt bàn SANMI bằng mã đặt bàn và số điện thoại.">
+  <title>Tra cứu đặt bàn — SANMI</title>
+  <link rel="icon" type="image/png" href="./assets/sanmi.png?v=2">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./customer.css">
+  <script src="./reservation-demo.js" defer></script>
+  <script src="./reservation-client.js" defer></script>
+  <script src="./tra-cuu.js" defer></script>
+</head>
+<body class="customer-page lookup-page">
+  <a class="skip-link" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="./index.html" aria-label="SANMI, trang chủ">
+        <img class="brand-mark" src="./assets/sanmi-mark.png" width="40" height="40" alt="">
+        <span>SANMI</span>
+        <span class="brand-seal" aria-hidden="true">三味</span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="./thuc-don.html">Thực đơn</a>
+        <a href="./khong-gian.html">Không gian</a>
+        <a href="./tra-cuu.html" aria-current="page">Tra cứu</a>
+        <a href="./hoi-dap.html">Hỏi đáp</a>
+        <a href="./lien-he.html">Liên hệ</a>
+      </nav>
+      <a class="button button-outline header-book" href="./dat-ban.html">Đặt bàn</a>
+    </div>
+  </header>
+
+  <main id="noi-dung" tabindex="-1">
+    <section class="customer-cover" aria-labelledby="lookup-title">
+      <div class="container customer-cover-inner">
+        <div class="customer-copy">
+          <div class="customer-kicker">
+            <p class="eyebrow">Phiếu giữ chỗ</p>
+            <span class="seal-stamp" aria-hidden="true">照会</span>
+          </div>
+          <h1 class="customer-title" id="lookup-title">Tra cứu đặt bàn</h1>
+          <p class="customer-intro">Kiểm tra giờ hẹn hoặc hủy lượt giữ chỗ bằng mã đặt bàn cùng số điện thoại đã đăng ký.</p>
+          <p class="customer-badge" data-lookup-mode>Bản mô phỏng trên trình duyệt. Mọi thao tác sử dụng dữ liệu dùng thử.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container customer-main">
+      <div class="customer-layout">
+        <section class="customer-panel" aria-labelledby="lookup-form-title">
+          <div class="customer-form-heading">
+            <h2 id="lookup-form-title">Thông tin phiếu hẹn</h2>
+            <button class="button button-outline" type="button" data-lookup-fill hidden>Điền dữ liệu mẫu</button>
+          </div>
+          <noscript><p class="customer-note">Bật JavaScript để thử tra cứu đặt bàn.</p></noscript>
+          <p class="customer-alert" role="alert" data-tone="error" data-lookup-unavailable hidden>Trang tra cứu đang gặp lỗi. Tải lại trang để thử lại.</p>
+
+          <form class="customer-form" data-lookup-form aria-labelledby="lookup-form-title" novalidate hidden>
+            <div class="customer-field">
+              <label for="lookup-code">Mã đặt bàn</label>
+              <input id="lookup-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="SM-4K72" aria-describedby="lookup-code-error" required>
+              <p class="customer-field-error" data-tone="error" id="lookup-code-error" hidden></p>
+            </div>
+            <div class="customer-field">
+              <label for="lookup-phone">Số điện thoại</label>
+              <input id="lookup-phone" name="phone" type="tel" inputmode="tel" autocomplete="off" maxlength="24" placeholder="0900 000 000" aria-describedby="lookup-phone-error" required>
+              <p class="customer-field-error" data-tone="error" id="lookup-phone-error" hidden></p>
+            </div>
+
+            <p class="customer-note" data-lookup-pending role="status" hidden>Đang tra cứu đặt bàn…</p>
+            <p class="customer-alert" data-tone="error" data-lookup-feedback role="alert" hidden></p>
+            <div class="customer-actions">
+              <button type="submit" class="button button-primary" data-lookup-submit>Tra cứu đặt bàn</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="customer-aside">
+          <section aria-labelledby="lookup-sample-title" data-lookup-sample>
+            <p class="eyebrow"> Đối chiếu mẫu</p>
+            <h2 id="lookup-sample-title">Dữ liệu dùng thử</h2>
+            <p class="customer-note" data-lookup-sample-note>Dùng thông tin mẫu dưới đây để xem chi tiết một lượt đặt bàn.</p>
+            <dl class="customer-details" data-lookup-fixture>
+              <div><dt>Mã đặt bàn</dt><dd><strong>SM-4K72</strong></dd></div>
+              <div><dt>Số điện thoại</dt><dd>0900 000 000</dd></div>
+            </dl>
+          </section>
+
+          <section aria-labelledby="lookup-result-title" data-lookup-result hidden>
+            <h2 id="lookup-result-title" tabindex="-1" data-lookup-result-title>Chi tiết đặt bàn</h2>
+            <p class="customer-status" data-lookup-status></p>
+            <p class="customer-note">Mã đặt bàn</p>
+            <p><strong class="customer-code" data-reservation-code></strong></p>
+            <dl class="customer-details">
+              <div><dt>Tên người đặt</dt><dd data-reservation-name></dd></div>
+              <div><dt>Ngày</dt><dd><time data-reservation-date></time></dd></div>
+              <div><dt>Giờ</dt><dd><time data-reservation-time></time></dd></div>
+              <div><dt>Số khách</dt><dd data-reservation-guests></dd></div>
+            </dl>
+            <p class="customer-note" data-lookup-result-note></p>
+            <p class="customer-alert" data-tone="error" data-lookup-cancel-error role="alert" hidden></p>
+            <div class="customer-actions" data-lookup-cancel-actions hidden>
+              <button class="button button-outline" type="button" data-lookup-cancel>Hủy đặt bàn</button>
+            </div>
+          </section>
+
+          <section aria-labelledby="lookup-confirm-title" data-lookup-confirm hidden>
+            <h2 id="lookup-confirm-title" tabindex="-1" data-lookup-confirm-title>Xác nhận hủy đặt bàn?</h2>
+            <p class="customer-note">Đặt bàn <strong data-lookup-confirm-code></strong> sẽ chuyển sang trạng thái đã hủy.</p>
+            <p class="customer-note" data-lookup-cancel-pending role="status" hidden>Đang gửi yêu cầu hủy…</p>
+            <p class="customer-alert" data-tone="error" data-lookup-confirm-error role="alert" hidden></p>
+            <div class="customer-actions">
+              <button class="button button-outline" type="button" data-lookup-keep>Giữ đặt bàn</button>
+              <button class="button button-primary" type="button" data-lookup-cancel-confirm>Xác nhận hủy</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="./index.html" aria-label="SANMI, về trang chủ">
+          <img class="brand-mark" src="./assets/sanmi-mark.png" width="40" height="40" alt="">
+          <span>SANMI</span>
+          <span class="brand-seal" aria-hidden="true">三味</span>
+        </a>
+        <p class="footer-tagline">Hàn Quốc · Trung Quốc · Nhật Bản — Phục vụ tại bàn</p>
+      </div>
+      <nav class="footer-nav" aria-label="Điều hướng cuối trang">
+        <a class="footer-link" href="./index.html">Trang chủ</a>
+        <a class="footer-link" href="./thuc-don.html">Thực đơn</a>
+        <a class="footer-link" href="./khong-gian.html">Không gian</a>
+        <a class="footer-link" href="./dat-ban.html">Đặt bàn</a>
+        <a class="footer-link" href="./assets/nguon-anh.html">Nguồn hình ảnh</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

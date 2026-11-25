@@ -19,3 +19,4 @@ android/local.properties
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+/services/api/.local/

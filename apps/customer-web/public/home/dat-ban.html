@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110c0a">
+  <meta name="sanmi-reservation-mode" content="demo">
+  <meta name="description" content="Chọn ngày, giờ và số khách để đặt bàn tại nhà hàng Đông Á SANMI.">
+  <title>Đặt bàn | SANMI</title>
+  <link rel="icon" type="image/png" href="./assets/sanmi.png?v=2">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./customer.css">
+  <script src="./reservation-demo.js" defer></script>
+  <script src="./reservation-client.js" defer></script>
+  <script src="./dat-ban.js" defer></script>
+</head>
+<body class="customer-page booking-page">
+  <a class="skip-link" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="./index.html" aria-label="SANMI, trang chủ">
+        <img class="brand-mark" src="./assets/sanmi-mark.png" width="40" height="40" alt="">
+        <span>SANMI</span>
+        <span class="brand-seal" aria-hidden="true">三味</span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="./thuc-don.html">Thực đơn</a>
+        <a href="./khong-gian.html">Không gian</a>
+        <a href="./tra-cuu.html">Tra cứu</a>
+        <a href="./hoi-dap.html">Hỏi đáp</a>
+        <a href="./lien-he.html">Liên hệ</a>
+      </nav>
+      <a class="button button-outline header-book" href="./dat-ban.html" aria-current="page">Đặt bàn</a>
+    </div>
+  </header>
+
+  <main id="noi-dung" tabindex="-1">
+    <section class="customer-cover" aria-labelledby="page-title">
+      <div class="container customer-cover-inner">
+        <div class="customer-copy">
+          <div class="customer-kicker">
+            <p class="eyebrow">Sổ giữ bàn</p>
+            <span class="seal-stamp" aria-hidden="true">予約</span>
+          </div>
+          <h1 class="customer-title" id="page-title">Đặt bàn tại SANMI</h1>
+          <p class="customer-intro" data-booking-intro>Chọn thời gian và số khách cho buổi hẹn, sau đó nhận mã đặt bàn mẫu để tra cứu.</p>
+          <p class="customer-badge" data-booking-mode>Trải nghiệm dùng thử</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container customer-main">
+      <div class="customer-layout">
+        <div class="customer-panel" data-booking>
+          <p data-booking-unavailable>Trình đặt bàn mẫu cần JavaScript. Bạn vẫn có thể <a class="text-link" href="./thuc-don.html">xem thực đơn</a>.</p>
+          <p class="customer-note" role="status" data-booking-config-pending hidden>Đang tải giờ đặt bàn…</p>
+          <div data-booking-config-error hidden>
+            <p class="customer-alert" data-tone="error" role="alert">Chưa tải được lịch đặt bàn từ DineFlow. Hãy thử lại.</p>
+            <div class="customer-actions">
+              <button class="button button-outline" type="button" data-booking-config-retry>Tải lại lịch đặt bàn</button>
+            </div>
+          </div>
+
+          <form class="customer-form" data-booking-step="form" aria-labelledby="booking-form-title" novalidate hidden>
+            <div class="customer-form-heading">
+              <h2 id="booking-form-title">Thông tin buổi hẹn</h2>
+              <button class="button button-outline" type="button" data-booking-sample hidden>Điền dữ liệu mẫu</button>
+            </div>
+
+            <div class="customer-fields">
+              <div class="customer-field">
+                <label for="booking-name">Tên người đặt</label>
+                <input id="booking-name" name="name" type="text" autocomplete="off" maxlength="80" placeholder="Minh An" required>
+                <p class="customer-feedback" data-tone="error" id="booking-name-error" hidden></p>
+              </div>
+              <div class="customer-field">
+                <label for="booking-phone">Số điện thoại</label>
+                <input id="booking-phone" name="phone" type="tel" autocomplete="off" maxlength="24" placeholder="0900 000 000" required>
+                <p class="customer-feedback" data-tone="error" id="booking-phone-error" hidden></p>
+              </div>
+              <div class="customer-field">
+                <label for="booking-date">Ngày đến</label>
+                <input id="booking-date" name="date" type="date" required>
+                <p class="customer-feedback" data-tone="error" id="booking-date-error" hidden></p>
+              </div>
+              <div class="customer-field">
+                <label for="booking-time">Giờ đến</label>
+                <select id="booking-time" name="time" required>
+                  <option value="">Chọn giờ</option>
+                  <option value="11:30">11:30</option>
+                  <option value="12:00">12:00</option>
+                  <option value="12:30">12:30</option>
+                  <option value="13:00">13:00</option>
+                  <option value="13:30">13:30</option>
+                  <option value="17:30">17:30</option>
+                  <option value="18:00">18:00</option>
+                  <option value="18:30">18:30</option>
+                  <option value="19:00">19:00</option>
+                  <option value="19:30">19:30</option>
+                  <option value="20:00">20:00</option>
+                  <option value="20:30">20:30</option>
+                  <option value="21:00">21:00</option>
+                </select>
+                <p class="customer-feedback" data-tone="error" id="booking-time-error" hidden></p>
+              </div>
+              <div class="customer-field">
+                <label for="booking-guests">Số khách</label>
+                <select id="booking-guests" name="guests" required>
+                  <option value="1">1 người</option>
+                  <option value="2" selected>2 người</option>
+                  <option value="3">3 người</option>
+                  <option value="4">4 người</option>
+                  <option value="5">5 người</option>
+                  <option value="6">6 người</option>
+                  <option value="7">7 người</option>
+                  <option value="8">8 người</option>
+                </select>
+                <p class="customer-feedback" data-tone="error" id="booking-guests-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="customer-actions">
+              <button class="button button-primary" type="submit">Kiểm tra thông tin</button>
+            </div>
+          </form>
+
+          <section data-booking-step="review" aria-labelledby="booking-review-title" hidden>
+            <h2 id="booking-review-title" tabindex="-1">Đối chiếu phiếu hẹn</h2>
+            <p data-booking-review-note>Xem lại thông tin trước khi tạo mã đặt bàn mẫu.</p>
+            <dl class="customer-facts">
+              <div><dt>Tên người đặt</dt><dd data-booking-value="name"></dd></div>
+              <div><dt>Số điện thoại</dt><dd data-booking-value="phone"></dd></div>
+              <div><dt>Ngày đến</dt><dd data-booking-value="date"></dd></div>
+              <div><dt>Giờ đến</dt><dd data-booking-value="time"></dd></div>
+              <div><dt>Số khách</dt><dd data-booking-value="guests"></dd></div>
+            </dl>
+            <p class="customer-feedback" data-booking-pending role="status" hidden>Đang kiểm tra bàn…</p>
+            <div class="customer-feedback" data-booking-failure data-tone="error" hidden>
+              <h3 tabindex="-1" data-booking-failure-title></h3>
+              <p data-booking-failure-detail></p>
+            </div>
+            <div class="customer-actions">
+              <button class="button button-outline" type="button" data-booking-edit>Sửa thông tin</button>
+              <button class="button button-primary" type="button" data-booking-confirm>Xác nhận đặt bàn mẫu</button>
+            </div>
+          </section>
+
+          <section data-booking-step="confirmation" aria-labelledby="booking-confirmation-title" hidden>
+            <p class="customer-status" data-tone="success" data-booking-confirmation-status>Đặt bàn mẫu thành công</p>
+            <h2 id="booking-confirmation-title" tabindex="-1">Phiếu mã đặt bàn</h2>
+            <p data-booking-confirmation-note>Giữ mã này để tra cứu cùng số điện thoại mẫu đã dùng.</p>
+            <div class="customer-actions">
+              <strong class="customer-code" data-booking-code></strong>
+              <button class="button button-outline" type="button" data-booking-copy>Sao chép mã</button>
+            </div>
+            <p class="customer-feedback" role="status" data-booking-copy-status hidden></p>
+            <dl class="customer-facts">
+              <div><dt>Ngày đến</dt><dd data-booking-value="date"></dd></div>
+              <div><dt>Giờ đến</dt><dd data-booking-value="time"></dd></div>
+              <div><dt>Số khách</dt><dd data-booking-value="guests"></dd></div>
+            </dl>
+            <p class="customer-feedback" data-booking-late></p>
+            <div class="customer-actions">
+              <a class="button button-primary" href="./tra-cuu.html" data-booking-lookup>Tra cứu đặt bàn</a>
+              <a class="button button-outline" href="./index.html">Về trang chủ</a>
+            </div>
+          </section>
+        </div>
+
+        <aside class="customer-aside" aria-labelledby="booking-demo-title">
+          <p class="eyebrow">Hướng dẫn quầy lễ tân</p>
+          <h2 id="booking-demo-title">Thử đặt bàn nhanh</h2>
+          <p data-booking-sample-detail>Dùng tên Minh An và số 0900 000 000. Trang này mô phỏng đặt bàn và tra cứu ngay trong thẻ trình duyệt hiện tại.</p>
+          <p data-booking-sample-availability>Chọn 19:00 nếu bạn muốn thử tình huống hết bàn và đổi sang giờ khác.</p>
+          <div class="customer-actions">
+            <a class="text-link" href="./tra-cuu.html">Đã có mã đặt bàn?</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="./index.html" aria-label="SANMI, về trang chủ">
+          <img class="brand-mark" src="./assets/sanmi-mark.png" width="40" height="40" alt="">
+          <span>SANMI</span>
+          <span class="brand-seal" aria-hidden="true">三味</span>
+        </a>
+        <p class="footer-tagline">Hàn Quốc · Trung Quốc · Nhật Bản — Phục vụ tại bàn</p>
+      </div>
+      <nav class="footer-nav" aria-label="Điều hướng cuối trang">
+        <a class="footer-link" href="./index.html">Trang chủ</a>
+        <a class="footer-link" href="./thuc-don.html">Thực đơn</a>
+        <a class="footer-link" href="./khong-gian.html">Không gian</a>
+        <a class="footer-link" href="./tra-cuu.html">Tra cứu</a>
+        <a class="footer-link" href="./assets/nguon-anh.html">Nguồn hình ảnh</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

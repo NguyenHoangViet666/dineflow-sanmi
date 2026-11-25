@@ -1,10 +1,255 @@
-:root { font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #192532; background: #f2f4f6; }
-* { box-sizing: border-box; }
-body { margin: 0; }
-.layout { max-width: 1100px; padding: 38px 26px; margin: 0 auto; }
-.eyebrow { color: #64748b; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
-h1 { font-size: clamp(32px, 5vw, 48px); margin: 12px 0 32px; }
-h2 { margin-top: 0; }
-.panel { border-radius: 16px; padding: 24px; background: white; border: 1px solid #e0e5eb; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
-.muted { color: #475569; font-size: 14px; }
+@font-face {
+  font-family: Lora;
+  src: url("/home/assets/lora-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/home/assets/be-vietnam-pro-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --lacquer: #0d0907;
+  --ink: #16110d;
+  --panel: #1f1712;
+  --panel-warm: #261c16;
+  --cream: #f2e6d4;
+  --muted: #b9a58f;
+  --dim: #8a7560;
+  --copper: #d5a168;
+  --copper-soft: #a6794b;
+  --red: #992b21;
+  --red-line: #ba4638;
+  --line: #3a2b21;
+  --line-strong: #5c4332;
+  --serif: Lora, Georgia, serif;
+  --sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --cjk: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(ellipse 85% 50% at 50% 0%, rgb(72 38 22 / 34%), transparent 70%),
+    linear-gradient(180deg, #140f0c 0%, #17110d 55%, #110c0a 100%);
+  color: var(--cream);
+  font: 1rem/1.66 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+:where(h1, h2, h3, p) { margin: 0; }
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+
+.portal-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.topbar {
+  background: var(--lacquer);
+  border-top: 2px solid var(--red);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.topbar-inner,
+.layout,
+.footbar-inner {
+  width: min(calc(100% - clamp(2.5rem, 8vw, 7rem)), 76rem);
+  margin-inline: auto;
+}
+
+.topbar-inner {
+  min-height: 4.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font: 600 1.45rem/1 var(--serif);
+  letter-spacing: .14em;
+}
+.brand img { width: 2.35rem; height: 2.35rem; object-fit: contain; }
+.seal {
+  display: inline-grid;
+  place-items: center;
+  padding: .18rem .36rem;
+  border: 1px solid var(--red-line);
+  background: rgb(153 43 33 / 20%);
+  color: #eb9d8e;
+  font: 500 .72rem/1 var(--cjk);
+  letter-spacing: .08em;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .28rem .72rem;
+  border: 1px solid var(--line-strong);
+  background: #1a130f;
+  color: var(--copper);
+  font-size: .82rem;
+  letter-spacing: .03em;
+}
+.status-dot {
+  width: .42rem;
+  height: .42rem;
+  background: var(--copper);
+}
+.status-dot[data-online="true"] { background: #8bb374; }
+.status-dot[data-online="false"] { background: #cf5c48; }
+
+.layout {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.masthead {
+  padding-bottom: 1.65rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--copper);
+  font-size: .78rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  width: .42rem;
+  height: .42rem;
+  background: var(--red-line);
+  content: "";
+}
+
+h1 {
+  margin-top: .7rem;
+  font: 500 clamp(2.6rem, 5.4vw, 4.65rem)/1.03 var(--serif);
+  letter-spacing: -.052em;
+}
+.lead {
+  max-width: 42rem;
+  margin-top: .85rem;
+  color: var(--muted);
+}
+
+.panel {
+  position: relative;
+  padding: clamp(1.35rem, 2.8vw, 2.1rem);
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--red);
+  background: var(--panel);
+}
+.panel-subtle {
+  border-top: 1px solid var(--line-strong);
+  border-left: 3px solid var(--copper-soft);
+}
+.panel h2 {
+  font: 500 clamp(1.45rem, 2.4vw, 1.95rem)/1.2 var(--serif);
+  letter-spacing: -.03em;
+}
+.panel p {
+  margin-top: .6rem;
+  color: var(--muted);
+}
+.muted {
+  color: var(--dim);
+  font-size: .88rem;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.15rem;
+  margin-top: 1.25rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: .5rem 1.45rem;
+  border: 1px solid var(--line-strong);
+  background: #17110d;
+  color: var(--cream);
+  font-size: .88rem;
+  letter-spacing: .03em;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+.btn:hover {
+  border-color: var(--copper);
+  background: var(--panel-warm);
+}
+.btn-primary {
+  background: var(--red);
+  border-color: var(--red-line);
+  color: #fff4e6;
+}
+.btn-primary:hover {
+  background: #ad3429;
+  border-color: #d66857;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.1rem;
+}
+.station-card {
+  padding: 1.25rem 1.35rem 1.4rem;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--copper-soft);
+  background: var(--panel);
+}
+.station-index {
+  color: var(--copper);
+  font: 500 .78rem/1 var(--cjk);
+  letter-spacing: .12em;
+}
+.station-card h3 {
+  margin-top: .55rem;
+  font: 500 1.3rem/1.24 var(--serif);
+}
+.station-card p {
+  margin-top: .45rem;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.footbar {
+  background: var(--lacquer);
+  border-top: 1px solid var(--line);
+}
+.footbar-inner {
+  min-height: 4.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  color: var(--dim);
+  font-size: .83rem;
+}

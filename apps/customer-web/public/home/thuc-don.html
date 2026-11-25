@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110c0a">
+  <meta name="description" content="Khám phá thực đơn SANMI với 44 món Hàn Quốc, Trung Quốc, Nhật Bản và bàn trà Đông Á.">
+  <title>Thực đơn — SANMI</title>
+  <link rel="icon" type="image/png" href="./assets/sanmi.png?v=2">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./thuc-don.css">
+  <script src="./thuc-don.js" defer></script>
+  <script src="./motion.js" defer></script>
+</head>
+<body class="catalog-page">
+  <a class="skip-link" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="./index.html" aria-label="SANMI, trang chủ">
+        <img class="brand-mark" src="./assets/sanmi-mark.png" width="40" height="40" alt="">
+        <span>SANMI</span>
+        <span class="brand-seal" aria-hidden="true">三味</span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="./thuc-don.html" aria-current="page">Thực đơn</a>
+        <a href="./khong-gian.html">Không gian</a>
+        <a href="./tra-cuu.html">Tra cứu</a>
+        <a href="./hoi-dap.html">Hỏi đáp</a>
+        <a href="./lien-he.html">Liên hệ</a>
+      </nav>
+      <a class="button button-outline header-book" href="./dat-ban.html">Đặt bàn</a>
+    </div>
+  </header>
+
+  <main id="noi-dung" tabindex="-1">
+    <section class="catalog-cover" aria-labelledby="catalog-title">
+      <div class="container catalog-cover-inner">
+        <div class="catalog-cover-copy">
+          <div class="catalog-kicker">
+            <p class="eyebrow">Sổ thực đơn</p>
+            <span class="seal-stamp" aria-hidden="true">献立 · 44</span>
+          </div>
+          <h1 id="catalog-title">Thực đơn</h1>
+          <p class="catalog-lead">Từ vỉ nướng Hàn Quốc, chảo lửa Tứ Xuyên đến nồi dashi Nhật Bản. Xem trước để chọn món gọi tại bàn.</p>
+          <p class="catalog-note">Danh mục món, mức giá và trạng thái phục vụ hiện là dữ liệu minh họa.</p>
+        </div>
+        <figure class="catalog-cover-photo">
+          <picture>
+            <source media="(max-width: 740px)" srcset="./assets/menu-masthead-mobile.webp" width="768" height="432">
+            <img src="./assets/menu-masthead.webp" width="1600" height="900" alt="" fetchpriority="high">
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <section class="catalog-browser" aria-label="Danh sách món" data-menu-browser>
+      <div class="container">
+        <nav class="catalog-shortcuts" aria-label="Đến nhóm món" data-menu-fallback>
+          <a href="#mon-han">Hàn Quốc</a>
+          <a href="#mon-trung">Trung Quốc</a>
+          <a href="#mon-nhat">Nhật Bản</a>
+          <a href="#do-uong">Đồ uống</a>
+        </nav>
+        <form class="catalog-controls" data-menu-controls role="search" aria-label="Tìm món trong thực đơn" hidden>
+          <div class="catalog-filters" role="group" aria-label="Lọc theo nhóm món">
+            <button type="button" data-menu-filter="all" aria-pressed="true"><span class="filter-glyph" aria-hidden="true">全</span>Tất cả</button>
+            <button type="button" data-menu-filter="han" aria-pressed="false"><span class="filter-glyph" aria-hidden="true">韓</span>Hàn Quốc</button>
+            <button type="button" data-menu-filter="trung" aria-pressed="false"><span class="filter-glyph" aria-hidden="true">中</span>Trung Quốc</button>
+            <button type="button" data-menu-filter="nhat" aria-pressed="false"><span class="filter-glyph" aria-hidden="true">日</span>Nhật Bản</button>
+            <button type="button" data-menu-filter="do-uong" aria-pressed="false"><span class="filter-glyph" aria-hidden="true">茶</span>Đồ uống</button>
+          </div>
+          <div class="catalog-search">
+            <label class="catalog-sr" for="tim-mon">Tên món hoặc nguyên liệu</label>
+            <input type="search" id="tim-mon" data-menu-query placeholder="Tìm tên món, nguyên liệu…" autocomplete="off">
+            <button type="button" data-menu-reset aria-label="Xóa tìm kiếm và bộ lọc" hidden>Xóa lọc</button>
+          </div>
+        </form>
+        <p class="catalog-count" data-menu-count>44 món</p>
+        <p class="catalog-sr" role="status" aria-live="polite" data-menu-status></p>
+        <p class="catalog-empty" data-menu-empty hidden>Không tìm thấy món phù hợp. Hãy thử từ khóa khác hoặc chuyển sang gian bếp khác.</p>
+
+        <section class="catalog-category reveal" id="mon-han" data-menu-category="han" aria-labelledby="mon-han-title">
+          <header class="catalog-category-heading">
+            <span class="category-seal" aria-hidden="true">韓 · BẾP VỈ</span>
+            <h2 id="mon-han-title">Hàn Quốc</h2>
+            <p>12 món · Vị mặn ngọt hài hòa, dậy mùi sốt tương lê và vỉ nướng nóng.</p>
+          </header>
+          <div class="catalog-items">
+            <article class="catalog-entry catalog-featured" id="dish-bulgogi" data-menu-item data-search="bò nướng">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Bulgogi</h3>
+                  <span class="entry-price">189.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Bò thái mỏng ướp tương và lê, nướng cùng hành và mè.</p>
+              </div>
+              <img class="entry-photo" src="./assets/bulgogi.webp" width="800" height="600" loading="lazy" decoding="async" alt="Bò Bulgogi nướng với ớt, dùng cùng cơm và trứng">
+            </article>
+            <article class="catalog-entry" id="dish-bibimbap" data-menu-item data-search="cơm trộn">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Bibimbap</h3>
+                  <span class="entry-price">149.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Cơm trộn rau củ, trứng và tương ớt Hàn Quốc.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/han/bibimbap.webp" width="560" height="420" loading="lazy" decoding="async" alt="Bát cơm trộn Bibimbap với rau củ và trứng">
+            </article>
+            <article class="catalog-entry" id="dish-tteokbokki" data-menu-item data-search="bánh gạo cay">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Tteokbokki</h3>
+                  <span class="entry-price">119.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Bánh gạo dẻo nấu trong sốt tương ớt cay ngọt.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/han/tteokbokki.webp" width="560" height="420" loading="lazy" decoding="async" alt="Bánh gạo Tteokbokki phủ sốt đỏ cay">
+            </article>
+            <article class="catalog-entry" id="dish-kimchi-jjigae" data-menu-item data-search="kimchi jiggae kim chi canh heo tofu">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Kimchi jjigae</h3>
+                  <span class="entry-price">139.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Canh kimchi hầm cùng thịt heo và đậu phụ, vị chua cay.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/han/kimchi-jjigae.webp" width="560" height="420" loading="lazy" decoding="async" alt="Canh kimchi cay với những miếng đậu phụ">
+            </article>
+            <article class="catalog-entry" id="dish-kimbap" data-menu-item data-search="gimbap cơm cuộn rong biển trứng rau củ">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Kimbap</h3>
+                  <span class="entry-price">109.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Cơm cuộn rong biển với trứng, cà rốt, cải bó xôi và củ cải muối.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/han/kimbap.webp" width="560" height="420" loading="lazy" decoding="async" alt="Cơm cuộn rong biển Kimbap cắt lát, dùng cùng củ cải muối">
+            </article>
+            <article class="catalog-entry" id="dish-japchae" data-menu-item data-search="miến xào hàn glass noodles bò nấm khoai lang">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Japchae</h3>
+                  <span class="entry-price">129.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Miến khoai lang trộn thịt bò, nấm, rau củ và dầu mè.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/han/japchae.webp" width="560" height="420" loading="lazy" decoding="async" alt="Miến xào Japchae với thịt bò, cà rốt và rau xanh">
+            </article>
+            <article class="catalog-entry" id="dish-ga-cay-dakgalbi" data-menu-item data-search="dak galbi gà xào cay gochujang khoai lang">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Gà cay Dakgalbi</h3>
+                  <span class="entry-price">169.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Gà xào bắp cải và khoai lang trong sốt tương ớt Hàn Quốc.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/han/dakgalbi.webp" width="560" height="420" loading="lazy" decoding="async" alt="Gà cay Dakgalbi xào rau củ trong chảo">
+            </article>
+            <article class="catalog-entry" id="dish-suon-bo-galbi" data-menu-item data-search="kalbi sườn bò nướng thịt bò barbecue">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Sườn bò Galbi</h3>
+                  <span class="entry-price">239.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Sườn bò ướp tương, lê và tỏi, nướng thơm trên vỉ.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/han/galbi.webp" width="560" height="420" loading="lazy" decoding="async" alt="Sườn bò nướng Galbi đã cắt miếng">
+            </article>
+            <article class="catalog-entry" id="dish-canh-dau-phu-non-sundubu" data-menu-item data-search="sundubu jjigae soondubu đậu hũ non canh nghêu">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Canh đậu phụ non Sundubu</h3>
+                  <span class="entry-price">139.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Đậu phụ non nấu cùng nghêu, hành lá và ớt bột Hàn.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/han/sundubu.webp" width="560" height="420" loading="lazy" decoding="async" alt="Canh đậu phụ non Sundubu với nghêu trong tô đen">
+            </article>
+            <article class="catalog-entry" id="dish-banh-hanh-pajeon" data-menu-item data-search="pa jeon bánh xèo hàn bánh chiên hành lá">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Bánh hành Pajeon</h3>
+                  <span class="entry-price">99.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Bánh hành lá áp chảo giòn viền, ăn với nước tương pha giấm.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/han/pajeon.webp" width="560" height="420" loading="lazy" decoding="async" alt="Bánh hành lá Pajeon áp chảo">
+            </article>
+            <article class="catalog-entry" id="dish-mandu-hap" data-menu-item data-search="mandoo bánh xếp há cảo hàn dumpling thịt lợn">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Mandu hấp</h3>
+                  <span class="entry-price">109.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Bánh xếp hấp nhân thịt heo, bắp cải và hẹ.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/han/mandu.webp" width="560" height="420" loading="lazy" decoding="async" alt="Bánh xếp hấp kiểu Hàn Quốc Mandu">
+            </article>
+            <article class="catalog-entry" id="dish-canh-ga-sam-samgyetang" data-menu-item data-search="sam gye tang gà tần ginseng súp gà hầm">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Canh gà sâm Samgyetang</h3>
+                  <span class="entry-price">229.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Gà hầm nhân sâm, táo đỏ và gạo nếp trong nước dùng thanh.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/han/samgyetang.webp" width="560" height="420" loading="lazy" decoding="async" alt="Tô canh gà hầm sâm Samgyetang rắc hành lá">
+            </article>
+          </div>
+        </section>
+
+        <section class="catalog-category reveal" id="mon-trung" data-menu-category="trung" aria-labelledby="mon-trung-title">
+          <header class="catalog-category-heading">
+            <span class="category-seal" aria-hidden="true">中 · CHẢO LỬA</span>
+            <h2 id="mon-trung-title">Trung Quốc</h2>
+            <p>12 món · Đậm vị chảo lửa lớn, thơm gia vị và xửng hấp nóng.</p>
+          </header>
+          <div class="catalog-items">
+            <article class="catalog-entry catalog-featured" id="dish-ga-cung-bao" data-menu-item data-search="kung pao chicken">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Gà Cung Bảo</h3>
+                  <span class="entry-price">169.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Gà xào lửa lớn với ớt khô và đậu phộng rang, theo kiểu Tứ Xuyên.</p>
+              </div>
+              <img class="entry-photo" src="./assets/kungpao.webp" width="800" height="600" loading="lazy" decoding="async" alt="Gà Cung Bảo xào ớt khô và đậu phộng trên đĩa trắng">
+            </article>
+            <article class="catalog-entry" id="dish-dau-phu-tu-xuyen" data-menu-item data-search="mapo tofu đậu hũ">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Đậu phụ Tứ Xuyên</h3>
+                  <span class="entry-price">129.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Đậu phụ mềm trong sốt tương đậu, ớt và tiêu Tứ Xuyên.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/trung/dau-phu-tu-xuyen.webp" width="560" height="420" loading="lazy" decoding="async" alt="Đậu phụ cắt khối trong sốt ớt màu cam đỏ">
+            </article>
+            <article class="catalog-entry" id="dish-sui-cao" data-menu-item data-search="dumpling">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Sủi cảo</h3>
+                  <span class="entry-price">109.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Vỏ bánh mỏng ôm nhân thịt heo, cải và hành.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/trung/sui-cao.webp" width="560" height="420" loading="lazy" decoding="async" alt="Sủi cảo luộc xếp trên đĩa trắng">
+            </article>
+            <article class="catalog-entry" id="dish-com-chien-duong-chau" data-menu-item data-search="cơm rang yangzhou fried rice trứng tôm">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Cơm chiên Dương Châu</h3>
+                  <span class="entry-price">139.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Cơm rang lửa lớn với trứng, tôm, xá xíu và đậu Hà Lan.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/trung/com-chien-duong-chau.webp" width="560" height="420" loading="lazy" decoding="async" alt="Cơm chiên Dương Châu với trứng, tôm và xá xíu">
+            </article>
+            <article class="catalog-entry" id="dish-xa-xiu-quang-dong" data-menu-item data-search="char siu thịt lợn quay thịt nướng cantonese">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Xá xíu Quảng Đông</h3>
+                  <span class="entry-price">169.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Thịt heo quay phủ sốt mật ong và ngũ vị, cắt lát khi dùng.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/trung/xa-xiu-quang-dong.webp" width="400" height="300" loading="lazy" decoding="async" alt="Cận cảnh thịt heo xá xíu nướng với lớp sốt nâu đỏ">
+            </article>
+            <article class="catalog-entry" id="dish-ha-cao-tom" data-menu-item data-search="har gow dimsum điểm tâm tôm hấp">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Há cảo tôm</h3>
+                  <span class="entry-price">109.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Bánh hấp vỏ trong, nhân tôm băm và măng giòn.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/trung/ha-cao-tom.webp" width="560" height="420" loading="lazy" decoding="async" alt="Há cảo tôm có vỏ trong mờ, bày trong xửng tre">
+            </article>
+            <article class="catalog-entry" id="dish-tieu-long-bao" data-menu-item data-search="xiao long bao xiaolongbao súp điểm tâm dumpling">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Tiểu long bao</h3>
+                  <span class="entry-price">119.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Bánh bao hấp nhỏ với nhân thịt heo và nước dùng bên trong.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/trung/tieu-long-bao.webp" width="560" height="420" loading="lazy" decoding="async" alt="Tiểu long bao nếp gấp tròn, một chiếc đặt trên thìa sứ trên xửng tre">
+            </article>
+            <article class="catalog-entry" id="dish-mi-dan-dan" data-menu-item data-search="dandan dan dan mian mì đam đam mì cay thịt lợn">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Mì Dan Dan</h3>
+                  <span class="entry-price">139.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Mì trộn với thịt heo băm, cải muối và dầu ớt Tứ Xuyên.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/trung/mi-dan-dan.webp" width="560" height="420" loading="lazy" decoding="async" alt="Tô mì Dan Dan rắc thịt băm, với dầu ớt dưới đáy tô">
+            </article>
+            <article class="catalog-entry" id="dish-vit-quay-bac-kinh" data-menu-item data-search="peking duck vịt quay da giòn bánh cuốn thịt vịt">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Vịt quay Bắc Kinh</h3>
+                  <span class="entry-price">249.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Một phần vịt da giòn, ăn với bánh mỏng, dưa leo, hành và sốt tương ngọt.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/trung/vit-quay-bac-kinh.webp" width="560" height="420" loading="lazy" decoding="async" alt="Vịt quay Bắc Kinh da nâu đỏ, cắt lát trên đĩa trắng">
+            </article>
+            <article class="catalog-entry" id="dish-bo-xao-dau-hao" data-menu-item data-search="beef oyster sauce thịt bò rau củ xào">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Bò xào dầu hào</h3>
+                  <span class="entry-price">179.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Bò thái lát xào ớt chuông, hành tây và dầu hào.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/trung/bo-xao-dau-hao.webp" width="544" height="408" loading="lazy" decoding="async" alt="Thịt bò xào dầu hào với ớt chuông và rau củ trên đĩa trắng">
+            </article>
+            <article class="catalog-entry" id="dish-ca-hap-gung-hanh" data-menu-item data-search="steamed fish cá hấp hành gừng soy sauce">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Cá hấp gừng hành</h3>
+                  <span class="entry-price">199.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Phi lê cá hấp với gừng thái sợi, hành lá và xì dầu.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/trung/ca-hap-gung-hanh.webp" width="560" height="420" loading="lazy" decoding="async" alt="Cá hấp kiểu Quảng Đông với hành lá, bày trong xửng tre">
+            </article>
+            <article class="catalog-entry" id="dish-cai-thia-xao-toi" data-menu-item data-search="bok choy pak choi cải chíp rau xào tỏi">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Cải thìa xào tỏi</h3>
+                  <span class="entry-price">79.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Cải thìa xào nhanh với tỏi băm, thân cải giữ độ giòn.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/trung/cai-thia-xao-toi.webp" width="560" height="420" loading="lazy" decoding="async" alt="Cải thìa xào với tỏi và hành trên đĩa viền xanh">
+            </article>
+          </div>
+        </section>
+
+        <section class="catalog-category reveal" id="mon-nhat" data-menu-category="nhat" aria-labelledby="mon-nhat-title">
+          <header class="catalog-category-heading">
+            <span class="category-seal" aria-hidden="true">日 · NƯỚC DÙNG</span>
+            <h2 id="mon-nhat-title">Nhật Bản</h2>
+            <p>12 món · Nước dùng dashi thanh ấm, mì tươi và món chiên giòn nhẹ.</p>
+          </header>
+          <div class="catalog-items">
+            <article class="catalog-entry catalog-featured" id="dish-ramen" data-menu-item data-search="mì nhật">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Ramen</h3>
+                  <span class="entry-price">179.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Mì trong nước dùng nóng, ăn cùng thịt xá xíu, trứng lòng đào và hành lá.</p>
+              </div>
+              <img class="entry-photo" src="./assets/ramen.webp" width="800" height="600" loading="lazy" decoding="async" alt="Bát ramen với trứng lòng đào, thịt và rau">
+            </article>
+            <article class="catalog-entry" id="dish-katsudon" data-menu-item data-search="cơm heo chiên">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Katsudon</h3>
+                  <span class="entry-price">159.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Cơm nóng với thịt heo tẩm bột chiên, trứng và hành tây.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/nhat/katsudon.webp" width="560" height="420" loading="lazy" decoding="async" alt="Bát cơm Katsudon với thịt heo tẩm bột chiên và trứng">
+            </article>
+            <article class="catalog-entry" id="dish-karaage" data-menu-item data-search="gà chiên">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Karaage</h3>
+                  <span class="entry-price">129.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Gà ướp gừng và tương Nhật, chiên giòn.</p>
+                <p class="entry-stock">Tạm hết</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/nhat/karaage.webp" width="560" height="420" loading="lazy" decoding="async" alt="Đĩa gà Karaage chiên giòn, kèm bắp cải thái sợi và chanh">
+            </article>
+            <article class="catalog-entry" id="dish-tempura-tom-va-rau" data-menu-item data-search="tenpura tôm chiên rau củ chiên giòn">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Tempura tôm và rau</h3>
+                  <span class="entry-price">159.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Tôm, bí đỏ và cà tím chiên bột mỏng, chấm nước tương dashi.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/nhat/tempura-tom-rau.webp" width="560" height="420" loading="lazy" decoding="async" alt="Tôm và rau tẩm bột chiên tempura trên đĩa xám">
+            </article>
+            <article class="catalog-entry" id="dish-udon-kitsune" data-menu-item data-search="kitsune udon mì nhật đậu hũ aburaage súp mì">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Udon Kitsune</h3>
+                  <span class="entry-price">139.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Mì udon sợi dày trong nước dùng dashi, thêm đậu phụ chiên nấu ngọt và hành lá.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/nhat/udon-kitsune.webp" width="560" height="420" loading="lazy" decoding="async" alt="Bát Udon Kitsune với mì sợi dày và đậu phụ chiên">
+            </article>
+            <article class="catalog-entry" id="dish-soba-lanh" data-menu-item data-search="zaru soba mì kiều mạch mì lạnh buckwheat rong biển">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Soba lạnh</h3>
+                  <span class="entry-price">119.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Mì kiều mạch để lạnh, rắc rong biển và chấm nước tương dashi.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/nhat/soba-lanh.webp" width="560" height="420" loading="lazy" decoding="async" alt="Mì soba lạnh rắc rong biển trên khay, kèm chén nước chấm">
+            </article>
+            <article class="catalog-entry" id="dish-com-ca-ri-nhat" data-menu-item data-search="japanese curry kare raisu cơm cari gà hầm">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Cơm cà ri Nhật</h3>
+                  <span class="entry-price">149.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Cơm nóng với cà ri gà, khoai tây và cà rốt nấu mềm.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/nhat/com-ca-ri-nhat.webp" width="560" height="420" loading="lazy" decoding="async" alt="Cơm trắng dùng với cà ri gà Nhật, cà rốt và trứng">
+            </article>
+            <article class="catalog-entry" id="dish-com-luon-unadon" data-menu-item data-search="unagi unadon eel lươn nướng cơm nhật">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Cơm lươn Unadon</h3>
+                  <span class="entry-price">229.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Lươn nướng phết sốt tương ngọt, dùng trên cơm trắng.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/nhat/com-luon-unadon.webp" width="560" height="420" loading="lazy" decoding="async" alt="Lươn nướng sốt bóng đặt trên cơm trắng trong bát đỏ">
+            </article>
+            <article class="catalog-entry" id="dish-ca-hoi-teriyaki" data-menu-item data-search="salmon teriyaki cá hồi nướng cá áp chảo">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Cá hồi Teriyaki</h3>
+                  <span class="entry-price">199.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Cá hồi áp chảo, phủ sốt tương ngọt và rắc mè rang.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/nhat/ca-hoi-teriyaki.webp" width="560" height="420" loading="lazy" decoding="async" alt="Hai miếng cá hồi phủ sốt teriyaki trên đĩa, kèm rau và chanh">
+            </article>
+            <article class="catalog-entry" id="dish-okonomiyaki" data-menu-item data-search="bánh xèo nhật bánh bắp cải bonito pancake">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Okonomiyaki</h3>
+                  <span class="entry-price">139.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Bánh áp chảo với bắp cải và ba chỉ, phủ sốt Nhật và cá bào.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/nhat/okonomiyaki.webp" width="560" height="420" loading="lazy" decoding="async" alt="Bánh Okonomiyaki áp chảo phủ sốt và rong biển vụn">
+            </article>
+            <article class="catalog-entry" id="dish-takoyaki" data-menu-item data-search="bánh bạch tuộc octopus balls bánh viên nhật">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Takoyaki</h3>
+                  <span class="entry-price">99.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Bánh tròn nhân bạch tuộc chín, phủ sốt, rong biển và cá bào.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/nhat/takoyaki.webp" width="560" height="420" loading="lazy" decoding="async" alt="Bánh Takoyaki phủ sốt, hành lá và cá bào trong khay gỗ">
+            </article>
+            <article class="catalog-entry" id="dish-onigiri-ca-hoi" data-menu-item data-search="cơm nắm nhật rice ball sake salmon rong biển">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Onigiri cá hồi</h3>
+                  <span class="entry-price">89.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Cơm nắm rong biển với cá hồi nướng xé nhỏ.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/nhat/onigiri-ca-hoi.webp" width="328" height="246" loading="lazy" decoding="async" alt="Cơm nắm với cá hồi trộn trong cơm, bọc một dải rong biển">
+            </article>
+          </div>
+        </section>
+
+        <section class="catalog-category reveal" id="do-uong" data-menu-category="do-uong" aria-labelledby="do-uong-title">
+          <header class="catalog-category-heading">
+            <span class="category-seal" aria-hidden="true">茶 · BÀN TRÀ</span>
+            <h2 id="do-uong-title">Đồ uống</h2>
+            <p>8 đồ uống · Trà rang, trà xanh nóng, nước ép trái cây và soda mát.</p>
+          </header>
+          <div class="catalog-items">
+            <article class="catalog-entry catalog-featured" id="dish-tra-xanh-nong" data-menu-item data-search="trà nóng">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Trà xanh nóng</h3>
+                  <span class="entry-price">49.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Trà xanh pha nóng, hương dịu và vị thanh.</p>
+              </div>
+              <img class="entry-photo" src="./assets/tea.webp" width="736" height="552" loading="lazy" decoding="async" alt="Tách trà xanh nóng dưới ánh đèn ấm">
+            </article>
+            <article class="catalog-entry" id="dish-nuoc-cam-ep" data-menu-item data-search="nước ép">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Nước cam ép</h3>
+                  <span class="entry-price">59.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Cam ép, vị chua ngọt nhẹ.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/do-uong/nuoc-cam-ep.webp" width="480" height="360" loading="lazy" decoding="async" alt="Ly nước cam ép cạnh những lát cam trên bàn gỗ">
+            </article>
+            <article class="catalog-entry" id="dish-nuoc-khoang" data-menu-item data-search="nước suối">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Nước khoáng</h3>
+                  <span class="entry-price">29.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Nước khoáng không ga, dùng lạnh hoặc ở nhiệt độ thường.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/do-uong/nuoc-khoang.webp" width="480" height="360" loading="lazy" decoding="async" alt="Ly nước trong suốt dưới ánh nắng">
+            </article>
+            <article class="catalog-entry" id="dish-tra-lua-mach-rang" data-menu-item data-search="mugicha barley tea trà lạnh trà mạch">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Trà lúa mạch rang</h3>
+                  <span class="entry-price">49.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Trà lúa mạch rang phục vụ lạnh, thơm nhẹ vị ngũ cốc.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/do-uong/tra-lua-mach-rang.webp" width="480" height="360" loading="lazy" decoding="async" alt="Tách trà lúa mạch rang màu hổ phách cạnh các hạt lúa mạch">
+            </article>
+            <article class="catalog-entry" id="dish-hong-tra-chanh" data-menu-item data-search="trà đen chanh iced lemon tea trà đá">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Hồng trà chanh</h3>
+                  <span class="entry-price">55.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Hồng trà pha lạnh với chanh tươi, vị chua nhẹ.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/do-uong/hong-tra-chanh.webp" width="480" height="360" loading="lazy" decoding="async" alt="Ly trà đá với đá viên và lát chanh">
+            </article>
+            <article class="catalog-entry" id="dish-nuoc-tao-ep" data-menu-item data-search="apple juice nước ép táo trái cây">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Nước táo ép</h3>
+                  <span class="entry-price">59.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Nước ép táo tươi, vị ngọt dịu và hậu chua nhẹ.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/do-uong/nuoc-tao-ep.webp" width="480" height="360" loading="lazy" decoding="async" alt="Ly nước táo ép và táo xanh trên nền tối">
+            </article>
+            <article class="catalog-entry" id="dish-soda-chanh" data-menu-item data-search="chanh ga soda chanh tươi lime soda nước có ga">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Soda chanh</h3>
+                  <span class="entry-price">59.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Nước soda pha chanh tươi, dùng cùng đá.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/do-uong/soda-chanh.webp" width="480" height="360" loading="lazy" decoding="async" alt="Ly soda trong với lát chanh trên bàn gỗ">
+            </article>
+            <article class="catalog-entry" id="dish-nuoc-ngot-cola" data-menu-item data-search="coca cola nước ngọt có ga soft drink">
+              <div class="entry-copy">
+                <div class="entry-line">
+                  <h3>Nước ngọt cola</h3>
+                  <span class="entry-price">39.000&nbsp;₫</span>
+                </div>
+                <p class="entry-description">Nước ngọt có ga vị cola, phục vụ lạnh.</p>
+              </div>
+              <img class="entry-photo" src="./assets/menu-photos/do-uong/nuoc-ngot-cola.webp" width="480" height="360" loading="lazy" decoding="async" alt="Ly cola sẫm màu với đá viên">
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="wordmark" href="./index.html" aria-label="SANMI, trang chủ">
+          <img class="brand-mark" src="./assets/sanmi-mark.png" width="40" height="40" alt="">
+          <span>SANMI</span>
+          <span class="brand-seal" aria-hidden="true">三味</span>
+        </a>
+        <p class="footer-tagline">Hàn Quốc · Trung Quốc · Nhật Bản — Phục vụ tại bàn</p>
+      </div>
+      <nav class="footer-nav" aria-label="Điều hướng cuối trang">
+        <a class="footer-link" href="./index.html">Trang chủ</a>
+        <a class="footer-link" href="./khong-gian.html">Không gian</a>
+        <a class="footer-link" href="./dat-ban.html">Đặt bàn</a>
+        <a class="footer-link" href="./tra-cuu.html">Tra cứu</a>
+        <a class="footer-link" href="./assets/nguon-anh.html">Nguồn hình ảnh</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

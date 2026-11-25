@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --watch src/server.mjs",
-    "start": "node src/server.mjs",
-    "test": "node --test test/server.test.mjs"
+    "dev": "node --experimental-sqlite --watch src/server.mjs",
+    "start": "node --experimental-sqlite src/server.mjs",
+    "test": "node --experimental-sqlite --test test/server.test.mjs test/reservations.test.mjs"
   },
   "engines": {"node": ">=22.12.0"}
 }

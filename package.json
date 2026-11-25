@@ -6,13 +6,13 @@
   "workspaces": ["apps/*", "services/*"],
   "scripts": {
     "bootstrap": "node scripts/bootstrap.mjs",
-    "dev:api": "node services/api/src/server.mjs",
+    "dev:api": "node --experimental-sqlite services/api/src/server.mjs",
     "dev:customer": "npm run dev --workspace @sanmi/customer-web",
     "dev:staff": "npm run dev --workspace @sanmi/staff-web",
     "dev:mobile": "npm run start --workspace @sanmi/waiter-mobile",
     "dev:mobile:web": "npm run web --workspace @sanmi/waiter-mobile",
     "env:check": "node scripts/check-env.mjs",
-    "test:smoke": "node --test services/api/test/server.test.mjs"
+    "test:smoke": "node --experimental-sqlite --test services/api/test/server.test.mjs services/api/test/reservations.test.mjs"
   },
   "engines": {"node": ">=22.12.0"}
 }
