@@ -19,7 +19,7 @@ export const evidence = process.env.SANMI_EVIDENCE || fileURLToPath(new URL('../
 export const host = '127.0.0.1';
 export const site = 'http://' + host + ':5173';
 
-export async function withQA(port, webRoot, task) {
+export async function withQA(port, webRoot, task, { clock, mobileRoot, waiterRoot } = {}) {
   const cleanup = [];
   const fixture = { after(fn) { cleanup.unshift(fn); } };
   const serve = async (server, port) => {
@@ -35,17 +35,21 @@ export async function withQA(port, webRoot, task) {
     const { database } = await createTestDatabase(fixture);
     const password = randomUUID();
     const root = fileURLToPath(new URL('../../../apps/customer-web/public/home/', import.meta.url));
-    const operations = await createOperationsService({ database, demoPassword: password });
-    const reservations = createReservationService({ database });
+    const operations = await createOperationsService({ database, clock, demoPassword: password });
+    const reservations = createReservationService({ database, clock });
     const catalog = await createCatalog(database, createMenuCatalog(root));
-    const dining = createDiningRoutes(database, catalog);
-    await serve(createApp({ reservations, operations, dining, menu: catalog.publicMenu,
-      customerFiles: createCustomerFiles(root) }), port);
-    if (webRoot) {
-      const files = createCustomerFiles(resolve(webRoot));
+    const dining = createDiningRoutes(database, catalog, clock);
+    const app = () => createApp({ reservations, operations, dining, menu: catalog.publicMenu,
+      customerFiles: createCustomerFiles(root) });
+    await serve(app(), port);
+    if (mobileRoot) await serve(app(), 5003);
+    if (waiterRoot) await serve(app(), 5002);
+    for (const [folder, webPort] of [[webRoot, 5173], [mobileRoot, 8082], [waiterRoot, 8081]]) {
+      if (!folder) continue;
+      const files = createCustomerFiles(resolve(folder));
       await serve(createServer(async (req,res) => {
         if (!await files(req, res, '/home' + new URL(req.url, site).pathname)) res.writeHead(404).end();
-      }), 5173);
+      }), webPort);
     }
     const api = 'http://' + host + ':' + port;
     const tokens = {};

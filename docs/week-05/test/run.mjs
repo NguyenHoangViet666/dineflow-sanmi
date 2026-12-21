@@ -1,6 +1,6 @@
 // Run from npm at the repository root. Every invocation creates a new QA directory.
 // Android device actions are separate from the exported Android bundle checks.
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
@@ -15,7 +15,8 @@ if (!/^sanmi_test[a-z0-9_]{0,27}$/.test(db.database)) throw Error('Cần tiền 
 createRequire(import.meta.url).resolve('playwright-core');
 
 const root = process.cwd();
-const dir = mkdtempSync(join(tmpdir(), 'sanmi-week5-'));
+const week6 = process.argv.includes('--week6');
+const dir = mkdtempSync(join(tmpdir(), week6 ? 'sanmi-week6-' : 'sanmi-week5-'));
 const evidence = join(dir,'evidence');
 mkdirSync(evidence);
 console.log('QA ' + dir);
@@ -24,6 +25,11 @@ const env = {
   PLAYWRIGHT_PACKAGE:'playwright-core', SANMI_BROWSER:'msedge', SANMI_EVIDENCE:evidence,
   STAFF_WEB:join(dir,'staff-web'), CUSTOMER_WEB:join(dir,'customer-web'), WAITER_WEB:join(dir,'waiter-web'),
 };
+if (!env.CHROME_PATH && process.platform === 'win32') {
+  const chrome = [env.ProgramFiles, env['ProgramFiles(x86)'], env.LOCALAPPDATA]
+    .filter(Boolean).map(root => join(root, 'Google', 'Chrome', 'Application', 'chrome.exe')).find(existsSync);
+  if (chrome) env.CHROME_PATH = chrome;
+}
 delete env.SANMI_MYSQL_URL;
 delete env.SANMI_DEMO_PASSWORD;
 const builds = ['Node.js ' + process.version + ' · ' + process.platform + ' · ' + process.arch];
@@ -77,5 +83,6 @@ const cases = [
   ['staff-state',['docs/week-05/test/browser.mjs','staff'],7],
   ['tablet-state',['docs/week-05/test/browser.mjs','tablet'],10],
 ];
+if (week6) cases.push(['integration',['docs/week-06/flow.mjs'],7]);
 for (const [label,args,expected] of cases) run(label,args,{log:label,expected});
 console.log('PASS ' + cases.reduce((n,[,,count])=>n+count,0) + ' nhóm trình duyệt. Minh chứng tại ' + evidence);

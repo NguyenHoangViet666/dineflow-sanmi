@@ -1,0 +1,66 @@
+
+> dineflow-sanmi@0.1.0 test:smoke
+> node --experimental-sqlite --test --test-concurrency=1 services/api/test/server.test.mjs services/api/test/reservations.test.mjs services/api/test/operations.test.mjs services/api/test/menu.test.mjs services/api/test/import-sqlite.test.mjs services/api/test/dining.test.mjs
+
+✔ AC-SRS-005/006 two batches, separate portions, three station tickets and one MySQL bill (6611.4568ms)
+✔ AC-SRS-007/013 station isolation, transition order and waiter ownership (6411.2182ms)
+✔ AC-SRS-008 request replay via different pools, lookup and reassignment (5423.9009ms)
+✔ R-19 stopped station rejects whole batch, prior ticket remains actionable (6363.7011ms)
+✔ AC-SRS-011 updated menu visible to customers, previous price immutable after reconnect (4998.8488ms)
+✔ FR-ORD-004/005 validate portions, sold-out items, key, version and note length (4863.9556ms)
+✔ R-20 reroute pending portion once with audit, no duplication after preparation (4483.093ms)
+✔ AC-SRS-010/014 cancellation approval and rejection, direct cancellation excluded from total (5608.026ms)
+✔ R-21 issue blocks billing, locks new orders until resolved, no zero bill (2711.5229ms)
+✔ FR-BIL-006 billing cancellation voids old bill, reopen and recalculate (2625.3589ms)
+✔ AC-SRS-009/015 concurrent cash payments across two pools and change (3547.8731ms)
+✔ AC-SRS-015/020 verified manual transfer, linked complaint preserves paid bill (3030.6081ms)
+✔ AC-SRS-016/017 no charge, only assigned waiter releases table and permits next walk-in (3397.5039ms)
+✔ R-29 cleaned check-in releases its reservation interval without losing booking history (3224.9565ms)
+✔ FR-TAB-005 a locked or flagged waiter cannot take a new assignment (10329.1464ms)
+✔ W5-06 FR-ORD-010 a station change at the same price rolls back the entire stale draft (4257.007ms)
+✔ W5-07 AC-SRS-008 recovered request keeps its original key, product version and batch after menu change (3308.5879ms)
+✔ W5-08 FR-ORD-010 reject invalid draft versions and deny a former waiter after reassignment (6606.8397ms)
+(node:10208) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ SQLite 001 imports into MySQL, keeping existing reservation codes and idempotency (3215.1963ms)
+✔ SQLite 002 import preserves operational links and rolls back incompatible data (4796.5598ms)
+✔ FR-RES-001: customer catalog uses all Web categories, dishes and existing assets (63.4752ms)
+✔ FR-ADM-001: employee auth enforces role, expiration and logout (3040.6548ms)
+✔ FR-ADM-004: five bad credentials persist a fifteen-minute lock (3428.1005ms)
+✔ FR-ADM-003: a flagged or disabled account cannot enter protected routes (3751.9156ms)
+✔ FR-ADM-002: demo accounts are created only through explicit configuration (2167.1634ms)
+✔ AC-SRS-003 and AC-SRS-013: concurrent check-in creates one assigned session and waiter visibility follows assignment (3644.7388ms)
+✔ FR-TAB-003: growth reallocates only to a sufficient free table and invalid assignments roll back (2695.4551ms)
+✔ FR-TAB-002 and FR-TAB-004: walk-in skips reservations, deduplicates, and rejects simultaneous opens of one table (2759.3821ms)
+✔ FR-RES-007: late reservations retain their table until an audited receptionist decision (3101.6997ms)
+✔ FR-RES-008: Web and Mobile share lookup and cancellation in both directions (2886.5927ms)
+✔ MySQL migrations and demo seed can reopen concurrently without duplicate rows or lost sessions (4950.1178ms)
+✔ booking and walk-in through separate MySQL pools cannot overlap on the last table (3971.277ms)
+✔ W5-01 NFR-SEC-003 restore from the server without returning a credential or extending the session (2639.6198ms)
+✔ W5-02 FR-ADM-003 mandatory password replacement revokes every previous session and logs no secrets (5229.0951ms)
+✔ W5-03 FR-ADM-003 reject missing, short, reused and oversized replacements without changing credentials (4119.8026ms)
+✔ W5-04 FR-ADM-004 login and password change share the lock, existing session stays revoked after unlock (4394.1034ms)
+✔ W5-05 FR-ADM-003 concurrent replacement uses the current password once (9483.9544ms)
+✔ reservation config exposes the dining policy and a usable booking window (3338.8105ms)
+✔ AC-SRS-021 reserves and verifies lookup without exposing internal fields (2527.8699ms)
+✔ FR-RES-003 allocates enough-capacity tables without wasting larger ones (2345.4369ms)
+✔ AC-SRS-002 contention leaves one winner and the cleanup interval blocks overlap (1377.1316ms)
+✔ AC-SRS-023 retries return the original booking and reject changed contents (1481.2072ms)
+✔ FR-RES-005 cancellation releases the slot and can safely be repeated (2007.6266ms)
+✔ FR-RES-007 a late booking needs reception attention and still holds the table (1643.468ms)
+✔ FR-RES-005 rejects cancellation after check-in or a no-show (1669.797ms)
+✔ reservation and replay state survive shutdown and reopening the database (1715.6877ms)
+✔ validates the reservation JSON, request key, contact, date, time, and guest count (1850.3799ms)
+✔ the local browser reservation preflight permits JSON and the idempotency header (3346.7014ms)
+✔ health endpoint reports skeleton mode (161.1058ms)
+✔ info route identifies SANMI; unknown route returns 404 (85.6254ms)
+✔ allows Expo web on loopback without opening CORS to arbitrary origins (28.1716ms)
+✔ serves the customer pages on the API origin with an explicit mode (285.733ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189305.9125

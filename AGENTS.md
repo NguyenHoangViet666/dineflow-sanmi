@@ -19,6 +19,8 @@ check-in and walk-ins, and assigned sessions on the waiter tablet. See
 Week 4 adds MySQL menu configuration, order batches, per-station tickets, approvals, billing, manual payment recording and cleaning. See docs/week-04 for the service flow.
 Week 5 adds guest form recovery, employee session checks and password changes, and tablet drafts scoped to the API, employee and dining session. See docs/week-05 for the state flows, API changes and test evidence.
 
+Week 6 validates cross-channel reservations through check-in, two order batches, KDS, payment and cleaning in one MySQL schema. See docs/week-06 and npm run test:week6.
+
 ## Development rules
 - Preserve BRD/SRS identifiers when creating work items or tests.
 - Apply MySQL migrations and keep database credentials in environment variables.

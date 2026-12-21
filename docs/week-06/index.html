@@ -1,0 +1,81 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SANMI · Minh chứng tuần 6</title>
+<style>
+body{font:17px/1.55 system-ui;margin:auto;padding:4vw;max-width:1150px;color:#35271e;background:#faf6ee}h1{font: bold clamp(30px,5vw,56px) Georgia;margin:10px 0}b,a{color:#963a21}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}figure{margin:0;padding:14px;background:white;border-radius:10px}img{width:100%;height:280px;object-fit:contain;background:#20150e;border-radius:6px}nav{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0}a:focus{outline:3px solid orange}
+</style>
+<header><b>SANMI / DINEFLOW · TUẦN 6</b><h1>Từ đặt bàn đến dọn bàn</h1>
+<p>4 khách · B03 · 2 lượt gọi · 4 suất · 1 hóa đơn. Chọn ảnh để xem kích thước gốc.</p>
+<nav><a href="#booking">Đặt bàn</a><a href="#service">Phục vụ</a><a href="#payment">Thanh toán</a><a href="#cancel">Hủy trước check-in</a><a href="evidence/flow.txt">Nhật ký MySQL và API</a></nav></header>
+<main><figure id="booking"><a href="evidence/01-menu.png"><img alt="Thực đơn 44 món trên ứng dụng" src="evidence/01-menu.png"></a><figcaption><b>1.</b> Thực đơn 44 món trên ứng dụng</figcaption></figure>
+<figure id="img1"><a href="evidence/02-mobile.png"><img alt="Đặt bàn cho bốn khách" src="evidence/02-mobile.png"></a><figcaption><b>2.</b> Đặt bàn cho bốn khách</figcaption></figure>
+<figure id="img2"><a href="evidence/03-web.png"><img alt="Tra cứu cùng mã trên Web" src="evidence/03-web.png"></a><figcaption><b>3.</b> Tra cứu cùng mã trên Web</figcaption></figure>
+<figure id="img3"><a href="evidence/04-reception.png"><img alt="Lễ tân nhận lượt đặt tại B03" src="evidence/04-reception.png"></a><figcaption><b>4.</b> Lễ tân nhận lượt đặt tại B03</figcaption></figure>
+<figure id="service"><a href="evidence/04b-order.png"><img alt="Xem lại Bulgogi và Gà Cung Bảo" src="evidence/04b-order.png"></a><figcaption><b>5.</b> Xem lại Bulgogi và Gà Cung Bảo</figcaption></figure>
+<figure id="img5"><a href="evidence/04c-paused.png"><img alt="Quầy nước ngừng nhận, hai món vẫn còn trong bản nháp" src="evidence/04c-paused.png"></a><figcaption><b>6.</b> Quầy nước ngừng nhận, hai món vẫn còn trong bản nháp</figcaption></figure>
+<figure id="img6"><a href="evidence/05-kds.png"><img alt="Phiếu bếp nóng tại bàn B03" src="evidence/05-kds.png"></a><figcaption><b>7.</b> Phiếu bếp nóng tại bàn B03</figcaption></figure>
+<figure id="img7"><a href="evidence/05b-served.png"><img alt="Hai lượt gọi sau khi phục vụ" src="evidence/05b-served.png"></a><figcaption><b>8.</b> Hai lượt gọi sau khi phục vụ</figcaption></figure>
+<figure id="payment"><a href="evidence/06-bill.png"><img alt="Hóa đơn chung 566.000 đồng" src="evidence/06-bill.png"></a><figcaption><b>9.</b> Hóa đơn chung 566.000 đồng</figcaption></figure>
+<figure id="img9"><a href="evidence/07-paid.png"><img alt="Thu ngân xác nhận đã thanh toán" src="evidence/07-paid.png"></a><figcaption><b>10.</b> Thu ngân xác nhận đã thanh toán</figcaption></figure>
+<figure id="img10"><a href="evidence/07b-cleaning.png"><img alt="B03 chờ bồi bàn dọn" src="evidence/07b-cleaning.png"></a><figcaption><b>11.</b> B03 chờ bồi bàn dọn</figcaption></figure>
+<figure id="img11"><a href="evidence/08-available.png"><img alt="B03 sẵn sàng đón khách" src="evidence/08-available.png"></a><figcaption><b>12.</b> B03 sẵn sàng đón khách</figcaption></figure>
+<figure id="cancel"><a href="evidence/09-web-booking.png"><img alt="Đặt lượt thứ hai từ Web" src="evidence/09-web-booking.png"></a><figcaption><b>13.</b> Đặt lượt thứ hai từ Web</figcaption></figure>
+<figure id="img13"><a href="evidence/10-mobile-cancel.png"><img alt="Tra cứu và hủy trên ứng dụng" src="evidence/10-mobile-cancel.png"></a><figcaption><b>14.</b> Tra cứu và hủy trên ứng dụng</figcaption></figure>
+<figure id="img14"><a href="evidence/11-web-canceled.png"><img alt="Web hiển thị lượt đã hủy" src="evidence/11-web-canceled.png"></a><figcaption><b>15.</b> Web hiển thị lượt đã hủy</figcaption></figure></main>
+<h2>Kiểm thử hồi quy</h2><nav><a href="evidence/automated-tests.txt">Backend</a>
+<a href="evidence/state-tests.txt">Trạng thái</a>
+<a href="evidence/build-results.txt">Kiểm tra bản dựng</a>
+<a href="evidence/customer-results.txt">Kênh khách</a>
+<a href="evidence/waiter-results.txt">Bồi bàn</a>
+<a href="evidence/staff-results.txt">Nhân viên</a>
+<a href="evidence/guest-state.txt">Khôi phục đặt bàn</a>
+<a href="evidence/staff-state.txt">Phiên đăng nhập</a>
+<a href="evidence/tablet-state.txt">Bản nháp máy tính bảng</a></nav>
+<p>Ảnh giao diện được chụp trên Edge với dữ liệu MySQL kiểm thử. Hai ứng dụng di động chạy bằng Expo Web.</p><details><summary>49 ảnh hồi quy</summary><nav><a href="evidence/regression/customer-expo-retry.png">customer-expo-retry</a>
+<a href="evidence/regression/customer-web-menu.png">customer-web-menu</a>
+<a href="evidence/regression/customer-web-no-table.png">customer-web-no-table</a>
+<a href="evidence/regression/staff-approval.png">staff-approval</a>
+<a href="evidence/regression/staff-cashier-390.png">staff-cashier-390</a>
+<a href="evidence/regression/staff-cashier.png">staff-cashier</a>
+<a href="evidence/regression/staff-kds-390.png">staff-kds-390</a>
+<a href="evidence/regression/staff-kds.png">staff-kds</a>
+<a href="evidence/regression/staff-manager-390.png">staff-manager-390</a>
+<a href="evidence/regression/staff-manager.png">staff-manager</a>
+<a href="evidence/regression/staff-menu.png">staff-menu</a>
+<a href="evidence/regression/staff-paid.png">staff-paid</a>
+<a href="evidence/regression/staff-reception-390.png">staff-reception-390</a>
+<a href="evidence/regression/staff-reception.png">staff-reception</a>
+<a href="evidence/regression/staff-stations.png">staff-stations</a>
+<a href="evidence/regression/w5-guest-discard.png">w5-guest-discard</a>
+<a href="evidence/regression/w5-guest-mobile-storage.png">w5-guest-mobile-storage</a>
+<a href="evidence/regression/w5-guest-mobile-uncertain.png">w5-guest-mobile-uncertain</a>
+<a href="evidence/regression/w5-guest-recovered.png">w5-guest-recovered</a>
+<a href="evidence/regression/w5-guest-restored.png">w5-guest-restored</a>
+<a href="evidence/regression/w5-guest-status.png">w5-guest-status</a>
+<a href="evidence/regression/w5-guest-validation.png">w5-guest-validation</a>
+<a href="evidence/regression/w5-guest-web-storage.png">w5-guest-web-storage</a>
+<a href="evidence/regression/w5-guest-web-uncertain.png">w5-guest-web-uncertain</a>
+<a href="evidence/regression/w5-staff-change.png">w5-staff-change</a>
+<a href="evidence/regression/w5-staff-expired.png">w5-staff-expired</a>
+<a href="evidence/regression/w5-staff-locked.png">w5-staff-locked</a>
+<a href="evidence/regression/w5-staff-offline.png">w5-staff-offline</a>
+<a href="evidence/regression/w5-staff-session.png">w5-staff-session</a>
+<a href="evidence/regression/w5-tablet-billing-lock.png">w5-tablet-billing-lock</a>
+<a href="evidence/regression/w5-tablet-changed.png">w5-tablet-changed</a>
+<a href="evidence/regression/w5-tablet-corrupt.png">w5-tablet-corrupt</a>
+<a href="evidence/regression/w5-tablet-isolation.png">w5-tablet-isolation</a>
+<a href="evidence/regression/w5-tablet-logout.png">w5-tablet-logout</a>
+<a href="evidence/regression/w5-tablet-offline.png">w5-tablet-offline</a>
+<a href="evidence/regression/w5-tablet-pending.png">w5-tablet-pending</a>
+<a href="evidence/regression/w5-tablet-reopen.png">w5-tablet-reopen</a>
+<a href="evidence/regression/w5-tablet-resolved.png">w5-tablet-resolved</a>
+<a href="evidence/regression/w5-tablet-retry.png">w5-tablet-retry</a>
+<a href="evidence/regression/w5-tablet-storage.png">w5-tablet-storage</a>
+<a href="evidence/regression/w5-tablet-two-tables.png">w5-tablet-two-tables</a>
+<a href="evidence/regression/waiter-cleaning.png">waiter-cleaning</a>
+<a href="evidence/regression/waiter-draft.png">waiter-draft</a>
+<a href="evidence/regression/waiter-narrow.png">waiter-narrow</a>
+<a href="evidence/regression/waiter-offline.png">waiter-offline</a>
+<a href="evidence/regression/waiter-review.png">waiter-review</a>
+<a href="evidence/regression/waiter-station.png">waiter-station</a>
+<a href="evidence/regression/waiter-status.png">waiter-status</a>
+<a href="evidence/regression/waiter-unknown.png">waiter-unknown</a></nav></details></html>

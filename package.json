@@ -15,6 +15,7 @@
     "dev:customer-mobile": "npm run start --workspace @sanmi/customer-mobile",
     "dev:customer-mobile:web": "npm run web --workspace @sanmi/customer-mobile",
     "env:check": "node scripts/check-env.mjs",
+    "test:week6": "node docs/week-05/test/run.mjs --week6",
     "test:week5": "node docs/week-05/test/run.mjs",
     "test:state": "node --experimental-strip-types --test docs/week-05/test/state.test.mjs",
     "test:smoke": "node --experimental-sqlite --test --test-concurrency=1 services/api/test/server.test.mjs services/api/test/reservations.test.mjs services/api/test/operations.test.mjs services/api/test/menu.test.mjs services/api/test/import-sqlite.test.mjs services/api/test/dining.test.mjs"

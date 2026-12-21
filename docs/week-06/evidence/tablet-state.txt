@@ -1,0 +1,12 @@
+DineFlow • tablet • Chromium 159.0.8154.110 • 1280 × 860
+PASS T01 FR-ORD-010 Mất mạng vẫn sửa hai suất riêng, quay lại nháp, nối mạng chưa có phiếu bếp.
+PASS T02 FR-ORD-002/007 F5 phục hồi đúng bàn B01 và B03, giữ ghi chú và chặn tính tiền khi còn nháp.
+PASS T03 AC-SRS-013 Đổi người dùng không lộ nháp, đăng nhập lại đúng tài khoản phục hồi đủ hai bàn.
+PASS T04 FR-ORD-001 Chuyển B01 cho người khác làm mất quyền xem, loại đúng bản nháp cũ của B01.
+PASS T05 FR-ORD-010 Đổi giá và trạm yêu cầu rà soát cả hai suất trước khi gửi.
+PASS T06 ERR-05 Sau mất phản hồi và F5, tra cứu tìm đúng 1 đợt, 1 phiếu, 2 suất, không gửi lại.
+PASS T07 AC-SRS-008 Ngắt trước khi lưu, 404, F5 phải tra lại, chủ động gửi cùng mã và nội dung chỉ thêm một đợt.
+PASS T08 NFR-USE-003 Mô phỏng hết dung lượng, cảnh báo và chặn gửi, lưu lại thành công sau khi gỡ lỗi.
+PASS T09 FR-ORD-010 Hết phiên đăng nhập vẫn giữ nháp đúng người, khóa tính tiền chặn gửi thêm và cho bỏ suất.
+PASS T10 Cách ly dữ liệu cục bộ hỏng, chỉ xóa khi xác nhận, giữ nguyên hai đợt chính thức.
+Đạt 10/10 nhóm, không có lỗi JavaScript chưa xử lý.

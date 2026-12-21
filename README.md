@@ -117,3 +117,7 @@ Công cụ mở nguồn ở chế độ chỉ đọc và ghi vào database đíc
 - [Hồ sơ triển khai tuần 3](docs/week-03/README.md)
 - [Hợp đồng API tuần 3](docs/week-03/openapi.json)
 - [Kiến trúc và ERD vật lý](docs/week-03/KIEN_TRUC_VA_ERD.md)
+
+## Tuần 6 · Tích hợp API
+
+[Luồng đặt bàn đến thanh toán và dọn bàn](docs/week-06/README.md) · [Ảnh và nhật ký](docs/week-06/evidence). Chạy `npm run test:week6` với MySQL QA riêng.

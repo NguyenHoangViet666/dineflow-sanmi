@@ -1,0 +1,11 @@
+PASS W6-01 AC-SRS-021 · Expo Web → Web · SM-Y5MSNCNJ · 4 khách · 2026-12-22 18:30
+PASS W6-02 AC-SRS-003 · SM-Y5MSNCNJ → B03 → phiên 1
+PASS W6-03 AC-SRS-008 · lượt A 201 → 200 cùng ID · BAR ngừng 409 không ghi một phần · mở lại 201
+Suất 1 · HOT · 189000 VND · preparing → ready → served
+Suất 2 · HOT · 169000 VND · preparing → ready → served
+Suất 4 · NOODLE · 179000 VND · preparing → ready → served
+Suất 5 · BAR · 29000 VND · preparing → ready → served
+PASS W6-04 AC-SRS-005/006 · 2 lượt, 3 trạm, 4 suất
+PASS W6-05 AC-SRS-009 · {"order_batches":2,"kitchen_tickets":3,"order_items":4,"bills":1,"bill_lines":4,"payments":1} · {"amount_vnd":566000,"change_vnd":434000}
+PASS W6-06 AC-SRS-017 · B03 · cleaning → available
+PASS W6-07 AC-SRS-021 · Web → Expo Web → Web · SM-W2VCY17J hủy trước nhận bàn, lượt đầu giữ nguyên

@@ -1,0 +1,19 @@
+Node.js v24.13.0 · win32 · x64
+PASS customer-typecheck · 15813 ms
+PASS waiter-typecheck · 6670 ms
+PASS staff-lint · 1608 ms
+PASS staff-web · 8104 ms
+<qa>/staff-web/assets/index-qs7BJVh1.js   267.35 kB │ gzip: 81.63 kB
+✓ built in 894ms
+PASS customer-web · 69383 ms
+Web Bundled 40031ms apps\customer-mobile\index.ts (260 modules)
+_expo/static/js/web/index-5fb22094f147d587354372737052b956.js (543KB)
+PASS customer-android · 46159 ms
+Android Bundled 40968ms apps\customer-mobile\index.ts (628 modules)
+_expo/static/js/android/index-b13329ef2b22c7fcc374bcd4bac4dec1.hbc (1.6MB)
+PASS waiter-web · 46411 ms
+Web Bundled 26685ms apps\waiter-mobile\index.ts (238 modules)
+_expo/static/js/web/index-d0dab83032c895ee66e2d0a96efa8772.js (499KB)
+PASS waiter-android · 33725 ms
+Android Bundled 28137ms apps\waiter-mobile\index.ts (629 modules)
+_expo/static/js/android/index-505f4441a9dbb20f980bba9aa6720878.hbc (1.6MB)
