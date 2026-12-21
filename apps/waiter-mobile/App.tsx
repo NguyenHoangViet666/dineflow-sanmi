@@ -1,279 +1,137 @@
-import React, { useState } from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, Text, View, Pressable, Platform } from 'react-native';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { AppState, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
+import { createAccess, passwordError, storageKey } from '../shared/session';
+import { privateStorage } from '../shared/device';
+import { baseUrl, OperationError, request } from './operations';
+import { Action, Brand, color, getMessage, Message, ui } from './ui';
+import { Workstation } from './Workstation';
 
-const baseUrl = process.env.EXPO_PUBLIC_API_URL?.trim().replace(/\/+$/, '') ||
-  (Platform.OS === 'android' ? 'http://10.0.2.2:5000' : 'http://localhost:5000');
+const access = createAccess(request, privateStorage, storageKey('waiter', baseUrl), 'tablet');
 
-const p0Modules = [
-  { index: '01', name: 'Bàn phụ trách', detail: 'Theo dõi các bàn đang mở phiên phục vụ' },
-  { index: '02', name: 'Phiếu nháp tại bàn', detail: 'Ghi nhận món Hàn · Trung · Nhật theo yêu cầu khách' },
-  { index: '03', name: 'Gửi lượt gọi món', detail: 'Bồi bàn xác nhận và chuyển từng đợt món xuống bếp' },
-  { index: '04', name: 'Báo món từ KDS', detail: 'Nhận thông báo khi món hoàn tất để dọn lên bàn' },
-];
+function SignIn({ warning }: { warning: string }) {
+  const [loginError, setLoginError] = useState('');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [loggingIn, setLoggingIn] = useState(false);
+  const [changing, setChanging] = useState(false);
+  const [next, setNext] = useState('');
+  const [confirmation, setConfirmation] = useState('');
+  const [changed, setChanged] = useState(false);
 
-export default function App() {
-  const [status, setStatus] = useState('Not checked');
+  function switchForm() {
+    setChanging(!changing);
+    setChanged(false);
+    setLoginError('');
+    setNext('');
+    setConfirmation('');
+  }
 
-  async function checkApi() {
-    setStatus('Checking API...');
+  async function login() {
+    if (loggingIn || !username.trim() || !password) return;
+    setChanged(false);
+    if (changing) {
+      const issue = passwordError(password, next, confirmation);
+      if (issue) return setLoginError(issue);
+    }
+    setLoggingIn(true);
+    setLoginError('');
     try {
-      const [healthResponse, infoResponse] = await Promise.all([
-        fetch(`${baseUrl}/healthz`),
-        fetch(`${baseUrl}/api/v1/info`),
-      ]);
-      if (!healthResponse.ok || !infoResponse.ok) {
-        throw new Error(`HTTP ${healthResponse.status} / ${infoResponse.status}`);
+      if (changing) {
+        await access.changePassword(username, password, next);
+        switchForm();
+        setChanged(true);
+      } else {
+        await access.login(username, password);
       }
-      const [health, info] = await Promise.all([
-        healthResponse.json(),
-        infoResponse.json(),
-      ]);
-      setStatus(`API: ${health.status} · ${info.restaurant} (${info.apiVersion})`);
-    } catch {
-      setStatus('Cannot reach API. Review EXPO_PUBLIC_API_URL and network.');
+      setPassword('');
+    } catch (error) {
+      if (error instanceof OperationError && error.code === 'PASSWORD_CHANGE_REQUIRED') setChanging(true);
+      setLoginError(getMessage(error));
+    } finally {
+      setLoggingIn(false);
     }
   }
 
   return (
-    <SafeAreaView style={styles.screen}>
-      <View style={styles.topRule} />
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.headerRow}>
-          <View style={styles.brandRow}>
-            <Text style={styles.brandWord}>SANMI</Text>
-            <View style={styles.sealBox}>
-              <Text style={styles.sealText}>三味</Text>
-            </View>
-          </View>
-          <Text style={styles.stationTag}>DINEFLOW · TABLET</Text>
+    <View style={[ui.panel, styles.loginPanel]}>
+      <Brand />
+      <View style={[ui.rule, { gap: 4 }]}>
+        <Text accessibilityRole="header" style={ui.title}>{changing ? 'Đổi mật khẩu' : 'Bàn phục vụ'}</Text>
+        <Text style={ui.muted}>{changing ? 'Dùng 12 đến 128 ký tự. Các thiết bị cần đăng nhập lại sau khi đổi.'
+          : 'Đăng nhập để xem các phiên được giao.'}</Text>
+      </View>
+      <View style={{ gap: 6 }}>
+        <Text style={ui.label}>Tên đăng nhập</Text>
+        <TextInput accessibilityLabel="Tên đăng nhập" autoCapitalize="none" autoComplete="username" autoCorrect={false}
+          maxLength={64} editable={!loggingIn} style={ui.input} value={username} onChangeText={setUsername} />
+      </View>
+      <View style={{ gap: 6 }}>
+        <Text style={ui.label}>{changing ? 'Mật khẩu hiện tại' : 'Mật khẩu'}</Text>
+        <TextInput accessibilityLabel={changing ? 'Mật khẩu hiện tại' : 'Mật khẩu'} autoComplete="current-password"
+          autoCapitalize="none" editable={!loggingIn} secureTextEntry maxLength={128} style={ui.input} value={password}
+          onChangeText={setPassword} returnKeyType={changing ? 'next' : 'done'} onSubmitEditing={changing ? undefined : login} />
+      </View>
+      {changing && <>
+        <View style={{ gap: 6 }}>
+          <Text style={ui.label}>Mật khẩu mới</Text>
+          <TextInput accessibilityLabel="Mật khẩu mới" value={next} onChangeText={setNext} secureTextEntry
+            maxLength={128} autoCapitalize="none" editable={!loggingIn} autoComplete="new-password" style={ui.input} />
         </View>
+        <View style={{ gap: 6 }}>
+          <Text style={ui.label}>Nhập lại mật khẩu mới</Text>
+          <TextInput accessibilityLabel="Nhập lại mật khẩu mới" value={confirmation} onChangeText={setConfirmation}
+            maxLength={128} autoCapitalize="none" editable={!loggingIn} autoComplete="new-password" style={ui.input}
+            secureTextEntry returnKeyType="done" onSubmitEditing={login} />
+        </View>
+      </>}
+      {changed && <Message positive>Đã đổi mật khẩu. Hãy đăng nhập lại.</Message>}
+      {!!(loginError || warning) && <Message>{loginError || warning}</Message>}
+      <Action label={loggingIn ? 'Đang xử lý…' : changing ? 'Lưu mật khẩu mới' : 'Đăng nhập'} onPress={login}
+        primary disabled={loggingIn || !username.trim() || !password} />
+      <Action label={changing ? 'Về đăng nhập' : 'Đổi mật khẩu'} disabled={loggingIn} onPress={switchForm} />
+    </View>
+  );
+}
 
-        <View style={styles.heroBlock}>
-          <Text style={styles.eyebrow}>SỔ PHỤC VỤ TẠI BÀN</Text>
-          <Text style={styles.title}>Waiter Mobile</Text>
-          <Text style={styles.body}>
-            Khung ứng dụng tuần 1 với tông gỗ trầm dịu mắt dưới ánh đèn lồng. Đăng nhập nhân viên, phiên bàn, gửi lượt món và đồng bộ KDS sẽ được triển khai ở các chặng P0 tiếp theo.
-          </Text>
-        </View>
+export default function App() {
+  const { auth, checking, retry, warning } = useSyncExternalStore(access.subscribe, access.snapshot);
+  const expire = useCallback(() => { if (auth) access.expire(auth.token); }, [auth]);
+  useEffect(() => {
+    access.start();
+    const subscription = AppState.addEventListener('change', state => { if (state === 'active') void access.resume(); });
+    return () => subscription.remove();
+  }, []);
 
-        <View style={styles.lacquerCard}>
-          <View style={styles.cardHeader}>
-            <Text style={styles.section}>Kết nối máy chủ</Text>
-            <Text style={styles.cardCode}>PING</Text>
-          </View>
-          <Text style={styles.metaLabel}>Target API: {baseUrl}</Text>
-          <View style={styles.statusBox}>
-            <Text accessibilityLiveRegion="polite" style={styles.status}>{status}</Text>
-          </View>
-          <Pressable
-            accessibilityRole="button"
-            onPress={checkApi}
-            style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
-          >
-            <Text style={styles.buttonText}>Check backend</Text>
-          </Pressable>
-        </View>
-
-        <View style={styles.timberCard}>
-          <View style={styles.cardHeader}>
-            <Text style={styles.section}>Lộ trình phân hệ P0</Text>
-            <Text style={styles.cardCode}>PLACEHOLDER</Text>
-          </View>
-          {p0Modules.map((item, idx) => (
-            <View
-              key={item.index}
-              style={[styles.moduleRow, idx > 0 && styles.moduleRowBorder]}
-            >
-              <Text style={styles.moduleIndex}>{item.index}</Text>
-              <View style={styles.moduleCopy}>
-                <Text style={styles.moduleTitle}>{item.name}</Text>
-                <Text style={styles.moduleDetail}>{item.detail}</Text>
-              </View>
-            </View>
-          ))}
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.screen}>
+        <StatusBar style="light" />
+        <KeyboardAvoidingView style={ui.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+          {auth ? <>
+            {!!warning && <Message>{warning}</Message>}
+            <Workstation key={auth.employee.id} auth={auth} onExpired={expire} logout={access.logout} />
+          </> : (
+            <ScrollView contentContainerStyle={styles.loginArea} keyboardShouldPersistTaps="handled">
+              {checking ? <Text style={ui.muted}>Đang kiểm tra phiên đăng nhập…</Text> : retry ? (
+                <View style={[ui.panel, styles.loginPanel]}>
+                  <Brand />
+                  <Message>{warning}</Message>
+                  <Action label="Thử lại" primary onPress={access.restore} />
+                  <Action label="Đăng nhập tài khoản khác" onPress={access.logout} />
+                </View>
+              ) : <SignIn warning={warning} />}
+            </ScrollView>
+          )}
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: '#140f0c',
-  },
-  topRule: {
-    height: 3,
-    backgroundColor: '#992b21',
-  },
-  content: {
-    flexGrow: 1,
-    paddingHorizontal: 24,
-    paddingVertical: 26,
-    gap: 20,
-    maxWidth: 720,
-    width: '100%',
-    alignSelf: 'center',
-  },
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingBottom: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: '#3a2b21',
-  },
-  brandRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  brandWord: {
-    fontSize: 20,
-    fontWeight: '600',
-    letterSpacing: 3,
-    color: '#f2e6d4',
-    fontFamily: Platform.select({ ios: 'Georgia', android: 'serif', default: 'Georgia, serif' }),
-  },
-  sealBox: {
-    borderWidth: 1,
-    borderColor: '#ba4638',
-    backgroundColor: 'rgba(153, 43, 33, 0.22)',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-  },
-  sealText: {
-    fontSize: 11,
-    color: '#eb9d8e',
-    letterSpacing: 1,
-  },
-  stationTag: {
-    fontSize: 11,
-    letterSpacing: 1.6,
-    color: '#8a7560',
-  },
-  heroBlock: {
-    gap: 8,
-    paddingBottom: 6,
-  },
-  eyebrow: {
-    fontSize: 12,
-    color: '#d5a168',
-    letterSpacing: 2,
-    fontWeight: '600',
-  },
-  title: {
-    fontSize: 34,
-    fontWeight: '600',
-    color: '#f2e6d4',
-    fontFamily: Platform.select({ ios: 'Georgia', android: 'serif', default: 'Georgia, serif' }),
-  },
-  body: {
-    fontSize: 15,
-    lineHeight: 24,
-    color: '#b9a58f',
-  },
-  lacquerCard: {
-    backgroundColor: '#1f1712',
-    padding: 20,
-    borderWidth: 1,
-    borderColor: '#5c4332',
-    borderTopWidth: 2,
-    borderTopColor: '#992b21',
-    gap: 12,
-  },
-  timberCard: {
-    backgroundColor: '#1b1410',
-    padding: 20,
-    borderWidth: 1,
-    borderColor: '#3a2b21',
-    borderLeftWidth: 3,
-    borderLeftColor: '#a6794b',
-    gap: 10,
-  },
-  cardHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
-  },
-  section: {
-    fontSize: 19,
-    fontWeight: '600',
-    color: '#f2e6d4',
-    fontFamily: Platform.select({ ios: 'Georgia', android: 'serif', default: 'Georgia, serif' }),
-  },
-  cardCode: {
-    fontSize: 11,
-    letterSpacing: 1.4,
-    color: '#8a7560',
-    borderWidth: 1,
-    borderColor: '#3a2b21',
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-  },
-  metaLabel: {
-    fontSize: 13,
-    color: '#8a7560',
-  },
-  statusBox: {
-    backgroundColor: '#0d0907',
-    borderWidth: 1,
-    borderColor: '#3a2b21',
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-  },
-  status: {
-    fontSize: 14,
-    color: '#d5a168',
-  },
-  button: {
-    alignSelf: 'flex-start',
-    backgroundColor: '#992b21',
-    borderWidth: 1,
-    borderColor: '#ba4638',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    marginTop: 2,
-  },
-  buttonPressed: {
-    backgroundColor: '#7f2219',
-  },
-  buttonText: {
-    color: '#fff4e6',
-    fontSize: 14,
-    fontWeight: '600',
-    letterSpacing: 0.6,
-  },
-  moduleRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 12,
-    paddingVertical: 10,
-  },
-  moduleRowBorder: {
-    borderTopWidth: 1,
-    borderTopColor: '#31241b',
-  },
-  moduleIndex: {
-    fontSize: 13,
-    color: '#d5a168',
-    letterSpacing: 1,
-    paddingTop: 2,
-    minWidth: 24,
-  },
-  moduleCopy: {
-    flex: 1,
-    gap: 2,
-  },
-  moduleTitle: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#f2e6d4',
-  },
-  moduleDetail: {
-    fontSize: 13,
-    lineHeight: 20,
-    color: '#b9a58f',
-  },
+  screen: { flex: 1, backgroundColor: color.background },
+  loginArea: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 18 },
+  loginPanel: { width: '100%', maxWidth: 460, borderTopColor: color.red, borderTopWidth: 3, padding: 24, gap: 16 },
 });

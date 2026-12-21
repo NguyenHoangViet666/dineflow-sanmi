@@ -36,6 +36,11 @@
   color: var(--dim);
   font-size: .86rem;
 }
+.catalog-hours {
+  margin-top: .65rem;
+  color: var(--copper);
+  font-size: .9rem;
+}
 
 .catalog-cover-photo {
   position: relative;
@@ -184,11 +189,40 @@
   white-space: nowrap;
 }
 
+.catalog-results,
+.catalog-toggle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: .9rem;
+}
+.catalog-results { margin-top: .95rem; }
+.catalog-refresh,
+.catalog-toggle {
+  gap: .5rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+.catalog-toggle input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--red);
+}
+.catalog-refresh {
+  margin-left: auto;
+  border: none;
+  color: var(--copper);
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.catalog-refresh:disabled { opacity: .6; }
 .catalog-count {
   display: inline-flex;
   align-items: center;
   gap: .55rem;
-  margin-top: .95rem;
   color: var(--copper);
   font-size: .84rem;
   letter-spacing: .06em;
@@ -331,6 +365,11 @@
   color: #f2afa0;
   font-size: .78rem;
   letter-spacing: .04em;
+}
+.catalog-entry[data-menu-availability="available"] .entry-stock {
+  color: #bbd7b3;
+  border-color: #506847;
+  background: rgb(53 97 43 / 18%);
 }
 
 .entry-photo {

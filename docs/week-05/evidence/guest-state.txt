@@ -1,0 +1,11 @@
+DineFlow • guest • Chromium 158.0.8127.109 • 390 × 844
+PASS G01 FR-RES-001 Web giữ nhóm món, từ khóa và bộ lọc sau F5, xóa bộ lọc về 44 món.
+PASS G02 FR-RES-002/004 Chặn mã, điện thoại sai, giữ biểu mẫu và không tạo lượt đặt.
+PASS G03 NFR-USE-003 Web khôi phục đủ năm trường sau F5, tiếp tục nhập mà chưa giữ bàn.
+PASS G04 AC-SRS-023 Web mất phản hồi sau ghi, F5 không tự đặt, thử lại HTTP 200 và một lượt trong MySQL.
+PASS G05 Customer Expo Web giữ bộ lọc và biểu mẫu, xác nhận bỏ xóa dữ liệu sau khi tải lại.
+PASS G06 AC-SRS-023 Expo Web chặn hai lỗi, khôi phục mã yêu cầu sau F5, chỉ có một bản ghi mới.
+PASS G07 FR-RES-008 Khi trở lại phiếu, ứng dụng đọc trạng thái đã hủy từ máy chủ và xóa bản nháp.
+PASS G08 Web hết dung lượng khi lưu mã, chặn POST, khôi phục lưu trữ rồi xác nhận đúng một lượt.
+PASS G09 Expo Web chặn POST khi chưa lưu được mã, giữ biểu mẫu và tạo đúng một lượt sau khi thử lại.
+Đạt 9/9 nhóm, không có lỗi JavaScript chưa xử lý.

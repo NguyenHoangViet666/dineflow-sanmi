@@ -1,13 +1,10 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
-import { mkdtemp, rm, rmdir } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 
 import { createApp } from '../src/app.mjs';
 import { createReservationService } from '../src/reservations.mjs';
+import { createTestDatabase } from './mysql-fixture.mjs';
 
 const route = '/api/v1/reservations';
 const initialTime = '2026-11-20T02:00:00Z';
@@ -19,25 +16,18 @@ const booking = {
   guests: 8,
 };
 
-async function withServer(options, run) {
-  const reservations = createReservationService({
-    clock: () => new Date(initialTime),
-    ...options,
-  });
-
+async function withServer(t, run, { database, clock = () => new Date(initialTime) } = {}) {
+  const activeDatabase = database ?? (await createTestDatabase(t)).database;
+  const reservations = createReservationService({ database: activeDatabase, clock });
+  const server = createApp({ reservations });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
   try {
-    const server = createApp({ reservations });
-    server.listen(0, '127.0.0.1');
-    await once(server, 'listening');
-    try {
-      await run(`http://127.0.0.1:${server.address().port}`);
-    } finally {
-      await new Promise((resolve, reject) => {
-        server.close(error => error ? reject(error) : resolve());
-      });
-    }
+    await run(`http://127.0.0.1:${server.address().port}`, activeDatabase);
   } finally {
-    reservations.close();
+    await new Promise((resolve, reject) => {
+      server.close(error => error ? reject(error) : resolve());
+    });
   }
 }
 
@@ -70,8 +60,8 @@ function expectError(response, status, code) {
   if (code) assert.equal(response.body.error.code, code);
 }
 
-test('reservation config exposes the dining policy and a usable booking window', async () => {
-  await withServer({}, async base => {
+test('reservation config exposes the dining policy and a usable booking window', async t => {
+  await withServer(t, async base => {
     const config = await send(base, route + '/config');
     assert.equal(config.status, 200);
     assert.equal(config.body.timeZone, 'Asia/Ho_Chi_Minh');
@@ -79,6 +69,10 @@ test('reservation config exposes the dining policy and a usable booking window',
     assert.match(config.body.maxDate, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(config.body.minDate <= booking.date && booking.date <= config.body.maxDate);
     assert.ok(config.body.timeSlots.includes(booking.time));
+    assert.deepEqual(config.body.serviceHours, [
+      { opens: '11:30', closes: '15:30' },
+      { opens: '17:30', closes: '22:00' },
+    ]);
     assert.equal(config.body.maxGuests, 8);
     assert.equal(config.body.serviceMinutes, 90);
     assert.equal(config.body.cleanupMinutes, 15);
@@ -86,8 +80,8 @@ test('reservation config exposes the dining policy and a usable booking window',
   });
 });
 
-test('AC-SRS-021 reserves and verifies lookup without exposing internal fields', async () => {
-  await withServer({}, async base => {
+test('AC-SRS-021 reserves and verifies lookup without exposing internal fields', async t => {
+  await withServer(t, async base => {
     const created = await create(base, 'create-reservation-details', {
       ...booking,
       phone: '+84 901 234 567',
@@ -126,8 +120,8 @@ test('AC-SRS-021 reserves and verifies lookup without exposing internal fields',
   });
 });
 
-test('FR-RES-003 allocates enough-capacity tables without wasting larger ones', async () => {
-  await withServer({}, async base => {
+test('FR-RES-003 allocates enough-capacity tables without wasting larger ones', async t => {
+  await withServer(t, async (base, database) => {
     const parties = [2, 2, 4, 4, 6, 8];
     const results = await Promise.all(parties.map((guests, index) =>
       create(base, `capacity-check-${index}`, {
@@ -138,12 +132,16 @@ test('FR-RES-003 allocates enough-capacity tables without wasting larger ones', 
     ));
     assert.deepEqual(results.map(result => result.status), parties.map(() => 201));
     assert.equal(new Set(results.map(result => result.body.reservation.code)).size, parties.length);
+    const assignments = await database.all('SELECT table_code, guests FROM reservations ORDER BY table_code');
+    assert.deepEqual(assignments.map(row => [row.table_code, row.guests]), [
+      ['B01', 2], ['B02', 2], ['B03', 4], ['B04', 4], ['B05', 6], ['B06', 8],
+    ]);
     expectError(await create(base, 'no-capacity-remains'), 409, 'NO_TABLE');
   });
 });
 
-test('AC-SRS-002 contention leaves one winner and the cleanup interval blocks overlap', async () => {
-  await withServer({}, async base => {
+test('AC-SRS-002 contention leaves one winner and the cleanup interval blocks overlap', async t => {
+  await withServer(t, async base => {
     const attempts = await Promise.all([
       create(base, 'overlap-first-party'),
       create(base, 'overlap-second-party', { ...booking, phone: '0911234567' }),
@@ -160,8 +158,8 @@ test('AC-SRS-002 contention leaves one winner and the cleanup interval blocks ov
   });
 });
 
-test('AC-SRS-023 retries return the original booking and reject changed contents', async () => {
-  await withServer({}, async base => {
+test('AC-SRS-023 retries return the original booking and reject changed contents', async t => {
+  await withServer(t, async base => {
     const key = 'same-client-request-key';
     const attempts = await Promise.all([create(base, key), create(base, key)]);
     assert.deepEqual(attempts.map(result => result.status).sort(), [200, 201]);
@@ -170,11 +168,17 @@ test('AC-SRS-023 retries return the original booking and reject changed contents
     const conflictingReplay = await create(base, key, { ...booking, guests: 7 });
     expectError(conflictingReplay, 409, 'IDEMPOTENCY_CONFLICT');
     expectError(await create(base, 'an-independent-request'), 409, 'NO_TABLE');
+
+    const smallBooking = { ...booking, guests: 2 };
+    const lower = await create(base, 'case-sensitive-key', smallBooking);
+    const upper = await create(base, 'CASE-SENSITIVE-KEY', smallBooking);
+    assert.deepEqual([lower.status, upper.status], [201, 201]);
+    assert.notEqual(lower.body.reservation.code, upper.body.reservation.code);
   });
 });
 
-test('FR-RES-005 cancellation releases the slot and can safely be repeated', async () => {
-  await withServer({}, async base => {
+test('FR-RES-005 cancellation releases the slot and can safely be repeated', async t => {
+  await withServer(t, async base => {
     const created = await create(base, 'reserve-before-cancel');
     assert.equal(created.status, 201);
     const credentials = { code: created.body.reservation.code, phone: booking.phone };
@@ -196,38 +200,29 @@ test('FR-RES-005 cancellation releases the slot and can safely be repeated', asy
   });
 });
 
-test('FR-RES-007 a late booking needs reception attention and still holds the table', async () => {
+test('FR-RES-007 a late booking needs reception attention and still holds the table', async t => {
   let now = initialTime;
-  await withServer({ clock: () => new Date(now) }, async base => {
+  await withServer(t, async base => {
     const original = await create(base, 'late-guest-booking');
     assert.equal(original.status, 201);
     const credentials = { code: original.body.reservation.code, phone: booking.phone };
 
-    now = '2026-11-21T11:16:00Z'; // 18:16 at SANMI
+    now = '2026-11-21T11:15:00Z'; // 18:15 at SANMI
+    const atThreshold = await post(base, route + '/lookup', credentials);
+    assert.equal(atThreshold.body.reservation.status, 'confirmed');
+
+    now = '2026-11-21T11:16:00Z';
     const late = await post(base, route + '/lookup', credentials);
     assert.equal(late.status, 200);
     assert.equal(late.body.reservation.status, 'needs-attention');
 
     const overlapping = await create(base, 'late-guest-still-holds', { ...booking, time: '18:30' });
     expectError(overlapping, 409, 'NO_TABLE');
-  });
+  }, { clock: () => new Date(now) });
 });
 
-async function diskFixture(t) {
-  const directory = await mkdtemp(join(tmpdir(), 'sanmi-reservations-'));
-  const databasePath = join(directory, 'reservations.sqlite');
-  t.after(async () => {
-    await Promise.all(['', '-wal', '-shm', '-journal'].map(suffix =>
-      rm(databasePath + suffix, { force: true }),
-    ));
-    await rmdir(directory);
-  });
-  return { databasePath };
-}
-
 test('FR-RES-005 rejects cancellation after check-in or a no-show', async t => {
-  const fixture = await diskFixture(t);
-  await withServer(fixture, async base => {
+  await withServer(t, async (base, database) => {
     for (const [index, status] of ['checked-in', 'no-show'].entries()) {
       const created = await create(base, `terminal-booking-${index}`, {
         ...booking,
@@ -237,12 +232,8 @@ test('FR-RES-005 rejects cancellation after check-in or a no-show', async t => {
       const { code, phone } = created.body.reservation;
 
       // The guest-facing slice does not expose staff status changes.
-      const db = new DatabaseSync(fixture.databasePath);
-      try {
-        assert.equal(db.prepare('UPDATE reservations SET status = ? WHERE code = ?').run(status, code).changes, 1);
-      } finally {
-        db.close();
-      }
+      const result = await database.run('UPDATE reservations SET status = ? WHERE code = ?', [status, code]);
+      assert.equal(result.affectedRows, 1);
 
       const cancel = await post(base, route + '/cancel', { code, phone });
       expectError(cancel, 409, 'CANCEL_NOT_ALLOWED');
@@ -254,16 +245,17 @@ test('FR-RES-005 rejects cancellation after check-in or a no-show', async t => {
 });
 
 test('reservation and replay state survive shutdown and reopening the database', async t => {
-  const fixture = await diskFixture(t);
+  const { database, reopen } = await createTestDatabase(t);
 
   let reservation;
   const key = 'persisted-client-request';
-  await withServer(fixture, async base => {
+  await withServer(t, async base => {
     const created = await create(base, key);
     assert.equal(created.status, 201);
     reservation = created.body.reservation;
-  });
-  await withServer(fixture, async base => {
+  }, { database });
+  const reopened = await reopen();
+  await withServer(t, async base => {
     const lookup = await post(base, route + '/lookup', {
       code: reservation.code,
       phone: booking.phone,
@@ -274,11 +266,11 @@ test('reservation and replay state survive shutdown and reopening the database',
     assert.equal(replay.status, 200);
     assert.deepEqual(replay.body.reservation, reservation);
     expectError(await create(base, 'persisted-table-occupied'), 409, 'NO_TABLE');
-  });
+  }, { database: reopened });
 });
 
-test('validates the reservation JSON, request key, contact, date, time, and guest count', async () => {
-  await withServer({}, async base => {
+test('validates the reservation JSON, request key, contact, date, time, and guest count', async t => {
+  await withServer(t, async base => {
     expectError(await post(base, route, booking), 400);
     expectError(await create(base, '', booking), 400);
     expectError(await create(base, 'one-key, another-key', booking), 400);
@@ -306,8 +298,8 @@ test('validates the reservation JSON, request key, contact, date, time, and gues
   });
 });
 
-test('the local browser reservation preflight permits JSON and the idempotency header', async () => {
-  await withServer({}, async base => {
+test('the local browser reservation preflight permits JSON and the idempotency header', async t => {
+  await withServer(t, async base => {
     const origin = 'http://localhost:5173';
     const response = await fetch(base + route, {
       method: 'OPTIONS',

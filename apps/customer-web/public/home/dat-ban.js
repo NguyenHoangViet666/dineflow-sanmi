@@ -40,6 +40,83 @@
   let outcomeUncertain = false;
   let editTarget = fields.name;
 
+  const formKey = "sanmi.booking.v1";
+  const savedMessage = booking.querySelector("[data-booking-saved]");
+  const discard = booking.querySelector("[data-booking-discard]");
+  const discardPanel = booking.querySelector("[data-booking-discard-panel]");
+  let restoredKey = "";
+
+  function remember(value, key = "") {
+    if (!service.api) return;
+    discard.hidden = false;
+    discardPanel.hidden = true;
+    savedMessage.hidden = false;
+    try {
+      sessionStorage.setItem(formKey, JSON.stringify({ value, key, savedAt: Date.now() }));
+      savedMessage.textContent = "Chưa gửi. Thông tin được giữ trong thẻ này tối đa 24 giờ.";
+      return true;
+    } catch {
+      savedMessage.textContent = "Không lưu được vào thẻ này. Hãy giữ trang mở để tránh mất thông tin.";
+      return false;
+    }
+  }
+
+  function clearFormData() {
+    restoredKey = "";
+    discard.hidden = discardPanel.hidden = savedMessage.hidden = true;
+    try { sessionStorage.removeItem(formKey); } catch { /* Storage is unavailable. */ }
+  }
+
+  function restoreForm() {
+    let saved;
+    try { saved = JSON.parse(sessionStorage.getItem(formKey)); } catch { clearFormData(); }
+    if (!saved) return;
+    const { value, key, savedAt } = saved;
+    if (!value || !Number.isFinite(savedAt) || (!key && Date.now() - savedAt >= 86400000) ||
+        typeof key !== "string" || (key && !/^[a-zA-Z0-9_-]{8,128}$/.test(key)) ||
+        typeof value.name !== "string" || value.name.length > 80 ||
+        typeof value.phone !== "string" || value.phone.length > 24 ||
+        typeof value.date !== "string" || value.date.length > 10 ||
+        typeof value.time !== "string" || value.time.length > 5 || !Number.isInteger(value.guests)) {
+      clearFormData();
+      return;
+    }
+    for (const [field, input] of Object.entries(fields)) input.value = String(value[field]);
+    if (key && /^\d{4}-\d{2}-\d{2}$/.test(value.date) && Number.isFinite(Date.parse(value.date))) {
+      restoredKey = key;
+      draft = value;
+      outcomeUncertain = true;
+      showDetails(review, draft);
+      showStep(review, review.querySelector("h2"));
+      setFailure("Chưa xác nhận được kết quả đặt bàn", "Thử lại cùng yêu cầu để kiểm tra kết quả đã lưu.", "Sửa thông tin");
+      confirm.textContent = "Thử xác nhận lại";
+      setPending(false);
+      return;
+    }
+    savedMessage.hidden = discard.hidden = false;
+    savedMessage.textContent = "Đã khôi phục thông tin chưa gửi. Hãy kiểm tra lại ngày và giờ đến.";
+  }
+
+  discard.addEventListener("click", () => {
+    discardPanel.hidden = false;
+    booking.querySelector("[data-booking-keep]").focus();
+  });
+  booking.querySelector("[data-booking-keep]").addEventListener("click", () => {
+    discardPanel.hidden = true;
+    discard.focus();
+  });
+  booking.querySelector("[data-booking-delete]").addEventListener("click", () => {
+    clearFormData();
+    form.reset();
+    fields.guests.value = String(Math.min(2, settings.maxGuests));
+    fields.time.value = "";
+    fields.name.value = fields.phone.value = "";
+    for (const field of Object.values(fields)) fieldError(field);
+    draft = undefined;
+    showForm();
+    fields.name.focus();
+  });
+
   function clock(timeZone) {
     return new Intl.DateTimeFormat("en-CA", {
       timeZone,
@@ -95,17 +172,17 @@
       fingerprint = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
       savedKey = sessionStorage.getItem(attemptPrefix + fingerprint);
     } catch {
-      // The API can still retry within this page when storage or hashing is unavailable.
+      // The full pending form below remains mandatory even when hashing is unavailable.
     }
 
     const id = fingerprint ?? identity;
-    const key = savedKey || attempts.get(id) || service.createKey();
+    const key = restoredKey || savedKey || attempts.get(id) || service.createKey();
     attempts.set(id, key);
     if (fingerprint) {
       try {
         sessionStorage.setItem(attemptPrefix + fingerprint, key);
       } catch {
-        // Keep the request key in memory when storage is unavailable.
+        // Do not send unless remember() can store the full pending form.
       }
     }
     return { id, fingerprint, key };
@@ -126,7 +203,7 @@
   function validation(value) {
     const now = localNow();
     const errors = {};
-    if (!value.name) errors.name = "Nhập tên người đặt.";
+    if (!value.name || value.name.length > 80 || /[\u0000-\u001f\u007f]/u.test(value.name)) errors.name = "Nhập tên người đặt.";
     if (!/^\+?\d{9,15}$/.test(value.phone)) errors.phone = "Nhập số điện thoại hợp lệ gồm 9–15 chữ số.";
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value.date)) errors.date = "Chọn ngày đến.";
     else if (value.date < now.date || (settings && value.date < settings.minDate)) {
@@ -205,6 +282,7 @@
     }
 
     draft = value;
+    remember(value);
     failure.hidden = true;
     edit.textContent = "Sửa thông tin";
     editTarget = fields.name;
@@ -214,6 +292,9 @@
 
   form.addEventListener("input", event => {
     const field = event.target;
+    if (!isPending && !outcomeUncertain && !form.hidden) remember({
+      ...readDraft(), name: fields.name.value, phone: fields.phone.value,
+    });
     if (field.getAttribute("aria-invalid") === "true") {
       const errors = validation(readDraft());
       fieldError(field, errors[field.name]);
@@ -226,6 +307,15 @@
 
   confirm.addEventListener("click", async () => {
     if (isPending || !draft) return;
+    if (!outcomeUncertain && service.api) {
+      const errors = validation(draft);
+      const first = Object.keys(errors)[0];
+      if (first) {
+        for (const [key, field] of Object.entries(fields)) fieldError(field, errors[key]);
+        showStep(form, fields[first]);
+        return;
+      }
+    }
     failure.hidden = true;
     edit.textContent = "Sửa thông tin";
     setPending(true);
@@ -239,6 +329,12 @@
         }
       } else {
         attempt = await pendingAttempt(draft);
+        // A reload after a lost response must recover both the key and the exact request.
+        if (!remember(draft, attempt.key)) {
+          setFailure("Chưa gửi đặt bàn vì không lưu được mã yêu cầu",
+            "Kiểm tra dung lượng và quyền lưu dữ liệu của thẻ này rồi thử lại.", "Sửa thông tin");
+          return;
+        }
       }
 
       const reservation = await service.create(draft, attempt?.key);
@@ -251,13 +347,13 @@
         const confirmed = reservation.status === "confirmed";
         const status = booking.querySelector("[data-booking-confirmation-status]");
         status.dataset.tone = confirmed ? "success" : "warning";
-        status.textContent = confirmed ? "Đặt bàn cục bộ thành công" : "Yêu cầu đã có mã đặt bàn";
+        status.textContent = confirmed ? "Đặt bàn thành công" : "Yêu cầu đã có mã đặt bàn";
         booking.querySelector("[data-booking-confirmation-note]").textContent = confirmed
           ? "Giữ mã này để tra cứu cùng số điện thoại đã dùng khi đặt bàn."
           : "Tra cứu bằng mã và số điện thoại để xem trạng thái mới nhất.";
         const tolerance = reservation.lateMinutes ?? settings.lateMinutes;
         late.hidden = !confirmed;
-        late.textContent = `Theo cấu hình DineFlow cục bộ, thời gian giữ bàn sau giờ đặt là ${tolerance} phút.`;
+        late.textContent = `SANMI giữ bàn thêm ${tolerance} phút sau giờ hẹn. Nếu đến muộn hơn, vui lòng liên hệ lễ tân.`;
       } else {
         late.textContent = `Theo cấu hình mẫu, SANMI giữ bàn thêm ${service.lateMinutes} phút sau giờ đặt. Nếu đến muộn hơn, lễ tân sẽ kiểm tra khả năng giữ bàn.`;
       }
@@ -266,6 +362,7 @@
       showStep(confirmation, confirmation.querySelector("h2"));
       outcomeUncertain = false;
       clearAttempt(attempt);
+      if (service.api) clearFormData();
     } catch (error) {
       outcomeUncertain = false;
       if (!service.api) {
@@ -285,6 +382,11 @@
         setFailure("Chưa gửi được yêu cầu đặt bàn", "Hãy thử xác nhận lại trên trình duyệt này.", "Sửa thông tin");
       }
     } finally {
+      if (service.api && !outcomeUncertain && confirmation.hidden) {
+        restoredKey = "";
+        clearAttempt(attempt);
+        remember(draft);
+      }
       if (service.api) confirm.textContent = outcomeUncertain ? "Thử xác nhận lại" : "Xác nhận đặt bàn";
       setPending(false);
     }
@@ -322,6 +424,7 @@
       field.value = values[key];
       fieldError(field);
     }
+    remember(readDraft());
     showStep(form, fields.name);
   });
 
@@ -348,7 +451,8 @@
       fields.guests.replaceChildren(...guests);
       fields.guests.value = String(Math.min(2, settings.maxGuests));
       showForm();
-      if (returnFocus) fields.name.focus();
+      restoreForm();
+      if (!form.hidden && returnFocus) fields.name.focus();
     } catch {
       configError.hidden = false;
       configRetry.disabled = false;
@@ -360,18 +464,19 @@
 
   if (service.api) {
     const messages = {
-      intro: "Chọn ngày, giờ và số khách để đặt bàn trên hệ thống DineFlow cục bộ.",
-      mode: "DineFlow chạy cục bộ",
-      "review-note": "Kiểm tra thông tin trước khi gửi yêu cầu đến DineFlow.",
+      intro: "Chọn ngày, giờ và số khách. SANMI sẽ sắp xếp bàn phù hợp và gửi bạn mã xác nhận.",
+      mode: "Không cần tài khoản · Bản thử nghiệm",
+      "review-note": "Kiểm tra lại thông tin trước khi xác nhận đặt bàn.",
       confirm: "Xác nhận đặt bàn",
-      "sample-detail": "Dùng tên Minh An và số 0900 000 000 để thử đặt bàn trên hệ thống DineFlow cục bộ.",
-      "sample-availability": "Khung giờ và số chỗ trống do DineFlow kiểm tra theo cấu hình và dữ liệu cục bộ.",
+      "sample-detail": "Dùng thông tin của bạn hoặc chọn Điền dữ liệu mẫu để thử quy trình với tên Minh An.",
+      "sample-availability": "Bạn có thể dùng mã xác nhận và số điện thoại để tra cứu hoặc hủy trên Web và ứng dụng SANMI.",
     };
     for (const [key, text] of Object.entries(messages)) {
       document.querySelector(`[data-booking-${key}]`).textContent = text;
     }
     booking.querySelector("[data-booking-unavailable]").hidden = true;
     configRetry.addEventListener("click", () => loadConfig(true));
+    window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });
     loadConfig();
   } else {
     showForm();

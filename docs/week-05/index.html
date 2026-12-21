@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Tuần 5 · Minh chứng thực tập DineFlow SANMI</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f8f5ef;--ink:#241b17;--muted:#66594f;--line:#dcd3c9;--orange:#963820;--gold:#efbf85;--display:"Times New Roman",Times,serif}
+body{color:var(--ink);margin:0;background:var(--paper);font:16px/1.54 "Segoe UI",system-ui,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #d26a35;outline-offset:4px}
+[hidden]{display:none!important}
+.skip{position:absolute;z-index:5;top:-80px;left:15px;padding:12px 18px;background:#fff}
+.skip:focus{top:10px}
+.shell{width:min(1220px,91%);margin-inline:auto}
+header,footer{background:#1c1512;color:#fcf4e8}
+header{background:radial-gradient(ellipse at 82% 10%,#462922 0,transparent 48%),#1c1512}
+.mast,.brand,nav,.hero,.actions,.titlebar,.topic,.grouphead,.log,.viewbar,.viewfoot,footer .shell{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mast{min-height:80px;border-bottom:1px solid #ffffff2b}
+.mast a,header a,.card,.log,footer a{text-decoration:none}
+.brand{gap:11px}
+.brand svg{color:var(--gold)}
+.brand b{letter-spacing:.25em;font-size:18px}
+.brand span{border-left:1px solid #ffffff47;padding-left:16px;color:#e6d4be;letter-spacing:.02em}
+nav{gap:32px;font-size:15px;font-weight:600}
+nav a:hover,footer a:hover{color:var(--gold);text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.22fr 1fr;gap:6%;padding:42px 0}
+.eyebrow,.topic small,#position,.label,.listid{color:var(--orange);font-size:12px;font-weight:700;letter-spacing:.105em;text-transform:uppercase}
+header .eyebrow,.topic small,#position{color:var(--gold)}
+.eyebrow span{padding-left:17px;margin-left:14px;border-left:1px solid #ffffff50;font-weight:500;letter-spacing:.04em}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;line-height:1.12;margin:0}
+h1{font-size:clamp(42px,5.5vw,77px);margin:15px 0 17px;letter-spacing:-.02em}
+.intro p{font-size:clamp(17px,1.34vw,20px);color:#f1dfce;margin:0;max-width:52ch}
+.intro p.environment{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;color:#d8bfaa;margin:20px 0 28px}
+.environment i{width:4px;height:4px;border-radius:100%;background:#c58b5a}
+.cta{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;padding:11px 19px;border-radius:7px;background:#efbf85;color:#2f1a12;font-size:15px;font-weight:700}
+.cta span{font-size:20px;line-height:1}
+.cta:hover{background:#f6d2aa}
+.spotlight{display:block;background:#35241d;border:1px solid #ffffff38;border-radius:13px;overflow:hidden;box-shadow:0 12px 38px #0002}
+.spotlight:hover{border-color:#efbf85}
+.featured{aspect-ratio:1280/800;background:#110d0b url("evidence/android-tablet-reopened.png") center/contain no-repeat}
+.topic{padding:14px 20px;border-top:1px solid #ffffff1f}
+.topic small{font-size:11px;display:block;margin-bottom:2px}
+.topic strong{font-weight:600;font-size:17px}
+.topic b{font-size:22px;color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff2f;padding:26px 0 33px}
+.stats a{display:flex;align-items:center;gap:14px;font-size:15px;color:#e8d7c6;line-height:1.23}
+.stats strong{font:normal 42px/1 var(--display);color:#fff3e2}
+.stats sub{font-size:.61em;vertical-align:baseline;color:#d2a982}
+.stats a+a{border-left:1px solid #ffffff2f;padding-left:clamp(18px,2.4vw,32px)}
+.stats a:hover{color:#fff;text-decoration:underline}
+.area{padding:54px 0 62px}
+.area+.area{border-top:1px solid var(--line)}
+.titlebar{align-items:flex-end;flex-wrap:wrap}
+h2{font-size:clamp(36px,3.6vw,52px);margin-top:5px;letter-spacing:-.02em}
+h3{font-size:clamp(26px,2.4vw,34px);margin-top:7px;letter-spacing:-.01em}
+.search{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #bdb1a3;border-radius:7px;padding:0 15px;color:#6b5d52;width:min(100%,333px)}
+.search svg{flex-shrink:0}
+.search:focus-within{outline:3px solid #c88860;outline-offset:2px}
+.search input{width:100%;min-width:0;padding:11px 0;outline:none;background:none;border:none;color:var(--ink);font-size:15px}
+.search input::placeholder{color:#76675e}
+.actions{padding:24px 0 23px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#filters{display:flex;gap:8px;flex-wrap:wrap}
+#filters button{border:1px solid #cfc3b8;padding:9px 16px;background:transparent;border-radius:30px;font-size:14px;font-weight:600}
+#filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#filters button:hover{border-color:var(--ink)}
+output,.group-note{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.empty{margin-top:28px;padding:28px 12px;border:1px dashed #b9a695;text-align:center}
+.empty button{background:none;color:var(--orange);border:0;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:5px}
+.group{margin-top:46px}
+.group+.group{padding-top:39px;border-top:1px solid var(--line)}
+.grouphead{align-items:flex-end;flex-wrap:wrap}
+.group-note{color:var(--orange);font-weight:600;padding-bottom:3px}
+.group p,.lined>p{font-size:16px;margin:12px 0 23px;max-width:86ch;color:var(--muted)}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.portrait .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{display:flex;flex-direction:column;border-radius:9px;overflow:hidden;background:#fffcf7;border:1px solid var(--line)}
+.card:hover,.log:hover{border-color:#ac684c;box-shadow:0 4px 20px #4a2d1710}
+.screen{background:#211916;aspect-ratio:1.49;display:grid;place-items:center;position:relative}
+.portrait .screen{aspect-ratio:.84}
+.screen img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.cardtext{display:flex;flex-direction:column;flex:1;gap:5px;padding:14px 17px 18px;font-weight:600;font-size:16px;line-height:1.35}
+.listid{display:flex;justify-content:space-between;gap:14px;font-size:11px;align-items:center}
+.listid span{font-size:14px;font-weight:600}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:16px;justify-content:space-between;font-size:18px;font-weight:600;list-style:none;cursor:pointer;padding:18px 3px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--orange);font:24px/1 var(--display)}
+details[open] summary::after{content:"−"}
+summary small{flex:none;margin-left:auto;font-weight:500;color:#38644d;font-size:14px}
+summary:hover{color:var(--orange)}
+table{width:100%;border-collapse:collapse;background:#fffdf8;table-layout:fixed;font-size:15px;line-height:1.48}
+th,td{padding:14px;text-align:left;border-bottom:1px solid #e2d9cf;vertical-align:top;overflow-wrap:anywhere}
+thead{background:#ede6db}
+th:nth-child(1){width:98px}
+th:nth-child(2){width:25%}
+td a{display:inline-block;margin:5px 8px 0 0;font-size:14px;color:var(--orange)}
+.links{margin:15px 0 22px;display:flex;flex-wrap:wrap;gap:12px 20px;color:var(--orange);font-size:15px}
+.logs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.log{padding:18px;background:#fffdf8;border:1px solid var(--line);border-radius:7px;font-weight:600}
+.log small{display:block;color:var(--orange);font-weight:600;margin-bottom:5px}
+.log b{color:var(--orange);font-size:19px}
+footer .shell{padding:29px 0;font-size:15px}
+.mid{color:var(--gold);padding:0 8px}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:#1a1513;color:#fff5e7;border:none;border-radius:12px;width:min(1480px,94vw);max-width:96vw;max-height:96vh;max-height:96dvh;margin:auto;padding:0}
+dialog::backdrop{background:#0a0705dd}
+.dialogbox{display:flex;height:92vh;height:92dvh;flex-direction:column;overflow:hidden}
+.viewbar,.viewfoot{padding:14px 22px;flex-shrink:0}
+.viewbar h2{font:600 19px/1.35 "Segoe UI",system-ui,sans-serif;letter-spacing:0;margin:4px 0 0}
+.circle{width:44px;height:44px;flex:none;border:1px solid #ffffff59;background:none;color:inherit;border-radius:50%;font-size:25px;line-height:1}
+.circle:hover{background:#ffffff1c}
+#moves{display:flex;gap:14px}
+.viewfoot a{color:var(--gold);font-weight:600;font-size:15px}
+#media{background:#0c0a09;flex:1;min-height:0;overflow:auto}
+#media img{display:block;width:100%;height:100%;object-fit:contain}
+#media pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 Consolas,monospace;padding:16px 24px;margin:0;color:#f8f3eb}
+#verdict{font-size:15px;line-height:1.5;color:#ede1d7;padding:15px 22px 0;max-width:1000px}
+#verdict strong{color:var(--gold);padding-right:10px;font-size:14px}
+@media(max-width:1100px){
+ .stats a{flex-direction:column;align-items:flex-start;gap:7px}
+ .hero{gap:4%;grid-template-columns:1.1fr 1fr}
+ .grid,.portrait .grid,.logs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .portrait .screen{aspect-ratio:1.06}
+ .grid{gap:15px}
+ .intro p.environment{font-size:13px}
+}
+@media(max-width:780px){
+ .mast{flex-direction:column;gap:12px;padding:16px 0 14px}
+ nav{font-size:14px;gap:22px}
+ .hero{grid-template-columns:1fr;gap:25px;padding:30px 0}
+ .intro p.environment{margin:15px 0 22px}
+ .spotlight{max-width:510px}
+ .stats{padding:21px 0 24px}
+ .stats a{font-size:14px}
+ .stats strong{font-size:34px}
+ .stats a+a{padding-left:12px}
+ .area{padding:34px 0 43px}
+ .grouphead{gap:9px}
+ .group,.group+.group{margin-top:31px}
+ .group+.group{padding-top:25px}
+ .search{width:100%}
+ .actions{gap:12px;padding:18px 0}
+ #filters button{padding:9px 12px}
+ .group p,.lined>p{font-size:15px;margin-top:8px}
+ .cardtext{font-size:15px;padding:11px 13px 14px}
+ summary{font-size:16px;gap:10px}
+}
+@media(max-width:590px){
+ .grid,.logs{grid-template-columns:1fr}
+ .portrait .grid{gap:11px}
+ .portrait .screen{aspect-ratio:.54}
+ .portrait .cardtext{font-size:14px;padding:10px 11px 13px}
+ .listid{font-size:10px;letter-spacing:.05em;gap:4px}
+ .eyebrow{font-size:11px}
+ .eyebrow span{padding-left:10px;margin-left:8px}
+ .stats{grid-template-columns:1fr 1fr;row-gap:22px}
+ .stats a:nth-child(odd){border:0;padding:0}
+ .stats a:nth-child(even){padding-left:21px}
+ .stats strong{font-size:36px}
+ .topic{padding:11px 14px}
+ .topic strong{font-size:15px}
+ .intro p.environment{display:block;font-size:14px}
+ .environment i::after{content:" · ";color:#efbf85}
+ .environment i{background:none}
+ .viewbar,.viewfoot{padding:12px}
+ #verdict{padding:10px 12px 0;font-size:14px}
+ .viewbar h2{font-size:16px}
+ .viewbar small{font-size:10px;letter-spacing:.04em}
+ #media pre{padding:13px;font-size:13px}
+ footer .shell{font-size:13px;flex-wrap:wrap}
+ .mid{padding:0 4px}
+ table,tbody,tr,td,th{display:block}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tbody tr{padding:13px;border-bottom:1px solid var(--line)}
+ tbody tr>*{padding:0;border:none;width:auto!important}
+ tbody th{color:var(--orange);font-size:13px}
+ tbody td:first-of-type{font-weight:600;margin:4px 0 5px}
+ .links{gap:8px}
+ #filters{gap:7px}
+ #filters button{font-size:13px;padding:9px 12px}
+ #moves{gap:7px}
+}
+@media(max-width:365px){
+ h1{font-size:39px}
+ .eyebrow{letter-spacing:.05em}
+ .portrait .grid{grid-template-columns:1fr}
+ .portrait .screen{aspect-ratio:.85}
+ .search{padding:0 11px;gap:8px}
+ .search input{font-size:14px}
+ .intro p{font-size:16px}
+ nav{gap:15px}
+ .brand{gap:6px}
+ .topic strong{font-size:14px}
+}
+@media(max-height:620px){
+ #verdict{display:none}
+ .viewbar,.viewfoot{padding-block:6px}
+ .viewbar h2{font-size:14px}
+ .viewbar small{font-size:10px}
+ .circle{height:36px;width:36px}
+}
+</style>
+</head>
+<body id="dau-trang">
+<a class="skip" href="#anh">Đi tới thư viện ảnh</a>
+<header>
+  <div class="shell">
+    <div class="mast">
+      <a class="brand" href="#dau-trang" aria-label="DineFlow SANMI">
+        <svg viewBox="0 0 40 36" width="39" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+          <path d="M3 18c2 17 32 17 34 0M4 18c8 4 24 4 32 0M15 32h10M13 14c-4-6 4-6 2-11M20 14c-3-4 4-6 3-11M27 14c-1-3 3-4 3-8"/>
+        </svg>
+        <b>SANMI</b><span>DineFlow</span>
+      </a>
+      <nav aria-label="Mục lục"><a href="#anh">Thư viện ảnh</a><a href="#ket-qua">Kết quả</a><a href="#nhat-ky">Nhật ký</a></nav>
+    </div>
+    <div class="hero">
+      <div class="intro">
+        <div class="eyebrow">Thực tập Mobile <span>14–15/12/2026</span></div>
+        <h1>Minh chứng tuần 5</h1>
+        <p>Khách tiếp tục đặt bàn, nhân viên mở lại phiên làm việc và bồi bàn khôi phục bản nháp sau khi mất kết nối.</p>
+        <p class="environment">MySQL 9.2.0 <i></i> Android API 36 giả lập <i></i> Chrome và Edge</p>
+        <a class="cta" href="#anh">Xem 70 ảnh <span aria-hidden="true">↓</span></a>
+      </div>
+      <a class="spotlight" href="evidence/android-tablet-reopened.png" data-open="18" aria-label="Mở ảnh 18, tra cứu đợt gọi ở bàn B03">
+        <div role="img" aria-label="Màn hình ứng dụng bồi bàn sau khi mở lại bàn B03" class="featured"></div>
+        <div class="topic"><span><small>A07 · Tablet Android</small><strong>Đợt gọi ở B03 đã tới bếp chưa?</strong></span><b aria-hidden="true">↗</b></div>
+      </a>
+    </div>
+    <div class="stats" aria-label="Kết quả theo từng phạm vi">
+      <a href="#ket-qua" data-result="0"><strong>52<sub>/52</sub></strong>Ca máy chủ</a>
+      <a href="#ket-qua" data-result="4"><strong>15<sub>/15</sub></strong>Ca trạng thái</a>
+      <a href="#ket-qua" data-result="5"><strong>49<sub>/49</sub></strong>Nhóm trên trình duyệt</a>
+      <a href="#ket-qua" data-result="10"><strong>8<sub>/8</sub></strong>Bước Android</a>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section class="area" aria-labelledby="gallery-title" id="anh">
+    <div class="titlebar">
+      <div><span class="eyebrow">01 / Giao diện</span><h2 id="gallery-title">Thư viện ảnh</h2></div>
+      <label class="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="keyword" type="search" placeholder="Tìm ảnh theo mã hoặc nội dung" aria-label="Tìm ảnh theo mã hoặc nội dung" autocomplete="off">
+      </label>
+    </div>
+    <div class="actions"><div id="filters" role="group" aria-label="Lọc ảnh"><button type="button" data-cat="all" aria-pressed="true">Tất cả</button>
+<button type="button" data-cat="android" aria-pressed="false">Android</button>
+<button type="button" data-cat="khach" aria-pressed="false">Web khách</button>
+<button type="button" data-cat="staff" aria-pressed="false">Web nhân viên</button>
+<button type="button" data-cat="tablet" aria-pressed="false">Tablet Web</button>
+<button type="button" data-cat="regression" aria-pressed="false">Hồi quy</button></div>
+      <output id="total" aria-live="polite">70 / 70 ảnh</output>
+    </div>
+    <div class="empty" id="empty" hidden>Không tìm thấy ảnh phù hợp. <button type="button" id="reset">Xóa bộ lọc</button> hoặc <a href="#ket-qua">mở bảng kết quả</a>.</div>
+    <section class="group portrait" id="dien-thoai" data-cat="android" aria-labelledby="dien-thoai-name">
+      <div class="grouphead">
+        <div><span class="label">Điện thoại Android</span><h3 id="dien-thoai-name">Đặt bàn cho bốn người</h3></div>
+        <a class="group-note" href="evidence/android-mysql.txt" data-log="android-mysql">Đọc nhật ký ↗</a>
+      </div>
+      <p>Mở lại ứng dụng sau khi mất phản hồi. Lần thử lại trả đúng mã SM-QWR1P1DG. MySQL giữ một lượt đặt lúc 18 giờ 30 ngày 14/12.</p>
+      <div class="grid">
+        <a class="card" href="evidence/android-guest-invalid.png" data-id="01" data-open="01" data-code="A02" data-case="Điện thoại, 14/12" aria-label="Ảnh 01 · A02 · Số điện thoại 123 chưa hợp lệ">
+          <span class="screen"><img src="evidence/android-guest-invalid.png" width="720" height="1600" alt="Số điện thoại 123 chưa hợp lệ" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 01 · A02<span aria-hidden="true">↗</span></span>Số điện thoại 123 chưa hợp lệ</span>
+        </a>
+        <a class="card" href="evidence/android-guest-back.png" data-id="02" data-open="02" data-code="A01" data-case="Điện thoại, 14/12" aria-label="Ảnh 02 · A01 · Hỏi trước khi bỏ thông tin đang nhập">
+          <span class="screen"><img src="evidence/android-guest-back.png" width="720" height="1600" alt="Hỏi trước khi bỏ thông tin đang nhập" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 02 · A01<span aria-hidden="true">↗</span></span>Hỏi trước khi bỏ thông tin đang nhập</span>
+        </a>
+        <a class="card" href="evidence/android-guest-restored.png" data-id="03" data-open="03" data-code="A02" data-case="Điện thoại, 14/12" aria-label="Ảnh 03 · A02 · Khôi phục đủ năm trường sau khi mở lại">
+          <span class="screen"><img src="evidence/android-guest-restored.png" width="720" height="1600" alt="Khôi phục đủ năm trường sau khi mở lại" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 03 · A02<span aria-hidden="true">↗</span></span>Khôi phục đủ năm trường sau khi mở lại</span>
+        </a>
+        <a class="card" href="evidence/android-guest-review.png" data-id="04" data-open="04" data-code="A03" data-case="Điện thoại, 14/12" aria-label="Ảnh 04 · A03 · Xem lại giờ đến và thông tin liên hệ">
+          <span class="screen"><img src="evidence/android-guest-review.png" width="720" height="1600" alt="Xem lại giờ đến và thông tin liên hệ" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 04 · A03<span aria-hidden="true">↗</span></span>Xem lại giờ đến và thông tin liên hệ</span>
+        </a>
+        <a class="card" href="evidence/android-guest-pending.png" data-id="05" data-open="05" data-code="A03" data-case="Điện thoại, 14/12" aria-label="Ảnh 05 · A03 · Chờ xác nhận sau khi mất phản hồi">
+          <span class="screen"><img src="evidence/android-guest-pending.png" width="720" height="1600" alt="Chờ xác nhận sau khi mất phản hồi" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 05 · A03<span aria-hidden="true">↗</span></span>Chờ xác nhận sau khi mất phản hồi</span>
+        </a>
+        <a class="card" href="evidence/android-guest-reopened.png" data-id="06" data-open="06" data-code="A03" data-case="Điện thoại, 14/12" aria-label="Ảnh 06 · A03 · Mở lại vẫn giữ yêu cầu cũ">
+          <span class="screen"><img src="evidence/android-guest-reopened.png" width="720" height="1600" alt="Mở lại vẫn giữ yêu cầu cũ" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 06 · A03<span aria-hidden="true">↗</span></span>Mở lại vẫn giữ yêu cầu cũ</span>
+        </a>
+        <a class="card" href="evidence/android-guest-receipt.png" data-id="07" data-open="07" data-code="A03" data-case="Điện thoại, 14/12" aria-label="Ảnh 07 · A03 · Nhận đúng mã đặt bàn SM-QWR1P1DG">
+          <span class="screen"><img src="evidence/android-guest-receipt.png" width="720" height="1600" alt="Nhận đúng mã đặt bàn SM-QWR1P1DG" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 07 · A03<span aria-hidden="true">↗</span></span>Nhận đúng mã đặt bàn SM-QWR1P1DG</span>
+        </a>
+      </div>
+    </section>
+<section class="group " id="tablet-nhap" data-cat="android" aria-labelledby="tablet-nhap-name">
+      <div class="grouphead">
+        <div><span class="label">Tablet Android · 14/12</span><h3 id="tablet-nhap-name">Hai suất chưa gửi ở bàn B03</h3></div>
+        <a class="group-note" href="evidence/android-mysql.txt" data-log="android-mysql">Đọc nhật ký ↗</a>
+      </div>
+      <p>Khôi phục hai ghi chú sau khi buộc đóng ứng dụng. Khi gửi, tầng mạng thử lại một lần. MySQL chỉ ghi một đợt 328.000 đồng và hai phiếu cho hai trạm.</p>
+      <div class="grid">
+        <a class="card" href="evidence/android-tablet-session.png" data-id="08" data-open="08" data-code="A04" data-case="Tablet, 14/12" aria-label="Ảnh 08 · A04 · Mở phiên phục vụ của bàn B03">
+          <span class="screen"><img src="evidence/android-tablet-session.png" width="1280" height="800" alt="Mở phiên phục vụ của bàn B03" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 08 · A04<span aria-hidden="true">↗</span></span>Mở phiên phục vụ của bàn B03</span>
+        </a>
+        <a class="card" href="evidence/android-tablet-offline.png" data-id="09" data-open="09" data-code="A04" data-case="Tablet, 14/12" aria-label="Ảnh 09 · A04 · Mất mạng vẫn sửa được từng suất">
+          <span class="screen"><img src="evidence/android-tablet-offline.png" width="1280" height="800" alt="Mất mạng vẫn sửa được từng suất" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 09 · A04<span aria-hidden="true">↗</span></span>Mất mạng vẫn sửa được từng suất</span>
+        </a>
+        <a class="card" href="evidence/android-tablet-offline-start.png" data-id="10" data-open="10" data-code="A05" data-case="Tablet, 14/12" aria-label="Ảnh 10 · A05 · Chờ xác minh phiên khi mở lại">
+          <span class="screen"><img src="evidence/android-tablet-offline-start.png" width="1280" height="800" alt="Chờ xác minh phiên khi mở lại" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 10 · A05<span aria-hidden="true">↗</span></span>Chờ xác minh phiên khi mở lại</span>
+        </a>
+        <a class="card" href="evidence/android-tablet-restored.png" data-id="11" data-open="11" data-code="A05" data-case="Tablet, 14/12" aria-label="Ảnh 11 · A05 · Trở lại danh sách bàn sau khi kết nối">
+          <span class="screen"><img src="evidence/android-tablet-restored.png" width="1280" height="800" alt="Trở lại danh sách bàn sau khi kết nối" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 11 · A05<span aria-hidden="true">↗</span></span>Trở lại danh sách bàn sau khi kết nối</span>
+        </a>
+        <a class="card" href="evidence/android-tablet-resume.png" data-id="12" data-open="12" data-code="A05" data-case="Tablet, 14/12" aria-label="Ảnh 12 · A05 · Tiếp tục bản nháp của đúng bàn">
+          <span class="screen"><img src="evidence/android-tablet-resume.png" width="1280" height="800" alt="Tiếp tục bản nháp của đúng bàn" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 12 · A05<span aria-hidden="true">↗</span></span>Tiếp tục bản nháp của đúng bàn</span>
+        </a>
+        <a class="card" href="evidence/android-tablet-notes.png" data-id="13" data-open="13" data-code="A05" data-case="Tablet, 14/12" aria-label="Ảnh 13 · A05 · Ghi chú của hai suất được giữ riêng">
+          <span class="screen"><img src="evidence/android-tablet-notes.png" width="1280" height="800" alt="Ghi chú của hai suất được giữ riêng" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 13 · A05<span aria-hidden="true">↗</span></span>Ghi chú của hai suất được giữ riêng</span>
+        </a>
+        <a class="card" href="evidence/android-tablet-review.png" data-id="14" data-open="14" data-code="A06" data-case="Tablet, 14/12" aria-label="Ảnh 14 · A06 · Xem lại hai suất với tổng 328.000 đồng">
+          <span class="screen"><img src="evidence/android-tablet-review.png" width="1280" height="800" alt="Xem lại hai suất với tổng 328.000 đồng" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 14 · A06<span aria-hidden="true">↗</span></span>Xem lại hai suất với tổng 328.000 đồng</span>
+        </a>
+        <a class="card" href="evidence/android-tablet-replay.png" data-id="15" data-open="15" data-code="A06" data-case="Tablet, 14/12" aria-label="Ảnh 15 · A06 · Một đợt gọi sau hai lần gửi cùng mã">
+          <span class="screen"><img src="evidence/android-tablet-replay.png" width="1280" height="800" alt="Một đợt gọi sau hai lần gửi cùng mã" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 15 · A06<span aria-hidden="true">↗</span></span>Một đợt gọi sau hai lần gửi cùng mã</span>
+        </a>
+      </div>
+    </section>
+<section class="group " id="tablet-doi-chieu" data-cat="android" aria-labelledby="tablet-doi-chieu-name">
+      <div class="grouphead">
+        <div><span class="label">Tablet Android · 15/12</span><h3 id="tablet-doi-chieu-name">Tra cứu đợt gọi sau khi khởi động lại</h3></div>
+        <a class="group-note" href="evidence/android-recovery.txt" data-log="android-recovery">Đọc nhật ký ↗</a>
+      </div>
+      <p>Lần thử độc lập tại B03 với một suất Tteokbokki. Sau khi máy chủ ghi, kết nối bị ngắt. Tra cứu bằng mã đã lưu trả về đợt số 1 và giữ nguyên tổng 119.000 đồng.</p>
+      <div class="grid">
+        <a class="card" href="evidence/android-tablet-recheck-review.png" data-id="16" data-open="16" data-code="A07" data-case="Tablet, 15/12" aria-label="Ảnh 16 · A07 · Xem lại một suất Tteokbokki">
+          <span class="screen"><img src="evidence/android-tablet-recheck-review.png" width="1280" height="800" alt="Xem lại một suất Tteokbokki" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 16 · A07<span aria-hidden="true">↗</span></span>Xem lại một suất Tteokbokki</span>
+        </a>
+        <a class="card" href="evidence/android-tablet-pending.png" data-id="17" data-open="17" data-code="A07" data-case="Tablet, 15/12" aria-label="Ảnh 17 · A07 · Đã gửi nhưng chưa nhận được kết quả">
+          <span class="screen"><img src="evidence/android-tablet-pending.png" width="1280" height="800" alt="Đã gửi nhưng chưa nhận được kết quả" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 17 · A07<span aria-hidden="true">↗</span></span>Đã gửi nhưng chưa nhận được kết quả</span>
+        </a>
+        <a class="card" href="evidence/android-tablet-reopened.png" data-id="18" data-open="18" data-code="A07" data-case="Tablet, 15/12" aria-label="Ảnh 18 · A07 · Mở lại B03 với cảnh báo chưa rõ kết quả">
+          <span class="screen"><img src="evidence/android-tablet-reopened.png" width="1280" height="800" alt="Mở lại B03 với cảnh báo chưa rõ kết quả" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 18 · A07<span aria-hidden="true">↗</span></span>Mở lại B03 với cảnh báo chưa rõ kết quả</span>
+        </a>
+        <a class="card" href="evidence/android-tablet-check-key.png" data-id="19" data-open="19" data-code="A07" data-case="Tablet, 15/12" aria-label="Ảnh 19 · A07 · Kiểm tra bằng mã yêu cầu đã lưu">
+          <span class="screen"><img src="evidence/android-tablet-check-key.png" width="1280" height="800" alt="Kiểm tra bằng mã yêu cầu đã lưu" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 19 · A07<span aria-hidden="true">↗</span></span>Kiểm tra bằng mã yêu cầu đã lưu</span>
+        </a>
+        <a class="card" href="evidence/android-tablet-resolved.png" data-id="20" data-open="20" data-code="A07" data-case="Tablet, 15/12" aria-label="Ảnh 20 · A07 · Tìm thấy đợt số 1 và một phiếu bếp">
+          <span class="screen"><img src="evidence/android-tablet-resolved.png" width="1280" height="800" alt="Tìm thấy đợt số 1 và một phiếu bếp" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 20 · A07<span aria-hidden="true">↗</span></span>Tìm thấy đợt số 1 và một phiếu bếp</span>
+        </a>
+        <a class="card" href="evidence/android-tablet-expired.png" data-id="21" data-open="21" data-code="A08" data-case="Tablet, 15/12" aria-label="Ảnh 21 · A08 · Trở về đăng nhập khi phiên hết hạn">
+          <span class="screen"><img src="evidence/android-tablet-expired.png" width="1280" height="800" alt="Trở về đăng nhập khi phiên hết hạn" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 21 · A08<span aria-hidden="true">↗</span></span>Trở về đăng nhập khi phiên hết hạn</span>
+        </a>
+      </div>
+    </section>
+<section class="group " id="khach" data-cat="khach" aria-labelledby="khach-name">
+      <div class="grouphead">
+        <div><span class="label">Web và Expo Web</span><h3 id="khach-name">Biểu mẫu đặt bàn của khách</h3></div>
+        <a class="group-note" href="evidence/guest-state.txt" data-log="guest-state">Đọc nhật ký ↗</a>
+      </div>
+      <p>Kiểm tra dữ liệu nhập, tải lại trang và phục hồi yêu cầu đang chờ. Khi không lưu được mã, cả hai giao diện đều chặn gửi đến khi người dùng thử lại.</p>
+      <div class="grid">
+        <a class="card" href="evidence/w5-guest-validation.png" data-id="22" data-open="22" data-code="G02" data-case="Lỗi biểu mẫu" aria-label="Ảnh 22 · G02 · Báo lỗi cạnh trường cần sửa">
+          <span class="screen"><img src="evidence/w5-guest-validation.png" width="1366" height="930" alt="Báo lỗi cạnh trường cần sửa" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 22 · G02<span aria-hidden="true">↗</span></span>Báo lỗi cạnh trường cần sửa</span>
+        </a>
+        <a class="card" href="evidence/w5-guest-restored.png" data-id="23" data-open="23" data-code="G03" data-case="Khôi phục Web" aria-label="Ảnh 23 · G03 · Giữ thông tin sau khi tải lại trang">
+          <span class="screen"><img src="evidence/w5-guest-restored.png" width="1366" height="930" alt="Giữ thông tin sau khi tải lại trang" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 23 · G03<span aria-hidden="true">↗</span></span>Giữ thông tin sau khi tải lại trang</span>
+        </a>
+        <a class="card" href="evidence/w5-guest-web-uncertain.png" data-id="24" data-open="24" data-code="G04" data-case="Web mất phản hồi" aria-label="Ảnh 24 · G04 · Web chờ khách kiểm tra yêu cầu cũ">
+          <span class="screen"><img src="evidence/w5-guest-web-uncertain.png" width="1366" height="930" alt="Web chờ khách kiểm tra yêu cầu cũ" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 24 · G04<span aria-hidden="true">↗</span></span>Web chờ khách kiểm tra yêu cầu cũ</span>
+        </a>
+        <a class="card" href="evidence/w5-guest-discard.png" data-id="25" data-open="25" data-code="G05" data-case="Chuyển màn hình" aria-label="Ảnh 25 · G05 · Xác nhận trước khi bỏ biểu mẫu">
+          <span class="screen"><img src="evidence/w5-guest-discard.png" width="390" height="844" alt="Xác nhận trước khi bỏ biểu mẫu" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 25 · G05<span aria-hidden="true">↗</span></span>Xác nhận trước khi bỏ biểu mẫu</span>
+        </a>
+        <a class="card" href="evidence/w5-guest-mobile-uncertain.png" data-id="26" data-open="26" data-code="G06" data-case="Ứng dụng mất phản hồi" aria-label="Ảnh 26 · G06 · Expo Web khôi phục yêu cầu đang chờ">
+          <span class="screen"><img src="evidence/w5-guest-mobile-uncertain.png" width="390" height="844" alt="Expo Web khôi phục yêu cầu đang chờ" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 26 · G06<span aria-hidden="true">↗</span></span>Expo Web khôi phục yêu cầu đang chờ</span>
+        </a>
+        <a class="card" href="evidence/w5-guest-recovered.png" data-id="27" data-open="27" data-code="G06" data-case="Ứng dụng mất phản hồi" aria-label="Ảnh 27 · G06 · Lấy lại kết quả bằng cùng mã yêu cầu">
+          <span class="screen"><img src="evidence/w5-guest-recovered.png" width="390" height="844" alt="Lấy lại kết quả bằng cùng mã yêu cầu" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 27 · G06<span aria-hidden="true">↗</span></span>Lấy lại kết quả bằng cùng mã yêu cầu</span>
+        </a>
+        <a class="card" href="evidence/w5-guest-status.png" data-id="28" data-open="28" data-code="G07" data-case="Đồng bộ phiếu đặt" aria-label="Ảnh 28 · G07 · Phiếu đặt cập nhật trạng thái đã hủy">
+          <span class="screen"><img src="evidence/w5-guest-status.png" width="390" height="844" alt="Phiếu đặt cập nhật trạng thái đã hủy" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 28 · G07<span aria-hidden="true">↗</span></span>Phiếu đặt cập nhật trạng thái đã hủy</span>
+        </a>
+        <a class="card" href="evidence/w5-guest-web-storage.png" data-id="29" data-open="29" data-code="G08" data-case="Web hết chỗ lưu" aria-label="Ảnh 29 · G08 · Web chặn gửi khi chưa lưu được mã">
+          <span class="screen"><img src="evidence/w5-guest-web-storage.png" width="1366" height="930" alt="Web chặn gửi khi chưa lưu được mã" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 29 · G08<span aria-hidden="true">↗</span></span>Web chặn gửi khi chưa lưu được mã</span>
+        </a>
+        <a class="card" href="evidence/w5-guest-mobile-storage.png" data-id="30" data-open="30" data-code="G09" data-case="Expo Web hết chỗ lưu" aria-label="Ảnh 30 · G09 · Expo Web giữ biểu mẫu khi hết chỗ lưu">
+          <span class="screen"><img src="evidence/w5-guest-mobile-storage.png" width="390" height="844" alt="Expo Web giữ biểu mẫu khi hết chỗ lưu" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 30 · G09<span aria-hidden="true">↗</span></span>Expo Web giữ biểu mẫu khi hết chỗ lưu</span>
+        </a>
+      </div>
+    </section>
+<section class="group " id="nhan-vien" data-cat="staff" aria-labelledby="nhan-vien-name">
+      <div class="grouphead">
+        <div><span class="label">Web nhân viên</span><h3 id="nhan-vien-name">Kiểm tra phiên đăng nhập</h3></div>
+        <a class="group-note" href="evidence/staff-state.txt" data-log="staff-state">Đọc nhật ký ↗</a>
+      </div>
+      <p>Khi tải lại trang, máy chủ xác minh thời hạn và quyền của tài khoản. Trong lúc chưa kết nối được, ứng dụng ẩn dữ liệu làm việc.</p>
+      <div class="grid">
+        <a class="card" href="evidence/w5-staff-change.png" data-id="31" data-open="31" data-code="S02" data-case="Đổi mật khẩu" aria-label="Ảnh 31 · S02 · Xác nhận mật khẩu mới chưa khớp">
+          <span class="screen"><img src="evidence/w5-staff-change.png" width="1366" height="900" alt="Xác nhận mật khẩu mới chưa khớp" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 31 · S02<span aria-hidden="true">↗</span></span>Xác nhận mật khẩu mới chưa khớp</span>
+        </a>
+        <a class="card" href="evidence/w5-staff-session.png" data-id="32" data-open="32" data-code="S03" data-case="Mở lại quầy" aria-label="Ảnh 32 · S03 · Khôi phục quầy lễ tân sau khi tải lại">
+          <span class="screen"><img src="evidence/w5-staff-session.png" width="1366" height="900" alt="Khôi phục quầy lễ tân sau khi tải lại" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 32 · S03<span aria-hidden="true">↗</span></span>Khôi phục quầy lễ tân sau khi tải lại</span>
+        </a>
+        <a class="card" href="evidence/w5-staff-offline.png" data-id="33" data-open="33" data-code="S04" data-case="Mất mạng khi mở" aria-label="Ảnh 33 · S04 · Chờ kết nối để kiểm tra phiên">
+          <span class="screen"><img src="evidence/w5-staff-offline.png" width="1366" height="900" alt="Chờ kết nối để kiểm tra phiên" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 33 · S04<span aria-hidden="true">↗</span></span>Chờ kết nối để kiểm tra phiên</span>
+        </a>
+        <a class="card" href="evidence/w5-staff-expired.png" data-id="34" data-open="34" data-code="S05" data-case="Phiên hết hạn" aria-label="Ảnh 34 · S05 · Phiên hết hạn khi đang làm việc">
+          <span class="screen"><img src="evidence/w5-staff-expired.png" width="1366" height="900" alt="Phiên hết hạn khi đang làm việc" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 34 · S05<span aria-hidden="true">↗</span></span>Phiên hết hạn khi đang làm việc</span>
+        </a>
+        <a class="card" href="evidence/w5-staff-locked.png" data-id="35" data-open="35" data-code="S07" data-case="Nhập sai liên tiếp" aria-label="Ảnh 35 · S07 · Khóa 15 phút sau năm lần nhập sai">
+          <span class="screen"><img src="evidence/w5-staff-locked.png" width="1366" height="900" alt="Khóa 15 phút sau năm lần nhập sai" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 35 · S07<span aria-hidden="true">↗</span></span>Khóa 15 phút sau năm lần nhập sai</span>
+        </a>
+      </div>
+    </section>
+<section class="group " id="boi-ban" data-cat="tablet" aria-labelledby="boi-ban-name">
+      <div class="grouphead">
+        <div><span class="label">Tablet trên Expo Web</span><h3 id="boi-ban-name">Nháp riêng cho từng bàn và bồi bàn</h3></div>
+        <a class="group-note" href="evidence/tablet-state.txt" data-log="tablet-state">Đọc nhật ký ↗</a>
+      </div>
+      <p>Thử đổi tài khoản, đổi giá, đổi trạm, khóa tính tiền và làm đầy bộ nhớ. Hai đường xử lý mất kết nối phụ thuộc vào việc máy chủ đã nhận đợt gọi hay chưa.</p>
+      <div class="grid">
+        <a class="card" href="evidence/w5-tablet-offline.png" data-id="36" data-open="36" data-code="T01" data-case="Mất mạng khi soạn" aria-label="Ảnh 36 · T01 · Sửa từng ghi chú khi mất mạng">
+          <span class="screen"><img src="evidence/w5-tablet-offline.png" width="1280" height="860" alt="Sửa từng ghi chú khi mất mạng" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 36 · T01<span aria-hidden="true">↗</span></span>Sửa từng ghi chú khi mất mạng</span>
+        </a>
+        <a class="card" href="evidence/w5-tablet-two-tables.png" data-id="37" data-open="37" data-code="T02" data-case="Hai bàn cùng có nháp" aria-label="Ảnh 37 · T02 · Hai bản nháp riêng cho B01 và B03">
+          <span class="screen"><img src="evidence/w5-tablet-two-tables.png" width="1280" height="860" alt="Hai bản nháp riêng cho B01 và B03" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 37 · T02<span aria-hidden="true">↗</span></span>Hai bản nháp riêng cho B01 và B03</span>
+        </a>
+        <a class="card" href="evidence/w5-tablet-reopen.png" data-id="38" data-open="38" data-code="T02" data-case="Hai bàn cùng có nháp" aria-label="Ảnh 38 · T02 · Mở lại nháp sau khi tải lại trang">
+          <span class="screen"><img src="evidence/w5-tablet-reopen.png" width="1280" height="860" alt="Mở lại nháp sau khi tải lại trang" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 38 · T02<span aria-hidden="true">↗</span></span>Mở lại nháp sau khi tải lại trang</span>
+        </a>
+        <a class="card" href="evidence/w5-tablet-logout.png" data-id="39" data-open="39" data-code="T03" data-case="Đổi nhân viên" aria-label="Ảnh 39 · T03 · Đăng xuất khỏi tablet dùng chung">
+          <span class="screen"><img src="evidence/w5-tablet-logout.png" width="1280" height="860" alt="Đăng xuất khỏi tablet dùng chung" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 39 · T03<span aria-hidden="true">↗</span></span>Đăng xuất khỏi tablet dùng chung</span>
+        </a>
+        <a class="card" href="evidence/w5-tablet-isolation.png" data-id="40" data-open="40" data-code="T03" data-case="Đổi nhân viên" aria-label="Ảnh 40 · T03 · Nhân viên khác không thấy nháp cũ">
+          <span class="screen"><img src="evidence/w5-tablet-isolation.png" width="1280" height="860" alt="Nhân viên khác không thấy nháp cũ" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 40 · T03<span aria-hidden="true">↗</span></span>Nhân viên khác không thấy nháp cũ</span>
+        </a>
+        <a class="card" href="evidence/w5-tablet-changed.png" data-id="41" data-open="41" data-code="T05" data-case="Đổi giá và trạm" aria-label="Ảnh 41 · T05 · Rà soát hai suất sau khi đổi giá và trạm">
+          <span class="screen"><img src="evidence/w5-tablet-changed.png" width="1280" height="860" alt="Rà soát hai suất sau khi đổi giá và trạm" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 41 · T05<span aria-hidden="true">↗</span></span>Rà soát hai suất sau khi đổi giá và trạm</span>
+        </a>
+        <a class="card" href="evidence/w5-tablet-pending.png" data-id="42" data-open="42" data-code="T06" data-case="Máy chủ đã ghi" aria-label="Ảnh 42 · T06 · Đợt gọi chưa rõ kết quả sau khi tải lại">
+          <span class="screen"><img src="evidence/w5-tablet-pending.png" width="1280" height="860" alt="Đợt gọi chưa rõ kết quả sau khi tải lại" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 42 · T06<span aria-hidden="true">↗</span></span>Đợt gọi chưa rõ kết quả sau khi tải lại</span>
+        </a>
+        <a class="card" href="evidence/w5-tablet-resolved.png" data-id="43" data-open="43" data-code="T06" data-case="Máy chủ đã ghi" aria-label="Ảnh 43 · T06 · Tra cứu đúng đợt đã ghi">
+          <span class="screen"><img src="evidence/w5-tablet-resolved.png" width="1280" height="860" alt="Tra cứu đúng đợt đã ghi" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 43 · T06<span aria-hidden="true">↗</span></span>Tra cứu đúng đợt đã ghi</span>
+        </a>
+        <a class="card" href="evidence/w5-tablet-retry.png" data-id="44" data-open="44" data-code="T07" data-case="Máy chủ chưa ghi" aria-label="Ảnh 44 · T07 · Chỉ cho gửi lại sau khi tra cứu không thấy">
+          <span class="screen"><img src="evidence/w5-tablet-retry.png" width="1280" height="860" alt="Chỉ cho gửi lại sau khi tra cứu không thấy" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 44 · T07<span aria-hidden="true">↗</span></span>Chỉ cho gửi lại sau khi tra cứu không thấy</span>
+        </a>
+        <a class="card" href="evidence/w5-tablet-storage.png" data-id="45" data-open="45" data-code="T08" data-case="Bộ nhớ đầy" aria-label="Ảnh 45 · T08 · Chặn gửi khi bộ nhớ đã đầy">
+          <span class="screen"><img src="evidence/w5-tablet-storage.png" width="1280" height="860" alt="Chặn gửi khi bộ nhớ đã đầy" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 45 · T08<span aria-hidden="true">↗</span></span>Chặn gửi khi bộ nhớ đã đầy</span>
+        </a>
+        <a class="card" href="evidence/w5-tablet-billing-lock.png" data-id="46" data-open="46" data-code="T09" data-case="Hết hạn và tính tiền" aria-label="Ảnh 46 · T09 · Ngừng thêm món khi phiên chờ tính tiền">
+          <span class="screen"><img src="evidence/w5-tablet-billing-lock.png" width="1280" height="860" alt="Ngừng thêm món khi phiên chờ tính tiền" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 46 · T09<span aria-hidden="true">↗</span></span>Ngừng thêm món khi phiên chờ tính tiền</span>
+        </a>
+        <a class="card" href="evidence/w5-tablet-corrupt.png" data-id="47" data-open="47" data-code="T10" data-case="Nháp hỏng" aria-label="Ảnh 47 · T10 · Xác nhận trước khi xóa nháp bị lỗi">
+          <span class="screen"><img src="evidence/w5-tablet-corrupt.png" width="1280" height="860" alt="Xác nhận trước khi xóa nháp bị lỗi" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 47 · T10<span aria-hidden="true">↗</span></span>Xác nhận trước khi xóa nháp bị lỗi</span>
+        </a>
+      </div>
+    </section>
+<section class="group " id="hoi-quy-khach" data-cat="regression" aria-labelledby="hoi-quy-khach-name">
+      <div class="grouphead">
+        <div><span class="label">Hồi quy · Khách hàng</span><h3 id="hoi-quy-khach-name">Thực đơn và lượt đặt</h3></div>
+        <a class="group-note" href="evidence/customer-results.txt" data-log="customer-results">Đọc nhật ký ↗</a>
+      </div>
+      <p>Đối chiếu thực đơn 44 món, kiểm tra tình huống hết bàn và thử lại sau khi mất phản hồi. Hai kênh dùng chung dữ liệu đặt bàn trên MySQL.</p>
+      <div class="grid">
+        <a class="card" href="evidence/customer-web-menu.png" data-id="48" data-open="48" data-code="K03" data-case="Dữ liệu món" aria-label="Ảnh 48 · K03 · Tìm món trên thực đơn Web">
+          <span class="screen"><img src="evidence/customer-web-menu.png" width="1366" height="900" alt="Tìm món trên thực đơn Web" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 48 · K03<span aria-hidden="true">↗</span></span>Tìm món trên thực đơn Web</span>
+        </a>
+        <a class="card" href="evidence/customer-web-no-table.png" data-id="49" data-open="49" data-code="K05" data-case="Bàn 8 người" aria-label="Ảnh 49 · K05 · Hết bàn cho nhóm tám người">
+          <span class="screen"><img src="evidence/customer-web-no-table.png" width="360" height="800" alt="Hết bàn cho nhóm tám người" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 49 · K05<span aria-hidden="true">↗</span></span>Hết bàn cho nhóm tám người</span>
+        </a>
+        <a class="card" href="evidence/customer-expo-retry.png" data-id="50" data-open="50" data-code="K08" data-case="Tạo lượt Expo Web" aria-label="Ảnh 50 · K08 · Thử lại yêu cầu đặt bàn trên Expo Web">
+          <span class="screen"><img src="evidence/customer-expo-retry.png" width="390" height="844" alt="Thử lại yêu cầu đặt bàn trên Expo Web" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 50 · K08<span aria-hidden="true">↗</span></span>Thử lại yêu cầu đặt bàn trên Expo Web</span>
+        </a>
+      </div>
+    </section>
+<section class="group " id="hoi-quy-tablet" data-cat="regression" aria-labelledby="hoi-quy-tablet-name">
+      <div class="grouphead">
+        <div><span class="label">Hồi quy · Tablet</span><h3 id="hoi-quy-tablet-name">Từ gọi món đến dọn bàn</h3></div>
+        <a class="group-note" href="evidence/waiter-results.txt" data-log="waiter-results">Đọc nhật ký ↗</a>
+      </div>
+      <p>Hai đợt gọi trong một phiên. Sau khi xử lý các suất hủy, bốn suất đã phục vụ được tính vào một hóa đơn 586.000 đồng.</p>
+      <div class="grid">
+        <a class="card" href="evidence/waiter-offline.png" data-id="51" data-open="51" data-code="B01" data-case="Nháp mất mạng" aria-label="Ảnh 51 · B01 · Bản nháp khi mất kết nối">
+          <span class="screen"><img src="evidence/waiter-offline.png" width="1280" height="900" alt="Bản nháp khi mất kết nối" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 51 · B01<span aria-hidden="true">↗</span></span>Bản nháp khi mất kết nối</span>
+        </a>
+        <a class="card" href="evidence/waiter-draft.png" data-id="52" data-open="52" data-code="B02" data-case="Soạn món" aria-label="Ảnh 52 · B02 · Ghi chú riêng cho từng suất">
+          <span class="screen"><img src="evidence/waiter-draft.png" width="1280" height="900" alt="Ghi chú riêng cho từng suất" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 52 · B02<span aria-hidden="true">↗</span></span>Ghi chú riêng cho từng suất</span>
+        </a>
+        <a class="card" href="evidence/waiter-review.png" data-id="53" data-open="53" data-code="B03" data-case="Gửi 5 suất" aria-label="Ảnh 53 · B03 · Kiểm tra đợt gọi trước khi gửi">
+          <span class="screen"><img src="evidence/waiter-review.png" width="1280" height="900" alt="Kiểm tra đợt gọi trước khi gửi" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 53 · B03<span aria-hidden="true">↗</span></span>Kiểm tra đợt gọi trước khi gửi</span>
+        </a>
+        <a class="card" href="evidence/waiter-unknown.png" data-id="54" data-open="54" data-code="B03" data-case="Gửi 5 suất" aria-label="Ảnh 54 · B03 · Đối chiếu đợt gọi chưa rõ kết quả">
+          <span class="screen"><img src="evidence/waiter-unknown.png" width="1280" height="900" alt="Đối chiếu đợt gọi chưa rõ kết quả" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 54 · B03<span aria-hidden="true">↗</span></span>Đối chiếu đợt gọi chưa rõ kết quả</span>
+        </a>
+        <a class="card" href="evidence/waiter-station.png" data-id="55" data-open="55" data-code="B04" data-case="Trạm dừng" aria-label="Ảnh 55 · B04 · Trạm bếp nóng ngừng nhận món">
+          <span class="screen"><img src="evidence/waiter-station.png" width="1280" height="900" alt="Trạm bếp nóng ngừng nhận món" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 55 · B04<span aria-hidden="true">↗</span></span>Trạm bếp nóng ngừng nhận món</span>
+        </a>
+        <a class="card" href="evidence/waiter-status.png" data-id="56" data-open="56" data-code="B06" data-case="Phục vụ và thu tiền" aria-label="Ảnh 56 · B06 · Theo dõi trạng thái từng suất">
+          <span class="screen"><img src="evidence/waiter-status.png" width="1280" height="900" alt="Theo dõi trạng thái từng suất" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 56 · B06<span aria-hidden="true">↗</span></span>Theo dõi trạng thái từng suất</span>
+        </a>
+        <a class="card" href="evidence/waiter-narrow.png" data-id="57" data-open="57" data-code="B07" data-case="Bàn chờ dọn" aria-label="Ảnh 57 · B07 · Bố cục của bồi bàn ở chiều rộng 390 px">
+          <span class="screen"><img src="evidence/waiter-narrow.png" width="390" height="844" alt="Bố cục của bồi bàn ở chiều rộng 390 px" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 57 · B07<span aria-hidden="true">↗</span></span>Bố cục của bồi bàn ở chiều rộng 390 px</span>
+        </a>
+        <a class="card" href="evidence/waiter-cleaning.png" data-id="58" data-open="58" data-code="B07" data-case="Bàn chờ dọn" aria-label="Ảnh 58 · B07 · Đã thanh toán và chờ dọn bàn">
+          <span class="screen"><img src="evidence/waiter-cleaning.png" width="1280" height="900" alt="Đã thanh toán và chờ dọn bàn" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 58 · B07<span aria-hidden="true">↗</span></span>Đã thanh toán và chờ dọn bàn</span>
+        </a>
+      </div>
+    </section>
+<section class="group " id="hoi-quy-noi-bo" data-cat="regression" aria-labelledby="hoi-quy-noi-bo-name">
+      <div class="grouphead">
+        <div><span class="label">Hồi quy · Web nhân viên</span><h3 id="hoi-quy-noi-bo-name">Từ tiếp nhận khách đến thu tiền</h3></div>
+        <a class="group-note" href="evidence/staff-results.txt" data-log="staff-results">Đọc nhật ký ↗</a>
+      </div>
+      <p>Một phiên thử riêng có hóa đơn 784.000 đồng. Thu ngân nhận 800.000 đồng và trả lại 16.000 đồng. Bốn vai trò đều được kiểm tra ở chiều rộng 390 px.</p>
+      <div class="grid">
+        <a class="card" href="evidence/staff-reception.png" data-id="59" data-open="59" data-code="N01" data-case="Lễ tân" aria-label="Ảnh 59 · N01 · Lễ tân tiếp nhận khách tại B03">
+          <span class="screen"><img src="evidence/staff-reception.png" width="1366" height="960" alt="Lễ tân tiếp nhận khách tại B03" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 59 · N01<span aria-hidden="true">↗</span></span>Lễ tân tiếp nhận khách tại B03</span>
+        </a>
+        <a class="card" href="evidence/staff-kds.png" data-id="60" data-open="60" data-code="N02" data-case="Bếp" aria-label="Ảnh 60 · N02 · Phiếu chế biến theo trạm">
+          <span class="screen"><img src="evidence/staff-kds.png" width="1366" height="960" alt="Phiếu chế biến theo trạm" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 60 · N02<span aria-hidden="true">↗</span></span>Phiếu chế biến theo trạm</span>
+        </a>
+        <a class="card" href="evidence/staff-manager.png" data-id="61" data-open="61" data-code="N03" data-case="Quản lý" aria-label="Ảnh 61 · N03 · Quản lý theo dõi ca phục vụ">
+          <span class="screen"><img src="evidence/staff-manager.png" width="1366" height="960" alt="Quản lý theo dõi ca phục vụ" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 61 · N03<span aria-hidden="true">↗</span></span>Quản lý theo dõi ca phục vụ</span>
+        </a>
+        <a class="card" href="evidence/staff-approval.png" data-id="62" data-open="62" data-code="N03" data-case="Quản lý" aria-label="Ảnh 62 · N03 · Xem xét đề nghị hủy suất">
+          <span class="screen"><img src="evidence/staff-approval.png" width="1366" height="960" alt="Xem xét đề nghị hủy suất" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 62 · N03<span aria-hidden="true">↗</span></span>Xem xét đề nghị hủy suất</span>
+        </a>
+        <a class="card" href="evidence/staff-menu.png" data-id="63" data-open="63" data-code="N03" data-case="Quản lý" aria-label="Ảnh 63 · N03 · Quản lý cập nhật thực đơn">
+          <span class="screen"><img src="evidence/staff-menu.png" width="1366" height="960" alt="Quản lý cập nhật thực đơn" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 63 · N03<span aria-hidden="true">↗</span></span>Quản lý cập nhật thực đơn</span>
+        </a>
+        <a class="card" href="evidence/staff-stations.png" data-id="64" data-open="64" data-code="N03" data-case="Quản lý" aria-label="Ảnh 64 · N03 · Điều chỉnh trạm chế biến">
+          <span class="screen"><img src="evidence/staff-stations.png" width="1366" height="960" alt="Điều chỉnh trạm chế biến" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 64 · N03<span aria-hidden="true">↗</span></span>Điều chỉnh trạm chế biến</span>
+        </a>
+        <a class="card" href="evidence/staff-cashier.png" data-id="65" data-open="65" data-code="N05" data-case="Thu ngân" aria-label="Ảnh 65 · N05 · Thu ngân kiểm tra số tiền thừa">
+          <span class="screen"><img src="evidence/staff-cashier.png" width="1366" height="960" alt="Thu ngân kiểm tra số tiền thừa" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 65 · N05<span aria-hidden="true">↗</span></span>Thu ngân kiểm tra số tiền thừa</span>
+        </a>
+        <a class="card" href="evidence/staff-paid.png" data-id="66" data-open="66" data-code="N05" data-case="Thu ngân" aria-label="Ảnh 66 · N05 · Ghi nhận thanh toán thành công">
+          <span class="screen"><img src="evidence/staff-paid.png" width="1366" height="960" alt="Ghi nhận thanh toán thành công" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 66 · N05<span aria-hidden="true">↗</span></span>Ghi nhận thanh toán thành công</span>
+        </a>
+        <a class="card" href="evidence/staff-reception-390.png" data-id="67" data-open="67" data-code="N01" data-case="Lễ tân" aria-label="Ảnh 67 · N01 · Quầy lễ tân ở chiều rộng 390 px">
+          <span class="screen"><img src="evidence/staff-reception-390.png" width="390" height="844" alt="Quầy lễ tân ở chiều rộng 390 px" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 67 · N01<span aria-hidden="true">↗</span></span>Quầy lễ tân ở chiều rộng 390 px</span>
+        </a>
+        <a class="card" href="evidence/staff-kds-390.png" data-id="68" data-open="68" data-code="N02" data-case="Bếp" aria-label="Ảnh 68 · N02 · Danh sách phiếu bếp ở chiều rộng 390 px">
+          <span class="screen"><img src="evidence/staff-kds-390.png" width="390" height="844" alt="Danh sách phiếu bếp ở chiều rộng 390 px" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 68 · N02<span aria-hidden="true">↗</span></span>Danh sách phiếu bếp ở chiều rộng 390 px</span>
+        </a>
+        <a class="card" href="evidence/staff-manager-390.png" data-id="69" data-open="69" data-code="N03" data-case="Quản lý" aria-label="Ảnh 69 · N03 · Trang quản lý ở chiều rộng 390 px">
+          <span class="screen"><img src="evidence/staff-manager-390.png" width="390" height="844" alt="Trang quản lý ở chiều rộng 390 px" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 69 · N03<span aria-hidden="true">↗</span></span>Trang quản lý ở chiều rộng 390 px</span>
+        </a>
+        <a class="card" href="evidence/staff-cashier-390.png" data-id="70" data-open="70" data-code="N05" data-case="Thu ngân" aria-label="Ảnh 70 · N05 · Quầy thu ngân ở chiều rộng 390 px">
+          <span class="screen"><img src="evidence/staff-cashier-390.png" width="390" height="844" alt="Quầy thu ngân ở chiều rộng 390 px" loading="lazy" decoding="async"></span>
+          <span class="cardtext"><span class="listid">Ảnh 70 · N05<span aria-hidden="true">↗</span></span>Quầy thu ngân ở chiều rộng 390 px</span>
+        </a>
+      </div>
+    </section>
+  </section>
+  <section class="area lined" id="ket-qua" aria-labelledby="results-title">
+    <div class="titlebar">
+      <div><span class="eyebrow">02 / Kiểm thử</span><h2 id="results-title">Kết quả chi tiết</h2></div>
+      <label class="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="casefind" type="search" placeholder="Tìm ca kiểm thử, ví dụ W5-06" aria-label="Tìm trong kết quả kiểm thử" autocomplete="off">
+      </label>
+    </div>
+    <p>Chọn một mục để xem từng kết quả. Các ca tự động, nhóm thao tác trình duyệt và bước kiểm tra trên giả lập được thống kê riêng.</p>
+    <div id="no-case" class="empty" hidden>Không tìm thấy kết quả. <button type="button" id="allcases">Hiện tất cả</button></div>
+    <details>
+      <summary><span>Máy chủ và đặt bàn</span><small>Đạt 15/15 ca</small></summary>
+      <table aria-label="Máy chủ và đặt bàn">
+        <thead><tr><th scope="col">Mã</th><th scope="col">Phạm vi</th><th scope="col">Kết quả thực tế</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">01</th> <td>Tình trạng dịch vụ</td> <td>GET /healthz trả 200 và đúng chế độ khi chạy riêng bộ khung.</td></tr>
+          <tr><th scope="row">02</th> <td>Thông tin API</td> <td>API nhận diện SANMI và đường dẫn chưa triển khai trả 404.</td></tr>
+          <tr><th scope="row">03</th> <td>CORS cổng 8081</td> <td>Hai địa chỉ loopback được phép, nguồn ngoài danh sách không nhận header cho phép.</td></tr>
+          <tr><th scope="row">04</th> <td>Phục vụ Web khách</td> <td>Chuyển về /home/, bật chế độ API, HEAD CSS hợp lệ và từ chối phục vụ tệp SQLite.</td></tr>
+          <tr><th scope="row">05</th> <td>Cấu hình đặt bàn</td> <td>Đúng múi giờ, khoảng ngày, ca phục vụ, sức chứa và thời lượng.</td></tr>
+          <tr><th scope="row">06</th> <td>Tạo và xác minh lượt đặt</td> <td>Tạo mã, chuẩn hóa số điện thoại. Sai mã hoặc số điện thoại trả 404 khi tra cứu hoặc hủy.</td></tr>
+          <tr><th scope="row">07</th> <td>Phân bàn theo sức chứa</td> <td>Ưu tiên bàn vừa đủ. Hết bàn phù hợp trả 409.</td></tr>
+          <tr><th scope="row">08</th> <td>Tranh chấp cùng bàn</td> <td>Chỉ một lượt được giữ bàn. Thời gian dọn bàn vẫn được tính vào lịch.</td></tr>
+          <tr><th scope="row">09</th> <td>Gửi lại cùng khóa</td> <td>Trả cùng lượt đặt khi nội dung khớp. Đổi nội dung trả 409.</td></tr>
+          <tr><th scope="row">10</th> <td>Hủy lượt đặt</td> <td>Bàn được giải phóng. Lặp hủy giữ nguyên kết quả cũ.</td></tr>
+          <tr><th scope="row">11</th> <td>Đến muộn</td> <td>Sau ngưỡng, lượt cần xử lý tiếp tục giữ bàn.</td></tr>
+          <tr><th scope="row">12</th> <td>Hủy ở trạng thái bị chặn</td> <td>Lượt đã check-in hoặc khách không đến trả 409 và giữ trạng thái.</td></tr>
+          <tr><th scope="row">13</th> <td>Lưu trữ lâu dài</td> <td>Mở lại cơ sở MySQL vẫn truy xuất được lượt đặt, lịch chiếm dụng và kết quả gửi lặp.</td></tr>
+          <tr><th scope="row">14</th> <td>Kiểm tra đầu vào</td> <td>Từ chối JSON, khóa hoặc trường sai. Yêu cầu hợp lệ sau đó vẫn tạo được.</td></tr>
+          <tr><th scope="row">15</th> <td>Preflight Web</td> <td>OPTIONS trả 204, cho phép POST với header JSON và khóa yêu cầu.</td></tr>
+        </tbody>
+      </table>
+      <div class="links">Nhật ký <a class="" href="evidence/automated-tests.txt" data-log="automated-tests">Máy chủ và MySQL ↗</a></div>
+    </details>
+<details>
+      <summary><span>Tài khoản, tiếp nhận và dữ liệu</span><small>Đạt 14/14 ca</small></summary>
+      <table aria-label="Tài khoản, tiếp nhận và dữ liệu">
+        <thead><tr><th scope="col">Mã</th><th scope="col">Phạm vi</th><th scope="col">Kết quả thực tế</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">16</th> <td>Phiên đăng nhập và vai trò</td> <td>Thiếu, hết hạn hoặc đã thu hồi token trả 401. Sai vai trò trả 403.</td></tr>
+          <tr><th scope="row">17</th> <td>Giới hạn đăng nhập sai</td> <td>Sai 5 lần bị khóa 15 phút. Đăng nhập lại được khi hết hạn.</td></tr>
+          <tr><th scope="row">18</th> <td>Cờ tài khoản</td> <td>Cờ bắt buộc đổi mật khẩu chặn cấp và sử dụng token. Tài khoản vô hiệu hóa bị từ chối.</td></tr>
+          <tr><th scope="row">19</th> <td>Khởi tạo tài khoản demo</td> <td>Khi thiếu cấu hình, hệ thống không tự sinh tài khoản mẫu.</td></tr>
+          <tr><th scope="row">20</th> <td>Check-in đồng thời</td> <td>Hai yêu cầu tạo một phiên và một dòng nhật ký. Quyền xem đổi theo bồi bàn được phân công.</td></tr>
+          <tr><th scope="row">21</th> <td>Thay đổi số khách thực tế</td> <td>Từ chối bàn nhỏ hoặc người không đúng vai trò. Chọn bàn B05 khi đủ điều kiện.</td></tr>
+          <tr><th scope="row">22</th> <td>Khách vãng lai và tranh bàn</td> <td>Loại bàn đã giữ. Thử lại cùng mã nhận phiên cũ. Hai yêu cầu cùng bàn chỉ mở một phiên.</td></tr>
+          <tr><th scope="row">23</th> <td>Giữ hoặc hủy khi đến muộn</td> <td>Từ chối xử lý trước hạn. Ghi lý do và người thao tác. Hủy mới giải phóng bàn.</td></tr>
+          <tr><th scope="row">24</th> <td>Đồng bộ tại tầng API</td> <td>Hai nguồn Web và Mobile tạo, tra cứu và hủy hai chiều. Nhập sai số trả 404.</td></tr>
+          <tr><th scope="row">25</th> <td>Migration và khởi động đồng thời</td> <td>Hai nhóm kết nối mở cùng cơ sở MySQL. Kiểm tra phiên bản migration, bàn mẫu và phiên đã tạo.</td></tr>
+          <tr><th scope="row">26</th> <td>Tranh bàn qua hai nhóm kết nối</td> <td>Hai lệnh đặt bàn và mở phiên vãng lai tranh bàn cuối. Lịch và phiên được ghi nhất quán.</td></tr>
+          <tr><th scope="row">27</th> <td>Đọc danh mục chung</td> <td>44 mục, ID duy nhất, ảnh tồn tại. Giá và tình trạng món mẫu khớp Web.</td></tr>
+          <tr><th scope="row">28</th> <td>Nhập dữ liệu SQLite 001</td> <td>Giữ mã đặt bàn, dữ liệu xác minh và khóa thử lại. Từ chối nhập lại vào cơ sở đã có dữ liệu.</td></tr>
+          <tr><th scope="row">29</th> <td>Nhập dữ liệu SQLite 002</td> <td>Giữ liên kết nhân viên, phiên và nhật ký. Lỗi nhập giữa chừng hoàn tác giao dịch.</td></tr>
+        </tbody>
+      </table>
+      <div class="links">Nhật ký <a class="" href="evidence/automated-tests.txt" data-log="automated-tests">Máy chủ và MySQL ↗</a></div>
+    </details>
+<details>
+      <summary><span>Gọi món, thanh toán và trả bàn</span><small>Đạt 15/15 ca</small></summary>
+      <table aria-label="Gọi món, thanh toán và trả bàn">
+        <thead><tr><th scope="col">Mã</th><th scope="col">Phạm vi</th><th scope="col">Kết quả thực tế</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">30</th> <td>Hai đợt, ba trạm</td> <td>Đợt đầu có 5 suất và 3 phiếu. Sau đợt thứ hai, 6 suất được tính trên một hóa đơn.</td></tr>
+          <tr><th scope="row">31</th> <td>Quyền theo trạm</td> <td>Bếp không được mở trạm ngoài phân công hoặc xác nhận đã phục vụ. Bồi bàn khác bị từ chối.</td></tr>
+          <tr><th scope="row">32</th> <td>Gửi đồng thời</td> <td>Hai nhóm kết nối nhận mã 201 và 200. MySQL có một đợt. Người đã bàn giao phiên mất quyền tra cứu.</td></tr>
+          <tr><th scope="row">33</th> <td>Trạm tạm dừng</td> <td>Hoàn tác cả đợt dù chỉ một món bị chặn. Phiếu cũ vẫn chế biến được.</td></tr>
+          <tr><th scope="row">34</th> <td>Giá chốt</td> <td>Tăng giá 10.000 đồng rồi kết nối lại. Khách thấy giá mới, hóa đơn của suất cũ giữ nguyên giá.</td></tr>
+          <tr><th scope="row">35</th> <td>Dữ liệu đợt gọi</td> <td>Nhận 60 suất với 240 ký tự tiếng Việt mỗi ghi chú. Từ chối đợt trống, 61 suất, ghi chú quá dài và món hết.</td></tr>
+          <tr><th scope="row">36</th> <td>Điều chuyển trạm</td> <td>Chuyển được suất đang chờ và lưu mã phiếu cũ. Từ chối đổi trạm khi đã bắt đầu chế biến.</td></tr>
+          <tr><th scope="row">37</th> <td>Duyệt hủy</td> <td>Hủy trực tiếp suất đang chờ. Quản lý từ chối rồi duyệt đề nghị mới. Chỉ tính suất đã phục vụ.</td></tr>
+          <tr><th scope="row">38</th> <td>Món cần xử lý</td> <td>Chặn lập hóa đơn khi bếp báo thiếu nguyên liệu. Bấm tính tiền lần nữa vẫn chỉ có một yêu cầu.</td></tr>
+          <tr><th scope="row">39</th> <td>Mở lại phiên</td> <td>Hủy yêu cầu, gọi thêm và tính lại. Giữ mã hóa đơn, từ chối thanh toán bằng phiên bản cũ.</td></tr>
+          <tr><th scope="row">40</th> <td>Tiền mặt</td> <td>Từ chối khi thiếu 1 đồng. Hai lệnh đồng thời chỉ ghi một lần thu và trả đúng tiền thừa.</td></tr>
+          <tr><th scope="row">41</th> <td>Chuyển khoản</td> <td>Chỉ thu sau khi xác minh. Ghi khiếu nại đúng hóa đơn và giữ nguyên dữ liệu đã thanh toán.</td></tr>
+          <tr><th scope="row">42</th> <td>Đóng không thu</td> <td>Bắt buộc có lý do. Không tạo hóa đơn 0 đồng. Chỉ bồi bàn được giao mới giải phóng bàn.</td></tr>
+          <tr><th scope="row">43</th> <td>Dọn bàn sớm</td> <td>Nhận được khách tiếp theo sau khi dọn xong. Mã đặt cũ vẫn tra cứu được trạng thái đã tiếp nhận.</td></tr>
+          <tr><th scope="row">44</th> <td>Phân công</td> <td>Chặn người đang bị khóa hoặc phải đổi mật khẩu. Giao được phiên khi tài khoản đủ điều kiện.</td></tr>
+        </tbody>
+      </table>
+      <div class="links">Nhật ký <a class="" href="evidence/automated-tests.txt" data-log="automated-tests">Máy chủ và MySQL ↗</a></div>
+    </details>
+<details>
+      <summary><span>Các ca máy chủ bổ sung tuần 5</span><small>Đạt 8/8 ca</small></summary>
+      <table aria-label="Các ca máy chủ bổ sung tuần 5">
+        <thead><tr><th scope="col">Mã</th><th scope="col">Phạm vi</th><th scope="col">Kết quả thực tế</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">W5-01</th> <td>Xác minh phiên</td> <td>Trả đúng nhân viên và hạn dùng. Thời điểm hết hạn giữ nguyên và phản hồi không chứa mã đăng nhập.</td></tr>
+          <tr><th scope="row">W5-02</th> <td>Đổi mật khẩu bắt buộc</td> <td>Thu hồi toàn bộ phiên cũ. Mật khẩu mới dùng được. Nhật ký ghi thao tác đổi và không chứa mật khẩu.</td></tr>
+          <tr><th scope="row">W5-03</th> <td>Mật khẩu mới sai</td> <td>Từ chối trường bị thiếu, mật khẩu quá ngắn, quá dài hoặc trùng mật khẩu cũ. Thông tin xác thực giữ nguyên.</td></tr>
+          <tr><th scope="row">W5-04</th> <td>Khóa tài khoản</td> <td>Lần nhập sai khi đăng nhập và đổi mật khẩu được cộng chung. Hết thời gian khóa, mã phiên cũ vẫn bị từ chối.</td></tr>
+          <tr><th scope="row">W5-05</th> <td>Hai yêu cầu đổi đồng thời</td> <td>Chỉ một yêu cầu có thể dùng thành công mật khẩu ban đầu. Yêu cầu còn lại phải xác thực lại.</td></tr>
+          <tr><th scope="row">W5-06</th> <td>Đổi trạm, giữ nguyên giá</td> <td>Phát hiện phiên bản món cũ và từ chối cả đợt. Không ghi một phần danh sách suất.</td></tr>
+          <tr><th scope="row">W5-07</th> <td>Tra cứu sau khi đổi thực đơn</td> <td>Mã cũ và nội dung cũ trả đúng đợt đã lưu. Không dùng giá mới để tính lại suất đã ghi.</td></tr>
+          <tr><th scope="row">W5-08</th> <td>Phiên bản và quyền</td> <td>Từ chối phiên bản món sai định dạng. Bồi bàn cũ mất quyền sau khi bàn được phân công lại.</td></tr>
+        </tbody>
+      </table>
+      <div class="links">Nhật ký <a class="" href="evidence/automated-tests.txt" data-log="automated-tests">Máy chủ và MySQL ↗</a></div>
+    </details>
+<details>
+      <summary><span>Trạng thái và dữ liệu cục bộ</span><small>Đạt 15/15 ca</small></summary>
+      <table aria-label="Trạng thái và dữ liệu cục bộ">
+        <thead><tr><th scope="col">Mã</th><th scope="col">Phạm vi</th><th scope="col">Kết quả thực tế</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">C01</th> <td>Số điện thoại</td> <td>Nhận số trong nước và quốc tế hợp lệ. Loại số sai độ dài hoặc đặt dấu cộng sai vị trí.</td></tr>
+          <tr><th scope="row">C02</th> <td>Trường nhập và giờ đến</td> <td>Chặn dữ liệu sai và giờ đến vừa trôi qua khi khách đang xem lại thông tin.</td></tr>
+          <tr><th scope="row">C03</th> <td>Tuổi biểu mẫu</td> <td>Bỏ bản chưa gửi sau 24 giờ lúc đọc lại. Yêu cầu chờ kết quả vẫn giữ mã cũ.</td></tr>
+          <tr><th scope="row">C04</th> <td>Đọc và xóa biểu mẫu</td> <td>Bỏ qua dữ liệu không hợp lệ. Lần ghi chậm không làm xuất hiện lại biểu mẫu đã xóa.</td></tr>
+          <tr><th scope="row">C05</th> <td>Nội dung từng suất</td> <td>Giữ ghi chú riêng. Không lưu thông tin đăng nhập, liên hệ, ảnh hoặc mô tả món trong nháp.</td></tr>
+          <tr><th scope="row">C06</th> <td>Tách lượt khách</td> <td>Sửa hoặc xóa đúng phiên. Khi bàn được dùng lại, lượt sau không thấy nháp của lượt trước.</td></tr>
+          <tr><th scope="row">C07</th> <td>Yêu cầu chờ kết quả</td> <td>Khôi phục mã cũ. Sau khi mở lại phải tra cứu lại dù lần trước đã nhận 404.</td></tr>
+          <tr><th scope="row">C08</th> <td>Giới hạn lưu</td> <td>Đọc lại đủ 60 suất với ghi chú tiếng Việt dài 240 ký tự cho mỗi suất.</td></tr>
+          <tr><th scope="row">C09</th> <td>Dữ liệu hỏng</td> <td>Nhận diện dữ liệu nháp sai cấu trúc. Chặn ghi đè hoặc tự gửi.</td></tr>
+          <tr><th scope="row">C10</th> <td>Tách người dùng</td> <td>Tách nháp theo địa chỉ API và mã bồi bàn.</td></tr>
+          <tr><th scope="row">C11</th> <td>Ghi chậm và hết chỗ</td> <td>Thử lưu lại sau lỗi. Phát hiện bản đã thay đổi ở cửa sổ khác trước khi ghi.</td></tr>
+          <tr><th scope="row">C12</th> <td>Khôi phục đăng nhập</td> <td>Kiểm tra vai trò từ máy chủ. Chỉ giữ mã phiên và không ghi mật khẩu.</td></tr>
+          <tr><th scope="row">C13</th> <td>Mở khi mất mạng</td> <td>Ẩn dữ liệu, cho thử lại. Khi nhận 401 hoặc đăng xuất, xóa quyền tại thiết bị.</td></tr>
+          <tr><th scope="row">C14</th> <td>Hết hạn và phản hồi trễ</td> <td>Phiên đã hết hạn bị chặn. Kết quả đăng nhập đến muộn không đảo ngược thao tác đăng xuất.</td></tr>
+          <tr><th scope="row">C15</th> <td>Đổi mật khẩu</td> <td>Kiểm tra độ dài, mật khẩu trùng và xác nhận không khớp.</td></tr>
+        </tbody>
+      </table>
+      <div class="links">Nhật ký <a class="" href="evidence/state-tests.txt" data-log="state-tests">Trạng thái và dữ liệu cục bộ ↗</a></div>
+    </details>
+<details>
+      <summary><span>Khách hàng trên Web và Expo Web</span><small>Đạt 9/9 nhóm</small></summary>
+      <table aria-label="Khách hàng trên Web và Expo Web">
+        <thead><tr><th scope="col">Mã</th><th scope="col">Phạm vi</th><th scope="col">Kết quả thực tế</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">G01</th> <td>Lọc thực đơn Web</td> <td>Giữ nhóm, từ khóa và trạng thái còn bán sau khi tải lại. Xóa bộ lọc trả lại 44 món.</td></tr>
+          <tr><th scope="row">G02</th> <td>Lỗi biểu mẫu</td> <td>Chặn mã tra cứu và điện thoại sai. Các trường hợp lệ được giữ lại. Không tạo lượt đặt.<div><a data-open="22" href="evidence/w5-guest-validation.png">Ảnh 22</a></div></td></tr>
+          <tr><th scope="row">G03</th> <td>Khôi phục Web</td> <td>Khôi phục đủ năm trường. Khách tiếp tục nhập sau khi cân nhắc bỏ biểu mẫu. Số lượt đặt bằng 0.<div><a data-open="23" href="evidence/w5-guest-restored.png">Ảnh 23</a></div></td></tr>
+          <tr><th scope="row">G04</th> <td>Web mất phản hồi</td> <td>Sau khi tải lại, trang chờ khách xác nhận. Thử lại đúng mã trả về 200 và chỉ có một lượt.<div><a data-open="24" href="evidence/w5-guest-web-uncertain.png">Ảnh 24</a></div></td></tr>
+          <tr><th scope="row">G05</th> <td>Chuyển màn hình</td> <td>Expo Web giữ bộ lọc và thông tin liên hệ. Xác nhận bỏ rồi tải lại cho biểu mẫu trống.<div><a data-open="25" href="evidence/w5-guest-discard.png">Ảnh 25</a></div></td></tr>
+          <tr><th scope="row">G06</th> <td>Ứng dụng mất phản hồi</td> <td>Báo đồng thời lỗi tên và điện thoại. Sau khi sửa, khôi phục đúng mã đã gửi và tạo thêm đúng một lượt.<div><a data-open="26" href="evidence/w5-guest-mobile-uncertain.png">Ảnh 26</a> <a data-open="27" href="evidence/w5-guest-recovered.png">Ảnh 27</a></div></td></tr>
+          <tr><th scope="row">G07</th> <td>Đồng bộ phiếu đặt</td> <td>Khi trở lại phiếu, ứng dụng đọc trạng thái đã hủy từ máy chủ. Thiết bị không còn bản nháp.<div><a data-open="28" href="evidence/w5-guest-status.png">Ảnh 28</a></div></td></tr>
+          <tr><th scope="row">G08</th> <td>Web hết chỗ lưu</td> <td>Không gửi khi chưa lưu được mã. Sau khi cho phép lưu, một lần xác nhận tạo một lượt.<div><a data-open="29" href="evidence/w5-guest-web-storage.png">Ảnh 29</a></div></td></tr>
+          <tr><th scope="row">G09</th> <td>Expo Web hết chỗ lưu</td> <td>Giữ biểu mẫu, chặn yêu cầu mới khi lưu mã thất bại. Thử lại thành công và không tạo trùng.<div><a data-open="30" href="evidence/w5-guest-mobile-storage.png">Ảnh 30</a></div></td></tr>
+        </tbody>
+      </table>
+      <div class="links">Nhật ký <a class="" href="evidence/guest-state.txt" data-log="guest-state">Đặt bàn trên Web và Expo Web ↗</a></div>
+    </details>
+<details>
+      <summary><span>Đăng nhập trên Web nhân viên</span><small>Đạt 7/7 nhóm</small></summary>
+      <table aria-label="Đăng nhập trên Web nhân viên">
+        <thead><tr><th scope="col">Mã</th><th scope="col">Phạm vi</th><th scope="col">Kết quả thực tế</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">S01</th> <td>Sai vai trò</td> <td>Bồi bàn không vào được Web nhân viên. Không còn mã đăng nhập được lưu trong thẻ.</td></tr>
+          <tr><th scope="row">S02</th> <td>Đổi mật khẩu</td> <td>Chặn xác nhận sai. Đổi thành công ghi một sự kiện và yêu cầu đăng nhập lại.<div><a data-open="31" href="evidence/w5-staff-change.png">Ảnh 31</a></div></td></tr>
+          <tr><th scope="row">S03</th> <td>Mở lại quầy</td> <td>Tải lại trang khôi phục đúng tài khoản lễ tân sau khi kiểm tra với máy chủ. Không lưu mật khẩu.<div><a data-open="32" href="evidence/w5-staff-session.png">Ảnh 32</a></div></td></tr>
+          <tr><th scope="row">S04</th> <td>Mất mạng khi mở</td> <td>Ẩn bảng điều hành. Nối mạng và chọn Thử lại khôi phục quyền.<div><a data-open="33" href="evidence/w5-staff-offline.png">Ảnh 33</a></div></td></tr>
+          <tr><th scope="row">S05</th> <td>Phiên hết hạn</td> <td>Làm mới đưa về đăng nhập. Tải lại thẻ vẫn yêu cầu đăng nhập.<div><a data-open="34" href="evidence/w5-staff-expired.png">Ảnh 34</a></div></td></tr>
+          <tr><th scope="row">S06</th> <td>Đăng xuất</td> <td>Thu ngân đăng xuất nhận 204. Mã đã bị xóa khỏi thẻ và cơ sở dữ liệu.</td></tr>
+          <tr><th scope="row">S07</th> <td>Nhập sai liên tiếp</td> <td>Lần thứ năm hiển thị thông báo tạm khóa trong 15 phút. MySQL ghi đúng năm lần sai.<div><a data-open="35" href="evidence/w5-staff-locked.png">Ảnh 35</a></div></td></tr>
+        </tbody>
+      </table>
+      <div class="links">Nhật ký <a class="" href="evidence/staff-state.txt" data-log="staff-state">Đăng nhập và xác minh phiên ↗</a></div>
+    </details>
+<details>
+      <summary><span>Bản nháp trên tablet chạy Expo Web</span><small>Đạt 10/10 nhóm</small></summary>
+      <table aria-label="Bản nháp trên tablet chạy Expo Web">
+        <thead><tr><th scope="col">Mã</th><th scope="col">Phạm vi</th><th scope="col">Kết quả thực tế</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">T01</th> <td>Mất mạng khi soạn</td> <td>Sửa được ghi chú từng suất. Sau khi nối mạng, số phiếu bếp vẫn bằng 0.<div><a data-open="36" href="evidence/w5-tablet-offline.png">Ảnh 36</a></div></td></tr>
+          <tr><th scope="row">T02</th> <td>Hai bàn cùng có nháp</td> <td>Khôi phục đúng B01 và B03. Ghi chú còn đủ, chặn yêu cầu tính tiền khi còn nháp.<div><a data-open="37" href="evidence/w5-tablet-two-tables.png">Ảnh 37</a> <a data-open="38" href="evidence/w5-tablet-reopen.png">Ảnh 38</a></div></td></tr>
+          <tr><th scope="row">T03</th> <td>Đổi nhân viên</td> <td>Người khác không thấy nháp. Đăng nhập lại bằng tài khoản ban đầu khôi phục cả hai bàn.<div><a data-open="39" href="evidence/w5-tablet-logout.png">Ảnh 39</a> <a data-open="40" href="evidence/w5-tablet-isolation.png">Ảnh 40</a></div></td></tr>
+          <tr><th scope="row">T04</th> <td>Đổi người phụ trách</td> <td>Khi B01 được chuyển đi, bồi bàn cũ mất quyền mở bàn và chỉ nháp B01 bị loại.</td></tr>
+          <tr><th scope="row">T05</th> <td>Đổi giá và trạm</td> <td>Cả hai suất đều phải được rà soát. Giao diện hiển thị giá mới và tên trạm mới.<div><a data-open="41" href="evidence/w5-tablet-changed.png">Ảnh 41</a></div></td></tr>
+          <tr><th scope="row">T06</th> <td>Máy chủ đã ghi</td> <td>Sau khi tải lại, tra cứu tìm thấy đúng một đợt với một phiếu và hai suất. Không gửi thêm.<div><a data-open="42" href="evidence/w5-tablet-pending.png">Ảnh 42</a> <a data-open="43" href="evidence/w5-tablet-resolved.png">Ảnh 43</a></div></td></tr>
+          <tr><th scope="row">T07</th> <td>Máy chủ chưa ghi</td> <td>Tra cứu nhận 404. Mở lại phải kiểm tra tiếp. Gửi cùng mã và nội dung chỉ tạo thêm một đợt.<div><a data-open="44" href="evidence/w5-tablet-retry.png">Ảnh 44</a></div></td></tr>
+          <tr><th scope="row">T08</th> <td>Bộ nhớ đầy</td> <td>Hiện cảnh báo và khóa gửi. Sau khi có chỗ trống, thao tác thử lưu lại thành công.<div><a data-open="45" href="evidence/w5-tablet-storage.png">Ảnh 45</a></div></td></tr>
+          <tr><th scope="row">T09</th> <td>Hết hạn và tính tiền</td> <td>Đăng nhập lại đúng người vẫn còn nháp. Phiên đã khóa tính tiền chặn gửi thêm và cho bỏ suất.<div><a data-open="46" href="evidence/w5-tablet-billing-lock.png">Ảnh 46</a></div></td></tr>
+          <tr><th scope="row">T10</th> <td>Nháp hỏng</td> <td>Cô lập bản lỗi, hỏi trước khi xóa. Hai đợt đã ghi trên máy chủ vẫn còn nguyên.<div><a data-open="47" href="evidence/w5-tablet-corrupt.png">Ảnh 47</a></div></td></tr>
+        </tbody>
+      </table>
+      <div class="links">Nhật ký <a class="" href="evidence/tablet-state.txt" data-log="tablet-state">Bản nháp gọi món trên tablet ↗</a></div>
+    </details>
+<details>
+      <summary><span>Hồi quy giao diện khách hàng</span><small>Đạt 10/10 nhóm</small></summary>
+      <table aria-label="Hồi quy giao diện khách hàng">
+        <thead><tr><th scope="col">Mã</th><th scope="col">Phạm vi</th><th scope="col">Kết quả thực tế</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">K01</th> <td>Bố cục Web</td> <td>Bốn trang khách hiển thị ở 360 và 1366 px, không tràn ngang.</td></tr>
+          <tr><th scope="row">K02</th> <td>Thực đơn Web</td> <td>Thử tải lại sau lỗi mạng, lọc món còn bán, xem kết quả trống và xóa bộ lọc.</td></tr>
+          <tr><th scope="row">K03</th> <td>Dữ liệu món</td> <td>Giờ phục vụ và 44 giá bán, trạng thái món khớp API. Tìm được món bằng từ khóa không dấu.<div><a data-open="48" href="evidence/customer-web-menu.png">Ảnh 48</a></div></td></tr>
+          <tr><th scope="row">K04</th> <td>Lịch đặt</td> <td>Tải lại được lịch. Khi điện thoại sai, giữ các trường khác.</td></tr>
+          <tr><th scope="row">K05</th> <td>Bàn 8 người</td> <td>Từ chối lượt thứ hai cùng giờ 18 giờ 30 khi đã hết bàn đủ chỗ. Vẫn sửa được biểu mẫu.<div><a data-open="49" href="evidence/customer-web-no-table.png">Ảnh 49</a></div></td></tr>
+          <tr><th scope="row">K06</th> <td>Tra cứu và hủy</td> <td>Giữ lượt khi khách đổi ý. Đọc lại kết quả sau khi mất phản hồi hủy. Từ chối số điện thoại sai.</td></tr>
+          <tr><th scope="row">K07</th> <td>Thực đơn Expo Web</td> <td>Tải lại, tìm không dấu, ẩn món hết và xóa bộ lọc thành công.</td></tr>
+          <tr><th scope="row">K08</th> <td>Tạo lượt Expo Web</td> <td>Chặn số sai. Khi mất phản hồi, cùng mã yêu cầu trả 200 và đúng mã đặt bàn.<div><a data-open="50" href="evidence/customer-expo-retry.png">Ảnh 50</a></div></td></tr>
+          <tr><th scope="row">K09</th> <td>Ứng dụng sang Web</td> <td>Đặt bằng Expo Web, tra cứu và hủy trên Web. Ứng dụng nhận trạng thái mới khi quay lại.</td></tr>
+          <tr><th scope="row">K10</th> <td>Web sang ứng dụng</td> <td>Đặt trên Web, từ chối điện thoại sai và hủy bằng Expo Web. Hai kênh cùng hiện đã hủy.</td></tr>
+        </tbody>
+      </table>
+      <div class="links">Nhật ký <a class="" href="evidence/customer-results.txt" data-log="customer-results">Hồi quy ứng dụng khách ↗</a></div>
+    </details>
+<details>
+      <summary><span>Hồi quy Web nhân viên và tablet</span><small>Đạt 13/13 nhóm</small></summary>
+      <table aria-label="Hồi quy Web nhân viên và tablet">
+        <thead><tr><th scope="col">Mã</th><th scope="col">Phạm vi</th><th scope="col">Kết quả thực tế</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">N01</th> <td>Lễ tân</td> <td>Lọc lịch theo tên, giờ và trạng thái. Tiếp nhận khách tại B03 và kiểm tra phân quyền.<div><a data-open="59" href="evidence/staff-reception.png">Ảnh 59</a> <a data-open="67" href="evidence/staff-reception-390.png">Ảnh 67</a></div></td></tr>
+          <tr><th scope="row">N02</th> <td>Bếp</td> <td>Giới hạn theo trạm, lọc phiếu, xem ghi chú, cập nhật từng suất và báo sự cố.<div><a data-open="60" href="evidence/staff-kds.png">Ảnh 60</a> <a data-open="68" href="evidence/staff-kds-390.png">Ảnh 68</a></div></td></tr>
+          <tr><th scope="row">N03</th> <td>Quản lý</td> <td>Duyệt hủy, đổi trạm, dừng trạm và đổi giá. Giữ giá đã chốt cho suất cũ.<div><a data-open="61" href="evidence/staff-manager.png">Ảnh 61</a> <a data-open="62" href="evidence/staff-approval.png">Ảnh 62</a> <a data-open="63" href="evidence/staff-menu.png">Ảnh 63</a> <a data-open="64" href="evidence/staff-stations.png">Ảnh 64</a> <a data-open="69" href="evidence/staff-manager-390.png">Ảnh 69</a></div></td></tr>
+          <tr><th scope="row">N04</th> <td>Yêu cầu tính tiền</td> <td>Chặn hóa đơn khi còn suất chưa xử lý. Hủy yêu cầu, tiếp tục phiếu cũ và mở lại trạm.</td></tr>
+          <tr><th scope="row">N05</th> <td>Thu ngân</td> <td>Hóa đơn 784.000 đồng, khách đưa 800.000 đồng, trả 16.000 đồng. Ghi nhận khiếu nại và đối chiếu chuyển khoản.<div><a data-open="65" href="evidence/staff-cashier.png">Ảnh 65</a> <a data-open="66" href="evidence/staff-paid.png">Ảnh 66</a> <a data-open="70" href="evidence/staff-cashier-390.png">Ảnh 70</a></div></td></tr>
+          <tr><th scope="row">N06</th> <td>Đóng phiên</td> <td>Dọn và trả bàn. Đóng không thu tiền không tạo thêm hóa đơn. Giữ đúng 2 hóa đơn, 2 giao dịch.</td></tr>
+          <tr><th scope="row">B01</th> <td>Nháp mất mạng</td> <td>Vẫn sửa được nháp. Kết nối lại chưa tạo đợt ở bếp.<div><a data-open="51" href="evidence/waiter-offline.png">Ảnh 51</a></div></td></tr>
+          <tr><th scope="row">B02</th> <td>Soạn món</td> <td>Kiểm tra vai trò, 44 món, bộ lọc, tình trạng bán, cảnh báo dị ứng, bỏ suất và lưu theo phiên.<div><a data-open="52" href="evidence/waiter-draft.png">Ảnh 52</a></div></td></tr>
+          <tr><th scope="row">B03</th> <td>Gửi 5 suất</td> <td>Ba trạm nhận phiếu. Tra cứu sau khi mất phản hồi tìm thấy một đợt duy nhất.<div><a data-open="53" href="evidence/waiter-review.png">Ảnh 53</a> <a data-open="54" href="evidence/waiter-unknown.png">Ảnh 54</a></div></td></tr>
+          <tr><th scope="row">B04</th> <td>Trạm dừng</td> <td>Bếp nóng dừng nhận món. Đợt mới bị từ chối, nháp còn sửa được và các phiếu cũ còn nguyên.<div><a data-open="55" href="evidence/waiter-station.png">Ảnh 55</a></div></td></tr>
+          <tr><th scope="row">B05</th> <td>Gửi lại</td> <td>Ngắt trước khi ghi, tra cứu nhận 404. Gửi lại cùng mã và nội dung chỉ tạo thêm một đợt.</td></tr>
+          <tr><th scope="row">B06</th> <td>Phục vụ và thu tiền</td> <td>Hai đợt có suất hủy trực tiếp và suất hủy qua duyệt. Bốn suất đã phục vụ tạo hóa đơn 586.000 đồng.<div><a data-open="56" href="evidence/waiter-status.png">Ảnh 56</a></div></td></tr>
+          <tr><th scope="row">B07</th> <td>Bàn chờ dọn</td> <td>Ở chiều rộng 390 px, xác nhận dọn xong mới trả bàn về trạng thái sẵn sàng.<div><a data-open="57" href="evidence/waiter-narrow.png">Ảnh 57</a> <a data-open="58" href="evidence/waiter-cleaning.png">Ảnh 58</a></div></td></tr>
+        </tbody>
+      </table>
+      <div class="links">Nhật ký <a class="" href="evidence/staff-results.txt" data-log="staff-results">Hồi quy Web nhân viên ↗</a><a class="" href="evidence/waiter-results.txt" data-log="waiter-results">Hồi quy tablet bồi bàn ↗</a></div>
+    </details>
+<details>
+      <summary><span>Điện thoại và tablet Android giả lập</span><small>Đạt 8/8 bước</small></summary>
+      <table aria-label="Điện thoại và tablet Android giả lập">
+        <thead><tr><th scope="col">Mã</th><th scope="col">Phạm vi</th><th scope="col">Kết quả thực tế</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A01</th> <td>Điện thoại, 14/12</td> <td>Bấm Quay lại khi đang nhập. Ứng dụng hỏi trước khi bỏ biểu mẫu và cho tiếp tục nhập.<div><a data-open="02" href="evidence/android-guest-back.png">Ảnh 02</a></div></td></tr>
+          <tr><th scope="row">A02</th> <td>Điện thoại, 14/12</td> <td>Chặn số 123. Sau khi sửa và buộc đóng ứng dụng, khôi phục đủ năm trường của nhóm 4 khách.<div><a data-open="01" href="evidence/android-guest-invalid.png">Ảnh 01</a> <a data-open="03" href="evidence/android-guest-restored.png">Ảnh 03</a></div></td></tr>
+          <tr><th scope="row">A03</th> <td>Điện thoại, 14/12</td> <td>Mã SM-QWR1P1DG giữ nguyên khi thử lại sau lúc mất phản hồi. MySQL có đúng một lượt đặt.<div><a data-open="04" href="evidence/android-guest-review.png">Ảnh 04</a> <a data-open="05" href="evidence/android-guest-pending.png">Ảnh 05</a> <a data-open="06" href="evidence/android-guest-reopened.png">Ảnh 06</a> <a data-open="07" href="evidence/android-guest-receipt.png">Ảnh 07</a></div></td></tr>
+          <tr><th scope="row">A04</th> <td>Tablet, 14/12</td> <td>Ngắt mạng khi đã tải bàn. Sửa được hai ghi chú riêng và hiển thị trạng thái đã lưu trên thiết bị.<div><a data-open="08" href="evidence/android-tablet-session.png">Ảnh 08</a> <a data-open="09" href="evidence/android-tablet-offline.png">Ảnh 09</a></div></td></tr>
+          <tr><th scope="row">A05</th> <td>Tablet, 14/12</td> <td>Mở lại khi mất mạng chưa hiện bàn. Sau khi xác minh phiên, cả hai suất trở lại. Bếp có 0 phiếu.<div><a data-open="10" href="evidence/android-tablet-offline-start.png">Ảnh 10</a> <a data-open="11" href="evidence/android-tablet-restored.png">Ảnh 11</a> <a data-open="12" href="evidence/android-tablet-resume.png">Ảnh 12</a> <a data-open="13" href="evidence/android-tablet-notes.png">Ảnh 13</a></div></td></tr>
+          <tr><th scope="row">A06</th> <td>Tablet, 14/12</td> <td>Ngắt phản hồi đầu. Hai lần gửi nhận 201 và 200, tạo một đợt, hai phiếu, hai suất tổng 328.000 đồng.<div><a data-open="14" href="evidence/android-tablet-review.png">Ảnh 14</a> <a data-open="15" href="evidence/android-tablet-replay.png">Ảnh 15</a></div></td></tr>
+          <tr><th scope="row">A07</th> <td>Tablet, 15/12</td> <td>Giữ gián đoạn sau khi ghi. Khởi động lại và tra cứu nhận 200. Giữ đúng một đợt, một phiếu, một suất 119.000 đồng.<div><a data-open="16" href="evidence/android-tablet-recheck-review.png">Ảnh 16</a> <a data-open="17" href="evidence/android-tablet-pending.png">Ảnh 17</a> <a data-open="18" href="evidence/android-tablet-reopened.png">Ảnh 18</a> <a data-open="19" href="evidence/android-tablet-check-key.png">Ảnh 19</a> <a data-open="20" href="evidence/android-tablet-resolved.png">Ảnh 20</a></div></td></tr>
+          <tr><th scope="row">A08</th> <td>Tablet, 15/12</td> <td>Chủ động cho mã phiên hết hạn. Tải lại danh sách nhận 401 và trở về đăng nhập.<div><a data-open="21" href="evidence/android-tablet-expired.png">Ảnh 21</a></div></td></tr>
+        </tbody>
+      </table>
+      <div class="links">Nhật ký <a class="" href="evidence/android-mysql.txt" data-log="android-mysql">Đặt bàn và gọi hai suất tại B03 ↗</a><a class="" href="evidence/android-recovery.txt" data-log="android-recovery">Khôi phục đợt gọi và hết phiên ↗</a></div>
+    </details>
+  </section>
+  <section class="area lined" id="nhat-ky" aria-labelledby="logs-title">
+    <span class="eyebrow">03 / Đối chiếu</span>
+    <h2 id="logs-title">Nhật ký kiểm thử</h2>
+    <p>Hai lần thử Android tại B03 dùng dữ liệu riêng. Ngày 14/12 có hai suất tổng 328.000 đồng. Ngày 15/12 có một suất 119.000 đồng.</p>
+    <div class="logs"><a class="log" href="evidence/automated-tests.txt" data-log="automated-tests"><span><small>52 ca · TXT</small>Máy chủ và MySQL</span><b aria-hidden="true">↗</b></a>
+<template id="text-automated-tests" data-title="Máy chủ và MySQL">
+&gt; dineflow-sanmi@0.1.0 test:smoke
+&gt; node --experimental-sqlite --test --test-concurrency=1 services/api/test/server.test.mjs services/api/test/reservations.test.mjs services/api/test/operations.test.mjs services/api/test/menu.test.mjs services/api/test/import-sqlite.test.mjs services/api/test/dining.test.mjs
+
+✔ AC-SRS-005/006 two batches, separate portions, three station tickets and one MySQL bill (3202.8805ms)
+✔ AC-SRS-007/013 station isolation, transition order and waiter ownership (3120.2044ms)
+✔ AC-SRS-008 request replay via different pools, lookup and reassignment (2892.8281ms)
+✔ R-19 stopped station rejects whole batch, prior ticket remains actionable (3210.655ms)
+✔ AC-SRS-011 updated menu visible to customers, previous price immutable after reconnect (3622.6677ms)
+✔ FR-ORD-004/005 validate portions, sold-out items, key, version and note length (3026.7589ms)
+✔ R-20 reroute pending portion once with audit, no duplication after preparation (3447.4433ms)
+✔ AC-SRS-010/014 cancellation approval and rejection, direct cancellation excluded from total (3008.4796ms)
+✔ R-21 issue blocks billing, locks new orders until resolved, no zero bill (3746.5086ms)
+✔ FR-BIL-006 billing cancellation voids old bill, reopen and recalculate (4298.871ms)
+✔ AC-SRS-009/015 concurrent cash payments across two pools and change (3201.8016ms)
+✔ AC-SRS-015/020 verified manual transfer, linked complaint preserves paid bill (2835.5838ms)
+✔ AC-SRS-016/017 no charge, only assigned waiter releases table and permits next walk-in (2526.5562ms)
+✔ R-29 cleaned check-in releases its reservation interval without losing booking history (4277.8014ms)
+✔ FR-TAB-005 a locked or flagged waiter cannot take a new assignment (2526.0801ms)
+✔ W5-06 FR-ORD-010 a station change at the same price rolls back the entire stale draft (2670.4905ms)
+✔ W5-07 AC-SRS-008 recovered request keeps its original key, product version and batch after menu change (2565.8966ms)
+✔ W5-08 FR-ORD-010 reject invalid draft versions and deny a former waiter after reassignment (2714.3144ms)
+(node:4620) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ SQLite 001 imports into MySQL, keeping existing reservation codes and idempotency (2240.3188ms)
+✔ SQLite 002 import preserves operational links and rolls back incompatible data (4744.2412ms)
+✔ FR-RES-001: customer catalog uses all Web categories, dishes and existing assets (73.7917ms)
+✔ FR-ADM-001: employee auth enforces role, expiration and logout (2624.6246ms)
+✔ FR-ADM-004: five bad credentials persist a fifteen-minute lock (3064.7858ms)
+✔ FR-ADM-003: a flagged or disabled account cannot enter protected routes (2666.1071ms)
+✔ FR-ADM-002: demo accounts are created only through explicit configuration (2364.6244ms)
+✔ AC-SRS-003 and AC-SRS-013: concurrent check-in creates one assigned session and waiter visibility follows assignment (2881.5127ms)
+✔ FR-TAB-003: growth reallocates only to a sufficient free table and invalid assignments roll back (2545.7583ms)
+✔ FR-TAB-002 and FR-TAB-004: walk-in skips reservations, deduplicates, and rejects simultaneous opens of one table (2840.773ms)
+✔ FR-RES-007: late reservations retain their table until an audited receptionist decision (3797.7242ms)
+✔ FR-RES-008: Web and Mobile share lookup and cancellation in both directions (2573.9421ms)
+✔ MySQL migrations and demo seed can reopen concurrently without duplicate rows or lost sessions (2715.4264ms)
+✔ booking and walk-in through separate MySQL pools cannot overlap on the last table (2592.3142ms)
+✔ W5-01 NFR-SEC-003 restore from the server without returning a credential or extending the session (2641.4684ms)
+✔ W5-02 FR-ADM-003 mandatory password replacement revokes every previous session and logs no secrets (2851.8565ms)
+✔ W5-03 FR-ADM-003 reject missing, short, reused and oversized replacements without changing credentials (2689.7775ms)
+✔ W5-04 FR-ADM-004 login and password change share the lock, existing session stays revoked after unlock (3248.8466ms)
+✔ W5-05 FR-ADM-003 concurrent replacement uses the current password once (3175.0797ms)
+✔ reservation config exposes the dining policy and a usable booking window (3119.9652ms)
+✔ AC-SRS-021 reserves and verifies lookup without exposing internal fields (2517.1841ms)
+✔ FR-RES-003 allocates enough-capacity tables without wasting larger ones (2325.7671ms)
+✔ AC-SRS-002 contention leaves one winner and the cleanup interval blocks overlap (1990.7214ms)
+✔ AC-SRS-023 retries return the original booking and reject changed contents (1512.7125ms)
+✔ FR-RES-005 cancellation releases the slot and can safely be repeated (1504.5206ms)
+✔ FR-RES-007 a late booking needs reception attention and still holds the table (1474.9425ms)
+✔ FR-RES-005 rejects cancellation after check-in or a no-show (1537.6776ms)
+✔ reservation and replay state survive shutdown and reopening the database (1786.9129ms)
+✔ validates the reservation JSON, request key, contact, date, time, and guest count (2143.355ms)
+✔ the local browser reservation preflight permits JSON and the idempotency header (2219.0456ms)
+✔ health endpoint reports skeleton mode (52.8173ms)
+✔ info route identifies SANMI; unknown route returns 404 (18.5712ms)
+✔ allows Expo web on loopback without opening CORS to arbitrary origins (15.2157ms)
+✔ serves the customer pages on the API origin with an explicit mode (34.6305ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133659.1341
+</template>
+<a class="log" href="evidence/state-tests.txt" data-log="state-tests"><span><small>15 ca · TXT</small>Trạng thái và dữ liệu cục bộ</span><b aria-hidden="true">↗</b></a>
+<template id="text-state-tests" data-title="Trạng thái và dữ liệu cục bộ">
+&gt; dineflow-sanmi@0.1.0 test:state
+&gt; node --experimental-strip-types --test docs/week-05/test/state.test.mjs
+
+(node:17992) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///&lt;repo&gt;/apps/shared/session.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to &lt;repo&gt;\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17992) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///&lt;repo&gt;/apps/customer-mobile/bookingState.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to &lt;repo&gt;\apps\customer-mobile\package.json.
+(node:17992) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///&lt;repo&gt;/apps/waiter-mobile/draftStore.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to &lt;repo&gt;\apps\waiter-mobile\package.json.
+✔ C01 FR-RES-002 reject bad phone placement and lengths, allow domestic and international notation (1.7924ms)
+✔ C02 FR-RES-002 reject invalid fields and a slot that elapsed on the review screen (3.2428ms)
+✔ C03 unfinished guest form expires after 24 hours, uncertain booking still uses its original key (1.1369ms)
+✔ C04 guest form skips damaged values and a slow edit cannot resurrect a cleared form (28.3682ms)
+✔ C05 FR-ORD-002 persist portions and independent notes without credentials, contact, image or menu descriptions (0.9083ms)
+✔ C06 FR-ORD-007 changes and deletion are isolated by dining session, even if a table number is reused (0.2897ms)
+✔ C07 ERR-05 persist a pending request but never trust a previous 404 across restarts (0.2318ms)
+✔ C08 AC-SRS-012 60 portions and 240 Vietnamese characters per note survive a disk round trip (0.5654ms)
+✔ C09 invalid draft records are quarantined without silently posting or overwriting (1.5612ms)
+✔ C10 FR-ORD-001 drafts are partitioned by API and waiter (0.8531ms)
+✔ C11 delayed write, quota failure, retry and stale editor do not replace a newer draft (26.7731ms)
+✔ C12 session recovery checks server role, never restores a password or trusts a cached identity (2.7347ms)
+✔ C13 NFR-REL-002 offline start keeps identity hidden, retry revalidates, 401 and logout clear local access (5.0958ms)
+✔ C14 expired credentials fail closed, stale login result cannot undo logout (23.9902ms)
+✔ C15 FR-ADM-003 client verifies length, reuse and matching confirmation (0.6114ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 337.5949
+</template>
+<a class="log" href="evidence/guest-state.txt" data-log="guest-state"><span><small>9 nhóm · TXT</small>Đặt bàn trên Web và Expo Web</span><b aria-hidden="true">↗</b></a>
+<template id="text-guest-state" data-title="Đặt bàn trên Web và Expo Web">DineFlow • guest • Chromium 158.0.8127.109 • 390 × 844
+PASS G01 FR-RES-001 Web giữ nhóm món, từ khóa và bộ lọc sau F5, xóa bộ lọc về 44 món.
+PASS G02 FR-RES-002/004 Chặn mã, điện thoại sai, giữ biểu mẫu và không tạo lượt đặt.
+PASS G03 NFR-USE-003 Web khôi phục đủ năm trường sau F5, tiếp tục nhập mà chưa giữ bàn.
+PASS G04 AC-SRS-023 Web mất phản hồi sau ghi, F5 không tự đặt, thử lại HTTP 200 và một lượt trong MySQL.
+PASS G05 Customer Expo Web giữ bộ lọc và biểu mẫu, xác nhận bỏ xóa dữ liệu sau khi tải lại.
+PASS G06 AC-SRS-023 Expo Web chặn hai lỗi, khôi phục mã yêu cầu sau F5, chỉ có một bản ghi mới.
+PASS G07 FR-RES-008 Khi trở lại phiếu, ứng dụng đọc trạng thái đã hủy từ máy chủ và xóa bản nháp.
+PASS G08 Web hết dung lượng khi lưu mã, chặn POST, khôi phục lưu trữ rồi xác nhận đúng một lượt.
+PASS G09 Expo Web chặn POST khi chưa lưu được mã, giữ biểu mẫu và tạo đúng một lượt sau khi thử lại.
+Đạt 9/9 nhóm, không có lỗi JavaScript chưa xử lý.
+</template>
+<a class="log" href="evidence/staff-state.txt" data-log="staff-state"><span><small>7 nhóm · TXT</small>Đăng nhập và xác minh phiên</span><b aria-hidden="true">↗</b></a>
+<template id="text-staff-state" data-title="Đăng nhập và xác minh phiên">DineFlow • staff • Chromium 158.0.8127.109 • 1366 × 900
+PASS S01 AC-SRS-013 Tài khoản bồi bàn không được giữ phiên trên Web nhân viên.
+PASS S02 FR-ADM-003 Đổi mật khẩu bắt buộc, chặn xác nhận lệch, lưu một sự kiện và yêu cầu đăng nhập lại.
+PASS S03 NFR-SEC-003 F5 phục hồi phiên lễ tân qua máy chủ, không lưu mật khẩu.
+PASS S04 NFR-REL-002 Mất mạng khi mở lại không lộ bảng điều hành, thử lại phục hồi quyền.
+PASS S05 FR-ADM-002 Phiên hết hạn khi đang làm việc đưa về đăng nhập, F5 không vào lại.
+PASS S06 Đăng xuất thu ngân xóa phiên của thẻ trình duyệt và thu hồi quyền ở MySQL.
+PASS S07 FR-ADM-004 Sau năm lần nhập sai, Web hiển thị khóa tạm 15 phút.
+Đạt 7/7 nhóm, không có lỗi JavaScript chưa xử lý.
+</template>
+<a class="log" href="evidence/tablet-state.txt" data-log="tablet-state"><span><small>10 nhóm · TXT</small>Bản nháp gọi món trên tablet</span><b aria-hidden="true">↗</b></a>
+<template id="text-tablet-state" data-title="Bản nháp gọi món trên tablet">DineFlow • tablet • Chromium 158.0.8127.109 • 1280 × 860
+PASS T01 FR-ORD-010 Mất mạng vẫn sửa hai suất riêng, quay lại nháp, nối mạng chưa có phiếu bếp.
+PASS T02 FR-ORD-002/007 F5 phục hồi đúng bàn B01 và B03, giữ ghi chú và chặn tính tiền khi còn nháp.
+PASS T03 AC-SRS-013 Đổi người dùng không lộ nháp, đăng nhập lại đúng tài khoản phục hồi đủ hai bàn.
+PASS T04 FR-ORD-001 Chuyển B01 cho người khác làm mất quyền xem, loại đúng bản nháp cũ của B01.
+PASS T05 FR-ORD-010 Đổi giá và trạm yêu cầu rà soát cả hai suất trước khi gửi.
+PASS T06 ERR-05 Sau mất phản hồi và F5, tra cứu tìm đúng 1 đợt, 1 phiếu, 2 suất, không gửi lại.
+PASS T07 AC-SRS-008 Ngắt trước khi lưu, 404, F5 phải tra lại, chủ động gửi cùng mã và nội dung chỉ thêm một đợt.
+PASS T08 NFR-USE-003 Mô phỏng hết dung lượng, cảnh báo và chặn gửi, lưu lại thành công sau khi gỡ lỗi.
+PASS T09 FR-ORD-010 Hết phiên đăng nhập vẫn giữ nháp đúng người, khóa tính tiền chặn gửi thêm và cho bỏ suất.
+PASS T10 Cách ly dữ liệu cục bộ hỏng, chỉ xóa khi xác nhận, giữ nguyên hai đợt chính thức.
+Đạt 10/10 nhóm, không có lỗi JavaScript chưa xử lý.
+</template>
+<a class="log" href="evidence/customer-results.txt" data-log="customer-results"><span><small>10 nhóm · TXT</small>Hồi quy ứng dụng khách</span><b aria-hidden="true">↗</b></a>
+<template id="text-customer-results" data-title="Hồi quy ứng dụng khách">msedge 159.0.4402.55 Customer Web and Expo Web, date 2026-12-20
+PASS NFR-USE-002 360×800 + 1366×900, 4 pages without horizontal overflow
+PASS FR-RES-001 Web retry after lost menu response, availability filter, empty state and reset
+PASS FR-RES-001 Web matches API for 44 prices/statuses, shared hours, unaccented cuisine search
+PASS FR-RES-002 Web calendar retry, invalid phone rejected, other fields preserved
+PASS FR-RES-003 Web no second 8-person table at 18:30, editing preserves draft
+PASS FR-RES-004/005 Web keep, refresh, reconcile cancellation after lost reply, reject wrong phone
+PASS FR-RES-001 Expo Web menu retry, unaccented search, sold-out item excluded, filter reset
+PASS AC-SRS-023 Expo Web invalid phone rejected, lost creation response replayed as HTTP 200, same key and code
+PASS AC-SRS-021 Expo Web → Web booking, lookup, cancel and refresh on tab re-entry
+PASS AC-SRS-021 Web → Expo Web wrong phone rejected, cancel reply lost, both clients refresh to canceled
+</template>
+<a class="log" href="evidence/waiter-results.txt" data-log="waiter-results"><span><small>7 nhóm · TXT</small>Hồi quy tablet bồi bàn</span><b aria-hidden="true">↗</b></a>
+<template id="text-waiter-results" data-title="Hồi quy tablet bồi bàn">Chromium 158.0.8127.109 · Expo Web 1280×900, 390×844 · QA API 127.0.0.1:5002
+PASS AC-SRS-012 | offline draft editable, no KDS batch on reconnect
+PASS FR-ORD-001–004, 007 | role guard, 44 products, search, filters, unavailable, remove, allergy, session draft
+PASS AC-SRS-006/008 | 5 portions to 3 stations, lost post-commit response, GET recovered exactly 1 batch
+PASS ERR-04 | disabled HOT rejected next batch, retained editable draft and previous tickets
+PASS ERR-05, AC-SRS-008 | aborted before commit, GET 404, same key and body retry created one more batch
+PASS AC-SRS-005/007/010 | two batches, direct and approved cancellations, billing lock, four served, one bill VND 586000
+PASS AC-SRS-017 | responsive 390px, paid session awaiting clean-up, released after confirmation
+PASS 7/7 groups, no uncaught browser errors
+</template>
+<a class="log" href="evidence/staff-results.txt" data-log="staff-results"><span><small>6 nhóm · TXT</small>Hồi quy Web nhân viên</span><b aria-hidden="true">↗</b></a>
+<template id="text-staff-results" data-title="Hồi quy Web nhân viên">✔ SANMI week 4 · Web nhân viên trên MySQL (12286.7357ms)
+ℹ PASS AC-SRS-003, 013 · lọc tên, giờ, trạng thái, check-in, mở B03, phân quyền
+ℹ PASS AC-SRS-006, 007, 013 · KDS giới hạn HOT, bộ lọc, ghi chú, trạng thái từng suất, báo lỗi bếp
+ℹ PASS AC-SRS-010, 011, R-19, R-20 · quản lý duyệt hủy, đổi trạm, dừng trạm, sửa giá, giá chốt giữ nguyên
+ℹ PASS FR-BIL-001, 006, FR-KIT-006 · chặn hóa đơn còn suất, hủy tính tiền, chế biến phiếu cũ, mở lại trạm
+ℹ PASS AC-SRS-005, 010, 015, 020 · 784000 VND, khách đưa 800000, thừa 16000, khiếu nại, chuyển khoản có đối chiếu
+ℹ PASS AC-SRS-016, 017 · chờ dọn → sẵn sàng, khách vãng lai và đóng không thu, 2 hóa đơn và 2 giao dịch. Giao diện 390 và 1366 px.
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13504.766
+</template>
+<a class="log" href="evidence/android-mysql.txt" data-log="android-mysql"><span><small>14/12 · TXT</small>Đặt bàn và gọi hai suất tại B03</span><b aria-hidden="true">↗</b></a>
+<template id="text-android-mysql" data-title="Đặt bàn và gọi hai suất tại B03">14/12/2026 · Android API 36 · MySQL 9.2.0 · B03
+Đã lược các yêu cầu GET lặp lại khi tự làm mới danh sách và chi tiết bàn.
+
+Android QA ready B03 guests 4
+GET /api/v1/reservations/config 200
+GET /api/v1/reservations/config 200
+MySQL {"totals":{"bookings":0,"batches":0,"tickets":0,"portions":0},"bookings":[],"orders":[]}
+GET /api/v1/reservations/config 200
+GET /api/v1/reservations/config 200
+POST /api/v1/reservations 201
+Disconnected after commit /api/v1/reservations
+MySQL {"totals":{"bookings":1,"batches":0,"tickets":0,"portions":0},"bookings":[{"code":"SM-QWR1P1DG","date":"2026-12-14","time":"18:30","guests":4,"status":"confirmed"}],"orders":[]}
+GET /api/v1/reservations/config 200
+POST /api/v1/reservations 200
+MySQL {"totals":{"bookings":1,"batches":0,"tickets":0,"portions":0},"bookings":[{"code":"SM-QWR1P1DG","date":"2026-12-14","time":"18:30","guests":4,"status":"confirmed"}],"orders":[]}
+POST /api/v1/auth/login 200
+MySQL {"totals":{"bookings":1,"batches":0,"tickets":0,"portions":0},"bookings":[{"code":"SM-QWR1P1DG","date":"2026-12-14","time":"18:30","guests":4,"status":"confirmed"}],"orders":[]}
+GET /api/v1/auth/session 200
+POST /api/v1/waiter/sessions/1/order-batches 201
+Disconnected after commit /api/v1/waiter/sessions/1/order-batches
+POST /api/v1/waiter/sessions/1/order-batches 200
+MySQL {"totals":{"bookings":1,"batches":1,"tickets":2,"portions":2},"bookings":[{"code":"SM-QWR1P1DG","date":"2026-12-14","time":"18:30","guests":4,"status":"confirmed"}],"orders":[{"batch":1,"name":"Bulgogi","note":"It ngot","amount":189000,"station":"HOT"},{"batch":1,"name":"Kimchi jjigae","note":"It cay","amount":139000,"station":"NOODLE"}]}
+</template>
+<a class="log" href="evidence/android-recovery.txt" data-log="android-recovery"><span><small>15/12 · TXT</small>Khôi phục đợt gọi và hết phiên</span><b aria-hidden="true">↗</b></a>
+<template id="text-android-recovery" data-title="Khôi phục đợt gọi và hết phiên">15/12/2026 · Android API 36 · MySQL 9.2.0 · B03 · Cơ sở thử độc lập mới
+Đã lược các yêu cầu GET lặp lại khi tự làm mới danh sách và chi tiết bàn.
+Phiên cũ bị từ chối. Lần đầu nhập thiếu mật khẩu trên giả lập nhận 401, nhập lại đủ nhận 200.
+
+Android QA ready B03 guests 4
+GET /api/v1/auth/session 401
+POST /api/v1/auth/logout 401
+POST /api/v1/auth/login 401
+POST /api/v1/auth/login 200
+MySQL {"totals":{"bookings":0,"batches":0,"tickets":0,"portions":0},"bookings":[],"orders":[]}
+POST /api/v1/waiter/sessions/1/order-batches 201
+Disconnected after commit /api/v1/waiter/sessions/1/order-batches interrupt-order
+Disconnected before server on a retry
+MySQL {"totals":{"bookings":0,"batches":1,"tickets":1,"portions":1},"bookings":[],"orders":[{"batch":1,"name":"Tteokbokki","note":"","amount":119000,"station":"HOT"}]}
+GET /api/v1/auth/session 200
+GET /api/v1/waiter/sessions/1/order-batches/requests/[key] 200
+MySQL {"totals":{"bookings":0,"batches":1,"tickets":1,"portions":1},"bookings":[],"orders":[{"batch":1,"name":"Tteokbokki","note":"","amount":119000,"station":"HOT"}]}
+Expired waiter session in QA
+MySQL {"totals":{"bookings":0,"batches":1,"tickets":1,"portions":1},"bookings":[],"orders":[{"batch":1,"name":"Tteokbokki","note":"","amount":119000,"station":"HOT"}]}
+GET /api/v1/waiter/sessions 401
+POST /api/v1/auth/logout 401
+MySQL {"totals":{"bookings":0,"batches":1,"tickets":1,"portions":1},"bookings":[],"orders":[{"batch":1,"name":"Tteokbokki","note":"","amount":119000,"station":"HOT"}]}
+</template>
+<a class="log" href="evidence/build-results.txt" data-log="build-results"><span><small>8 bước · TXT</small>Kiểm tra mã và xuất gói ứng dụng</span><b aria-hidden="true">↗</b></a>
+<template id="text-build-results" data-title="Kiểm tra mã và xuất gói ứng dụng">Node.js v24.13.0 · win32 · x64
+PASS customer-typecheck · 3258 ms
+PASS waiter-typecheck · 3746 ms
+PASS staff-lint · 995 ms
+PASS staff-web · 2417 ms
+&lt;qa&gt;/staff-web/assets/index-qs7BJVh1.js   267.35 kB │ gzip: 81.63 kB
+✓ built in 351ms
+PASS customer-web · 8652 ms
+Web Bundled 1684ms apps\customer-mobile\index.ts (260 modules)
+_expo/static/js/web/index-5fb22094f147d587354372737052b956.js (543KB)
+PASS customer-android · 11957 ms
+Android Bundled 7824ms apps\customer-mobile\index.ts (628 modules)
+_expo/static/js/android/index-b13329ef2b22c7fcc374bcd4bac4dec1.hbc (1.6MB)
+PASS waiter-web · 6590 ms
+Web Bundled 1922ms apps\waiter-mobile\index.ts (238 modules)
+_expo/static/js/web/index-d0dab83032c895ee66e2d0a96efa8772.js (499KB)
+PASS waiter-android · 11146 ms
+Android Bundled 6898ms apps\waiter-mobile\index.ts (629 modules)
+_expo/static/js/android/index-505f4441a9dbb20f980bba9aa6720878.hbc (1.6MB)
+</template>
+<a class="log" href="evidence/local-web.txt" data-log="local-web"><span><small>7 trang · TXT</small>Kiểm tra bổ sung trên máy phát triển</span><b aria-hidden="true">↗</b></a>
+<template id="text-local-web" data-title="Kiểm tra bổ sung trên máy phát triển">15/12/2026 · Kiểm tra bổ sung trên máy phát triển · Chrome
+Các trang local dùng dữ liệu demo. Bài thử có đăng nhập trên tablet trỏ vào MySQL kiểm thử riêng.
+Các bước đối chiếu này được ghi riêng, không cộng vào 49 nhóm duyệt tự động.
+
+week5-state [ 'heroImage', 'categories' ]
+Trang chủ PASS
+Thực đơn PASS
+Đặt bàn PASS
+Tra cứu PASS
+Web nhân viên PASS
+Tablet PASS
+Ứng dụng khách PASS
+OK 7 pages
+PASS Expo Web phát triển · Tablet đăng nhập với API kiểm thử riêng, soạn nháp, tải lại, khôi phục ghi chú và gửi một suất tới đúng một phiếu bếp. Không có lỗi console hoặc ngoại lệ JavaScript.
+</template></div>
+  </section>
+</main>
+<footer><div class="shell"><span>SANMI · DineFlow <span class="mid">/</span> Tuần 5</span><a href="#dau-trang">Về đầu trang ↑</a></div></footer>
+<dialog id="viewer" aria-labelledby="viewtitle">
+  <div class="dialogbox">
+    <div class="viewbar">
+      <div aria-live="polite"><small id="position"></small><h2 id="viewtitle"></h2></div>
+      <button type="button" id="close" class="circle" aria-label="Đóng" autofocus>×</button>
+    </div>
+    <div id="media"></div>
+    <div id="verdict" hidden></div>
+    <div class="viewfoot">
+      <a id="original" href="#anh" target="_blank" rel="noopener">Mở ảnh gốc ↗</a>
+      <div id="moves">
+        <button class="circle" type="button" id="previous" aria-label="Ảnh trước">←</button>
+        <button class="circle" type="button" id="next" aria-label="Ảnh tiếp theo">→</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script>
+(() => {
+  const byId = id => document.getElementById(id)
+  const all = (css, root=document) => [...root.querySelectorAll(css)]
+  const plain = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/đ/g,'d').replace(/\s+/g,' ').trim()
+  const matches = (value, needle) => needle.split(' ').every(word => plain(value).includes(word))
+  const groups = all('.group')
+  const cards = all('.card')
+  const filters = all('#filters button')
+  const word = byId('keyword')
+  let active = 'all'
+  function apply() {
+    const query = plain(word.value)
+    let count = 0
+    filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === active)))
+    for (const g of groups) {
+      const selected = active === 'all' || g.dataset.cat === active
+      const topic = g.querySelector('.grouphead').textContent
+      let visible = 0
+      for (const card of all('.card',g)) {
+        const hay = [card.dataset.id, card.dataset.code, card.dataset.case, card.textContent, topic].join(' ')
+        card.hidden = !selected || !matches(hay,query)
+        if (!card.hidden) visible++
+      }
+      g.hidden = !visible
+      count += visible
+    }
+    byId('total').textContent = count + ' / 70 ảnh'
+    byId('empty').hidden = count > 0
+  }
+  filters.forEach(b => b.addEventListener('click', () => {
+    active = b.dataset.cat
+    apply()
+  }))
+  word.addEventListener('input',apply)
+  byId('reset').onclick = () => {
+    word.value = ''
+    active = 'all'
+    apply()
+    word.focus()
+  }
+  const find = byId('casefind')
+  const sections = all('#ket-qua details')
+  function applyResults() {
+    const term = plain(find.value)
+    let total = 0
+    for (const details of sections) {
+      let found = 0
+      for (const tr of all('tbody tr',details)) {
+        tr.hidden = !matches(tr.textContent + ' ' + details.querySelector('summary span').textContent, term)
+        if (!tr.hidden) found++
+      }
+      details.hidden = found === 0
+      details.open = !!term && found>0
+      total += found
+    }
+    byId('no-case').hidden = !!total
+  }
+  find.addEventListener('input',applyResults)
+  byId('allcases').onclick = () => {
+    find.value = ''
+    applyResults()
+    find.focus()
+  }
+  all('[data-result]').forEach(link => link.onclick = () => {
+    find.value = ''
+    applyResults()
+    const start = +link.dataset.result
+    const end = start === 0 ? 3 : (start === 5 ? 9 : start)
+    sections.forEach((s,i) => { s.open = i>=start && i<=end })
+    requestAnimationFrame(() => sections[start].scrollIntoView({block:'start'}))
+  })
+  const viewer = byId('viewer')
+  if (!viewer.showModal) return
+  const box = byId('media')
+  const next = byId('next')
+  const prev = byId('previous')
+  const original = byId('original')
+  const verdict = byId('verdict')
+  const results = new Map(all('tbody tr').map(tr => [tr.cells[0].textContent, tr.cells[2].firstChild.textContent]))
+  let slide = -1
+  let sequence = []
+  const show = () => {
+    if (!viewer.open) viewer.showModal()
+    box.scrollTop = 0
+  }
+  function draw(i) {
+    if (!sequence.length) return
+    slide = (i + sequence.length) % sequence.length
+    const a = sequence[slide]
+    const img = a.querySelector('img').cloneNode()
+    img.loading = 'eager'
+    box.replaceChildren(img)
+    byId('moves').hidden = sequence.length === 1
+    byId('viewtitle').textContent = img.alt
+    byId('position').textContent = 'Ảnh ' + a.dataset.id + ' · ' + a.dataset.code +
+      ' · ' + a.closest('.group').querySelector('.label').textContent
+    original.setAttribute('href',a.getAttribute('href'))
+    const label = document.createElement('strong')
+    label.textContent = 'Kết quả ' + a.dataset.code
+    verdict.replaceChildren(label,results.get(a.dataset.code))
+    verdict.hidden = false
+    original.textContent = 'Mở ảnh gốc ↗'
+    show()
+  }
+  const primary = e => !e.ctrlKey && !e.shiftKey && !e.metaKey && !e.altKey && e.button === 0
+  for (const a of all('[data-open]')) {
+    a.addEventListener('click', e => {
+      if (!primary(e)) return
+      const sel = a.classList.contains('card') ? cards.filter(c=>!c.hidden) : cards
+      const i = sel.findIndex(c=>c.dataset.id === a.dataset.open)
+      if (i === -1) return
+      e.preventDefault()
+      sequence = sel
+      draw(i)
+    })
+  }
+  for (const a of all('[data-log]')) {
+    a.addEventListener('click', e => {
+      if (!primary(e)) return
+      const log = byId('text-'+a.dataset.log)
+      if (!log) return
+      e.preventDefault()
+      sequence = []
+      slide = -1
+      byId('moves').hidden = true
+      verdict.hidden = true
+      byId('viewtitle').textContent = log.dataset.title
+      byId('position').textContent = 'Nhật ký · ' + a.dataset.log + '.txt'
+      const pre = document.createElement('pre')
+      pre.textContent = log.content.textContent
+      pre.tabIndex = 0
+      box.replaceChildren(pre)
+      original.setAttribute('href',a.getAttribute('href'))
+      original.textContent = 'Mở tệp gốc ↗'
+      show()
+    })
+  }
+  byId('close').onclick = () => viewer.close()
+  prev.onclick = () => draw(slide - 1)
+  next.onclick = () => draw(slide + 1)
+  viewer.addEventListener('keydown',e => {
+    if (slide<0) return
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault()
+      draw(slide + (e.key === 'ArrowLeft' ? -1 : 1))
+    }
+  })
+  viewer.addEventListener('click',e => { if (e.target === viewer) viewer.close() })
+  viewer.addEventListener('close',() => {
+    slide = -1
+    sequence = []
+    box.replaceChildren()
+  })
+  let x, y
+  box.addEventListener('touchstart',e => {
+    x = y = undefined
+    if (e.touches.length === 1) {
+      x = e.touches[0].clientX
+      y = e.touches[0].clientY
+    }
+  }, {passive:true})
+  box.addEventListener('touchend',e => {
+    if (slide<0 || x===undefined || e.touches.length || window.visualViewport?.scale>1) return
+    const dx = e.changedTouches[0].clientX - x
+    const dy = e.changedTouches[0].clientY - y
+    if (Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) draw(slide+(dx<0 ? 1 : -1))
+    x = y = undefined
+  },{passive:true})
+})()
+</script>
+</body>
+</html>

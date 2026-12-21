@@ -3,10 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "node --experimental-sqlite --watch src/server.mjs",
-    "start": "node --experimental-sqlite src/server.mjs",
-    "test": "node --experimental-sqlite --test test/server.test.mjs test/reservations.test.mjs"
+  "dependencies": {
+    "mysql2": "^3.26.1",
+    "parse5": "^8.0.0"
   },
-  "engines": {"node": ">=22.12.0"}
+  "scripts": {
+    "dev": "node --watch src/server.mjs",
+    "start": "node src/server.mjs",
+    "test": "node --experimental-sqlite --test test/server.test.mjs test/reservations.test.mjs test/operations.test.mjs test/menu.test.mjs test/import-sqlite.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }

@@ -1,0 +1,2 @@
+Web confirmed cancellation of its own booking by the Android app.
+Web found and canceled the Android reservation, then verified after reopening.

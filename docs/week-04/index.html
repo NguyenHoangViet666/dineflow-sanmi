@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DineFlow SANMI | Minh chứng thực tập tuần 4</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px clamp(16px,4vw,58px) 80px;max-width:1360px;background:#faf7f1;color:#311e17;font:16px/1.55 system-ui,sans-serif}
+header{padding:1rem 0 1.6rem;border-bottom:2px solid #482715}small{font-weight:700;color:#8b4b26;letter-spacing:.08em}
+h1,h2{line-height:1.18;font-family:Georgia,serif;margin:12px 0}h1{font-size:clamp(36px,5vw,62px)}h2{font-size:30px}p{margin:0 0 1rem;max-width:80ch}
+section{margin:2.6rem 0}a{color:#794020;text-underline-offset:4px}nav{display:flex;gap:10px 24px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1.3rem}
+.grid a{display:block;background:white;border:1px solid #dfd7cd;text-decoration:none;border-radius:8px;overflow:hidden;color:inherit}
+.grid a:hover,.grid a:focus{outline:3px solid #b67340}img{background:#201511;width:100%;object-fit:contain;display:block;height:235px}
+span{display:block;padding:10px 12px;font-size:15px;font-weight:600}b{color:#9b5025;margin-right:10px;font-variant-numeric:tabular-nums}
+</style>
+<header><small>DINEFLOW &nbsp; / &nbsp; SANMI &nbsp; · &nbsp; 13/12/2026</small>
+<h1>Minh chứng thực tập tuần 4</h1>
+<p>44/44 ca tự động và 23/23 nhóm thao tác trên trình duyệt đạt yêu cầu. Hai ứng dụng Android được thử riêng trên giả lập. Mỗi kịch bản dùng dữ liệu mẫu độc lập trên MySQL 9.2.0.</p>
+<p>Chọn ảnh để mở bản gốc hoặc mở nhật ký bên dưới để kiểm tra kết quả.</p>
+<nav><a href="#m1">Khách trên Android và Web</a><a href="#m2">Bồi bàn trên tablet Android</a><a href="#m3">Bồi bàn trên Expo Web</a><a href="#m4">Web nội bộ</a><a href="#logs">Nhật ký</a></nav></header><section id="m1"><h2>Khách trên Android và Web</h2><p>Đặt chỗ trên một kênh, tra cứu và hủy ở kênh còn lại. Hai mã đặt dùng cho hai chiều kiểm tra.</p><div class="grid"><a href="evidence/customer-android-home.png"><img loading="lazy" alt="Trang chủ trên điện thoại" src="evidence/customer-android-home.png"><span><b>01</b>Trang chủ trên điện thoại</span></a>
+<a href="evidence/customer-android-menu.png"><img loading="lazy" alt="Thực đơn Android" src="evidence/customer-android-menu.png"><span><b>02</b>Thực đơn Android</span></a>
+<a href="evidence/customer-web-menu.png"><img loading="lazy" alt="Tìm món trên Web" src="evidence/customer-web-menu.png"><span><b>03</b>Tìm món trên Web</span></a>
+<a href="evidence/customer-android-booked.png"><img loading="lazy" alt="Đặt thành công trên Android" src="evidence/customer-android-booked.png"><span><b>04</b>Đặt thành công trên Android</span></a>
+<a href="evidence/customer-web-booked.png"><img loading="lazy" alt="Đặt thành công trên Web" src="evidence/customer-web-booked.png"><span><b>05</b>Đặt thành công trên Web</span></a>
+<a href="evidence/customer-android-lookup.png"><img loading="lazy" alt="Tra cứu lượt đặt từ Web" src="evidence/customer-android-lookup.png"><span><b>06</b>Tra cứu lượt đặt từ Web</span></a>
+<a href="evidence/customer-android-cancel.png"><img loading="lazy" alt="Hủy trên Android" src="evidence/customer-android-cancel.png"><span><b>07</b>Hủy trên Android</span></a>
+<a href="evidence/customer-web-canceled.png"><img loading="lazy" alt="Kiểm tra lại trên Web" src="evidence/customer-web-canceled.png"><span><b>08</b>Kiểm tra lại trên Web</span></a>
+<a href="evidence/customer-web-no-table.png"><img loading="lazy" alt="Hết bàn cho nhóm 8 khách" src="evidence/customer-web-no-table.png"><span><b>09</b>Hết bàn cho nhóm 8 khách</span></a>
+<a href="evidence/customer-expo-retry.png"><img loading="lazy" alt="Thử lại sau khi mất phản hồi" src="evidence/customer-expo-retry.png"><span><b>10</b>Thử lại sau khi mất phản hồi</span></a>
+</div></section><section id="m2"><h2>Bồi bàn trên tablet Android</h2><p>Bàn B03 có hai đợt gọi. Ba suất tổng cộng 417.000 đồng. Lễ tân, bếp và thu ngân thao tác qua API trong lần thử này.</p><div class="grid"><a href="evidence/android-waiter-order.png"><img loading="lazy" alt="Chọn món ở B03" src="evidence/android-waiter-order.png"><span><b>11</b>Chọn món ở B03</span></a>
+<a href="evidence/android-waiter-sent.png"><img loading="lazy" alt="Gửi đợt xuống bếp" src="evidence/android-waiter-sent.png"><span><b>12</b>Gửi đợt xuống bếp</span></a>
+<a href="evidence/android-waiter-ready.png"><img loading="lazy" alt="Bếp báo sẵn sàng" src="evidence/android-waiter-ready.png"><span><b>13</b>Bếp báo sẵn sàng</span></a>
+<a href="evidence/android-waiter-served.png"><img loading="lazy" alt="Ba suất đã phục vụ" src="evidence/android-waiter-served.png"><span><b>14</b>Ba suất đã phục vụ</span></a>
+<a href="evidence/android-waiter-billing.png"><img loading="lazy" alt="Yêu cầu tính tiền" src="evidence/android-waiter-billing.png"><span><b>15</b>Yêu cầu tính tiền</span></a>
+<a href="evidence/android-waiter-cleaning.png"><img loading="lazy" alt="Đã thu tiền, chờ dọn" src="evidence/android-waiter-cleaning.png"><span><b>16</b>Đã thu tiền, chờ dọn</span></a>
+<a href="evidence/android-waiter-released.png"><img loading="lazy" alt="Đã dọn và trả bàn" src="evidence/android-waiter-released.png"><span><b>17</b>Đã dọn và trả bàn</span></a>
+</div></section><section id="m3"><h2>Bồi bàn trên Expo Web</h2><p>Kiểm tra bản nháp và hai trường hợp mất kết nối. Phiên này có bốn suất tính tiền, tổng cộng 586.000 đồng.</p><div class="grid"><a href="evidence/waiter-draft.png"><img loading="lazy" alt="Ghi chú riêng cho từng suất" src="evidence/waiter-draft.png"><span><b>18</b>Ghi chú riêng cho từng suất</span></a>
+<a href="evidence/waiter-review.png"><img loading="lazy" alt="Xem lại đợt gọi" src="evidence/waiter-review.png"><span><b>19</b>Xem lại đợt gọi</span></a>
+<a href="evidence/waiter-offline.png"><img loading="lazy" alt="Bản nháp khi mất mạng" src="evidence/waiter-offline.png"><span><b>20</b>Bản nháp khi mất mạng</span></a>
+<a href="evidence/waiter-unknown.png"><img loading="lazy" alt="Kiểm tra đợt chưa rõ kết quả" src="evidence/waiter-unknown.png"><span><b>21</b>Kiểm tra đợt chưa rõ kết quả</span></a>
+<a href="evidence/waiter-station.png"><img loading="lazy" alt="Trạm ngừng nhận món" src="evidence/waiter-station.png"><span><b>22</b>Trạm ngừng nhận món</span></a>
+<a href="evidence/waiter-status.png"><img loading="lazy" alt="Theo dõi từng suất" src="evidence/waiter-status.png"><span><b>23</b>Theo dõi từng suất</span></a>
+<a href="evidence/waiter-cleaning.png"><img loading="lazy" alt="Chờ xác nhận dọn bàn" src="evidence/waiter-cleaning.png"><span><b>24</b>Chờ xác nhận dọn bàn</span></a>
+<a href="evidence/waiter-narrow.png"><img loading="lazy" alt="Màn hình rộng 390 px" src="evidence/waiter-narrow.png"><span><b>25</b>Màn hình rộng 390 px</span></a>
+</div></section><section id="m4"><h2>Web nội bộ</h2><p>Một lần thử khác tại B03. Hóa đơn 784.000 đồng, khách đưa 800.000 đồng và nhận lại 16.000 đồng.</p><div class="grid"><a href="evidence/staff-reception.png"><img loading="lazy" alt="Lễ tân tiếp nhận khách" src="evidence/staff-reception.png"><span><b>26</b>Lễ tân tiếp nhận khách</span></a>
+<a href="evidence/staff-kds.png"><img loading="lazy" alt="Phiếu bếp theo trạm" src="evidence/staff-kds.png"><span><b>27</b>Phiếu bếp theo trạm</span></a>
+<a href="evidence/staff-manager.png"><img loading="lazy" alt="Quản lý theo dõi ca" src="evidence/staff-manager.png"><span><b>28</b>Quản lý theo dõi ca</span></a>
+<a href="evidence/staff-approval.png"><img loading="lazy" alt="Xem xét đề nghị hủy" src="evidence/staff-approval.png"><span><b>29</b>Xem xét đề nghị hủy</span></a>
+<a href="evidence/staff-menu.png"><img loading="lazy" alt="Cập nhật thực đơn" src="evidence/staff-menu.png"><span><b>30</b>Cập nhật thực đơn</span></a>
+<a href="evidence/staff-stations.png"><img loading="lazy" alt="Quản lý trạm bếp" src="evidence/staff-stations.png"><span><b>31</b>Quản lý trạm bếp</span></a>
+<a href="evidence/staff-cashier.png"><img loading="lazy" alt="Thu ngân kiểm tra tiền thừa" src="evidence/staff-cashier.png"><span><b>32</b>Thu ngân kiểm tra tiền thừa</span></a>
+<a href="evidence/staff-paid.png"><img loading="lazy" alt="Sau khi ghi nhận thanh toán" src="evidence/staff-paid.png"><span><b>33</b>Sau khi ghi nhận thanh toán</span></a>
+<a href="evidence/staff-reception-390.png"><img loading="lazy" alt="Lễ tân ở 390 px" src="evidence/staff-reception-390.png"><span><b>34</b>Lễ tân ở 390 px</span></a>
+<a href="evidence/staff-kds-390.png"><img loading="lazy" alt="Bếp ở 390 px" src="evidence/staff-kds-390.png"><span><b>35</b>Bếp ở 390 px</span></a>
+<a href="evidence/staff-manager-390.png"><img loading="lazy" alt="Quản lý ở 390 px" src="evidence/staff-manager-390.png"><span><b>36</b>Quản lý ở 390 px</span></a>
+<a href="evidence/staff-cashier-390.png"><img loading="lazy" alt="Thu ngân ở 390 px" src="evidence/staff-cashier-390.png"><span><b>37</b>Thu ngân ở 390 px</span></a>
+</div></section><section id="logs"><h2>Nhật ký kiểm thử</h2><nav><a href="evidence/automated-tests.txt">44 ca tự động</a><a href="evidence/customer-results.txt">10 nhóm khách</a><a href="evidence/waiter-results.txt">7 nhóm bồi bàn</a><a href="evidence/staff-results.txt">6 nhóm Web nội bộ</a><a href="evidence/customer-native.txt">Android khách</a><a href="evidence/waiter-native.txt">Tablet bồi bàn</a><a href="evidence/build-results.txt">Kiểm tra bản dựng</a><a href="evidence/local-mysql.txt">MySQL cục bộ</a></nav></section></html>

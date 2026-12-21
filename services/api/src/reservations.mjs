@@ -1,6 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { DatabaseSync } from 'node:sqlite';
+import { serviceError as reservationError } from './service-error.mjs';
 
 const TIME_ZONE = 'Asia/Ho_Chi_Minh';
 const LOCAL_UTC_OFFSET = '+07:00';
@@ -8,23 +7,13 @@ const MINUTE_MS = 60_000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
 const BOOKING_WINDOW_DAYS = 30;
 const SLOT_MINUTES = 30;
-const SERVICE_MINUTES = 90;
-const CLEANUP_MINUTES = 15;
+export const SERVICE_MINUTES = 90;
+export const CLEANUP_MINUTES = 15;
 const LATE_MINUTES = 15;
 const SERVICE_HOURS = [
   ['11:30', '15:30'],
   ['17:30', '22:00'],
 ];
-const DEFAULT_TABLES = [
-  { code: 'B01', capacity: 2 },
-  { code: 'B02', capacity: 2 },
-  { code: 'B03', capacity: 4 },
-  { code: 'B04', capacity: 4 },
-  { code: 'B05', capacity: 6 },
-  { code: 'B06', capacity: 8 },
-];
-const MIGRATION_NAME = '001-reservations';
-const MIGRATION_SQL = readFileSync(new URL('./migrations/001-reservations.sql', import.meta.url), 'utf8');
 const CODE_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const BUSINESS_DATE = new Intl.DateTimeFormat('en-CA', {
   timeZone: TIME_ZONE,
@@ -52,10 +41,6 @@ for (const [opens, closes] of SERVICE_HOURS) {
   }
 }
 
-function reservationError(status, code, message) {
-  return Object.assign(new Error(message), { status, code });
-}
-
 function invalidInput(message) {
   return reservationError(400, 'INVALID_INPUT', message);
 }
@@ -64,42 +49,12 @@ function notFound() {
   return reservationError(404, 'NOT_FOUND', 'Không tìm thấy đặt bàn phù hợp với mã và số điện thoại.');
 }
 
-function transaction(db, operation) {
-  db.exec('BEGIN IMMEDIATE');
-  try {
-    const result = operation();
-    db.exec('COMMIT');
-    return result;
-  } catch (error) {
-    // SQLite may already have rolled back a failed statement.
-    try {
-      db.exec('ROLLBACK');
-    } catch {}
-    throw error;
-  }
-}
-
-function migrate(db, tables) {
-  transaction(db, () => {
-    db.exec('CREATE TABLE IF NOT EXISTS schema_migrations (name TEXT PRIMARY KEY) STRICT');
-    const applied = db.prepare('SELECT 1 FROM schema_migrations WHERE name = ?');
-    if (applied.get(MIGRATION_NAME)) return;
-
-    db.exec(MIGRATION_SQL);
-    const insertTable = db.prepare('INSERT INTO dining_tables (code, capacity, active) VALUES (?, ?, ?)');
-    for (const { code, capacity, active = true } of tables) {
-      insertTable.run(code, capacity, Number(active));
-    }
-    db.prepare('INSERT INTO schema_migrations (name) VALUES (?)').run(MIGRATION_NAME);
-  });
-}
-
-function localDate(now) {
+export function localDate(now) {
   const parts = Object.fromEntries(BUSINESS_DATE.formatToParts(now).map(part => [part.type, part.value]));
   return parts.year + '-' + parts.month + '-' + parts.day;
 }
 
-function calendarDate(date) {
+export function calendarDate(date) {
   if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
   const milliseconds = Date.parse(date + 'T00:00:00Z');
   if (!Number.isFinite(milliseconds) || new Date(milliseconds).toISOString().slice(0, 10) !== date) return null;
@@ -125,7 +80,7 @@ function normalizePhone(value) {
   return digits.length >= 9 && digits.length <= 15 ? digits : null;
 }
 
-function normalizeCode(value) {
+export function normalizeCode(value) {
   if (typeof value !== 'string') return null;
   const code = value.trim().toUpperCase();
   return /^SM-[A-Z0-9]{4,20}$/.test(code) ? code : null;
@@ -166,157 +121,139 @@ function publicReservation(row, now) {
   };
 }
 
-function newCode(findCode) {
+const findByCode = 'SELECT * FROM reservations WHERE code = ?';
+const findByRequest = 'SELECT * FROM reservations WHERE request_key = ?';
+const findByCredentials = 'SELECT * FROM reservations WHERE code = ? AND phone = ?';
+const selectMaxGuests = 'SELECT COALESCE(MAX(capacity), 8) AS maxGuests FROM dining_tables';
+const chooseTable = `
+  SELECT candidate.code
+  FROM dining_tables AS candidate
+  WHERE candidate.active = 1 AND candidate.capacity >= :guests
+    AND NOT EXISTS (
+      SELECT 1 FROM reservations AS booked
+      WHERE booked.table_code = candidate.code
+        AND booked.status IN ('confirmed', 'needs-attention', 'checked-in')
+        AND NOT EXISTS (SELECT 1 FROM dining_sessions finished WHERE finished.reservation_code = booked.code AND finished.released_at_ms IS NOT NULL)
+        AND booked.starts_at_ms < :endsAt
+        AND booked.occupied_until_ms > :startsAt
+    )
+    AND NOT EXISTS (
+      SELECT 1 FROM dining_sessions AS active_session
+      WHERE active_session.table_code = candidate.code
+        AND active_session.released_at_ms IS NULL
+        AND active_session.starts_at_ms < :endsAt
+        AND (active_session.occupied_until_ms IS NULL OR active_session.occupied_until_ms > :startsAt)
+    )
+  ORDER BY candidate.capacity, candidate.code
+  LIMIT 1
+`;
+const insert = `
+  INSERT INTO reservations (
+    code, name, phone, \`date\`, \`time\`, guests, table_code, status, starts_at_ms, occupied_until_ms,
+    service_minutes, cleanup_minutes, late_minutes, created_at_ms, request_key, request_hash
+  ) VALUES (
+    :code, :name, :phone, :date, :time, :guests, :tableCode, 'confirmed', :startsAt, :endsAt,
+    :serviceMinutes, :cleanupMinutes, :lateMinutes, :createdAt, :requestKey, :requestHash
+  )
+`;
+const finishCancellation =
+  "UPDATE reservations SET status = 'canceled', canceled_at_ms = ?, late_decision = NULL WHERE code = ?";
+
+async function newCode(db) {
   let code;
   do {
     const suffix = Array.from(randomBytes(8), byte => CODE_ALPHABET[byte & 31]).join('');
     code = 'SM-' + suffix;
-  } while (findCode.get(code));
+  } while (await db.get(findByCode, [code]));
   return code;
 }
 
-export function createReservationService({
-  databasePath = ':memory:',
-  clock = () => new Date(),
-  tables = DEFAULT_TABLES,
-} = {}) {
-  const db = new DatabaseSync(databasePath);
-  try {
-    db.exec('PRAGMA busy_timeout = 5000');
-    migrate(db, tables);
+async function matchingReservation(db, credentials) {
+  const code = normalizeCode(credentials?.code);
+  const phone = normalizePhone(credentials?.phone);
+  const row = code && phone ? await db.get(findByCredentials, [code, phone]) : undefined;
+  if (!row) throw notFound();
+  return row;
+}
 
-    const { maxGuests } = db.prepare('SELECT COALESCE(MAX(capacity), 8) AS maxGuests FROM dining_tables').get();
-    const findByRequest = db.prepare('SELECT * FROM reservations WHERE request_key = ?');
-    const findByCode = db.prepare('SELECT * FROM reservations WHERE code = ?');
-    const findByCredentials = db.prepare('SELECT * FROM reservations WHERE code = ? AND phone = ?');
-    const chooseTable = db.prepare(`
-      SELECT candidate.code
-      FROM dining_tables AS candidate
-      WHERE candidate.active = 1 AND candidate.capacity >= :guests
-        AND NOT EXISTS (
-          SELECT 1 FROM reservations AS booked
-          WHERE booked.table_code = candidate.code
-            AND booked.status IN ('confirmed', 'needs-attention', 'checked-in')
-            AND booked.starts_at_ms < :endsAt
-            AND booked.occupied_until_ms > :startsAt
-        )
-        AND NOT EXISTS (
-          SELECT 1 FROM dining_sessions AS session
-          WHERE session.table_code = candidate.code
-            AND session.released_at_ms IS NULL
-            AND session.starts_at_ms < :endsAt
-            AND (session.occupied_until_ms IS NULL OR session.occupied_until_ms > :startsAt)
-        )
-      ORDER BY candidate.capacity, candidate.code
-      LIMIT 1
-    `);
-    const insert = db.prepare(`
-      INSERT INTO reservations (
-        code, name, phone, date, time, guests, table_code, status, starts_at_ms, occupied_until_ms,
-        service_minutes, cleanup_minutes, late_minutes, created_at_ms, request_key, request_hash
-      ) VALUES (
-        :code, :name, :phone, :date, :time, :guests, :tableCode, 'confirmed', :startsAt, :endsAt,
-        :serviceMinutes, :cleanupMinutes, :lateMinutes, :createdAt, :requestKey, :requestHash
-      )
-    `);
-    const finishCancellation = db.prepare(
-      "UPDATE reservations SET status = 'canceled', canceled_at_ms = ? WHERE code = ?"
-    );
+export function createReservationService({ database, clock = () => new Date() }) {
+  if (!database) throw new TypeError('A reservation database is required.');
 
-    function matchingReservation(credentials) {
-      const code = normalizeCode(credentials?.code);
-      const phone = normalizePhone(credentials?.phone);
-      const row = code && phone ? findByCredentials.get(code, phone) : undefined;
-      if (!row) throw notFound();
-      return row;
-    }
-
-    function getConfig() {
-      return {
-        timeZone: TIME_ZONE,
-        ...dateRange(clock()),
-        timeSlots: [...TIME_SLOTS],
-        maxGuests,
-        lateMinutes: LATE_MINUTES,
-        serviceMinutes: SERVICE_MINUTES,
-        cleanupMinutes: CLEANUP_MINUTES,
-      };
-    }
-
-    // FR-RES-002, FR-RES-003: request deduplication and allocation share the write lock.
-    function create(payload, idempotencyKey) {
-      if (typeof idempotencyKey !== 'string' || !/^[A-Za-z0-9._-]{1,128}$/.test(idempotencyKey)) {
-        throw invalidInput('Thiếu hoặc sai mã yêu cầu đặt bàn.');
-      }
-      const booking = normalizedBooking(payload, maxGuests);
-      const requestHash = createHash('sha256').update(JSON.stringify(booking)).digest('hex');
-
-      return transaction(db, () => {
-        const now = clock();
-        const prior = findByRequest.get(idempotencyKey);
-        if (prior) {
-          if (prior.request_hash !== requestHash) {
-            throw reservationError(409, 'IDEMPOTENCY_CONFLICT', 'Mã yêu cầu này đã được dùng cho thông tin đặt bàn khác.');
-          }
-          return { reservation: publicReservation(prior, now), replayed: true };
-        }
-
-        const { date, time } = booking;
-        const { minDate, maxDate } = dateRange(now);
-        const startsAt = Date.parse(date + 'T' + time + ':00' + LOCAL_UTC_OFFSET);
-        if (date < minDate || date > maxDate || startsAt <= now.getTime()) {
-          throw invalidInput('Chọn giờ sắp tới trong 30 ngày đặt bàn.');
-        }
-        const endsAt = startsAt + (SERVICE_MINUTES + CLEANUP_MINUTES) * MINUTE_MS;
-        const table = chooseTable.get({ guests: booking.guests, startsAt, endsAt });
-        if (!table) {
-          throw reservationError(409, 'NO_TABLE', 'Không còn bàn phù hợp ở khung giờ này.');
-        }
-
-        const code = newCode(findByCode);
-        insert.run({
-          ...booking, code, tableCode: table.code, startsAt, endsAt,
-          serviceMinutes: SERVICE_MINUTES, cleanupMinutes: CLEANUP_MINUTES, lateMinutes: LATE_MINUTES,
-          createdAt: now.getTime(), requestKey: idempotencyKey, requestHash,
-        });
-        return { reservation: publicReservation(findByCode.get(code), now), replayed: false };
-      });
-    }
-
-    // FR-RES-004, FR-RES-007: a late lookup changes the reported status while the original hold remains.
-    function lookup(credentials) {
-      return publicReservation(matchingReservation(credentials), clock());
-    }
-
-    // FR-RES-005: releasing the hold and marking the reservation canceled happen together.
-    function cancel(credentials) {
-      return transaction(db, () => {
-        const row = matchingReservation(credentials);
-        const now = clock();
-        if (row.status === 'canceled') return publicReservation(row, now);
-        if (row.status !== 'confirmed' && row.status !== 'needs-attention') {
-          throw reservationError(409, 'CANCEL_NOT_ALLOWED', 'Đặt bàn này không thể hủy ở trạng thái hiện tại.');
-        }
-
-        finishCancellation.run(now.getTime(), row.code);
-        return publicReservation({ ...row, status: 'canceled' }, now);
-      });
-    }
-
-    let closed = false;
+  async function getConfig() {
+    const { maxGuests } = await database.get(selectMaxGuests);
     return {
-      getConfig,
-      create,
-      lookup,
-      cancel,
-      close() {
-        if (closed) return;
-        db.close();
-        closed = true;
-      },
+      timeZone: TIME_ZONE,
+      ...dateRange(clock()),
+      timeSlots: [...TIME_SLOTS],
+      serviceHours: SERVICE_HOURS.map(([opens, closes]) => ({ opens, closes })),
+      maxGuests: Number(maxGuests),
+      lateMinutes: LATE_MINUTES,
+      serviceMinutes: SERVICE_MINUTES,
+      cleanupMinutes: CLEANUP_MINUTES,
     };
-  } catch (error) {
-    db.close();
-    throw error;
   }
+
+  // FR-RES-002, FR-RES-003: deduplication and allocation share the schedule lock with reception.
+  async function create(payload, idempotencyKey) {
+    if (typeof idempotencyKey !== 'string' || !/^[A-Za-z0-9._-]{1,128}$/.test(idempotencyKey)) {
+      throw invalidInput('Thiếu hoặc sai mã yêu cầu đặt bàn.');
+    }
+
+    return database.transaction(async tx => {
+      const { maxGuests } = await tx.get(selectMaxGuests);
+      const booking = normalizedBooking(payload, Number(maxGuests));
+      const requestHash = createHash('sha256').update(JSON.stringify(booking)).digest('hex');
+      const now = clock();
+      const prior = await tx.get(findByRequest, [idempotencyKey]);
+      if (prior) {
+        if (prior.request_hash !== requestHash) {
+          throw reservationError(409, 'IDEMPOTENCY_CONFLICT', 'Mã yêu cầu này đã được dùng cho thông tin đặt bàn khác.');
+        }
+        return { reservation: publicReservation(prior, now), replayed: true };
+      }
+
+      const { date, time } = booking;
+      const { minDate, maxDate } = dateRange(now);
+      const startsAt = Date.parse(date + 'T' + time + ':00' + LOCAL_UTC_OFFSET);
+      if (date < minDate || date > maxDate || startsAt <= now.getTime()) {
+        throw invalidInput('Chọn giờ sắp tới trong 30 ngày đặt bàn.');
+      }
+      const endsAt = startsAt + (SERVICE_MINUTES + CLEANUP_MINUTES) * MINUTE_MS;
+      const table = await tx.get(chooseTable, { guests: booking.guests, startsAt, endsAt });
+      if (!table) {
+        throw reservationError(409, 'NO_TABLE', 'Không còn bàn phù hợp ở khung giờ này.');
+      }
+
+      const code = await newCode(tx);
+      await tx.run(insert, {
+        ...booking, code, tableCode: table.code, startsAt, endsAt,
+        serviceMinutes: SERVICE_MINUTES, cleanupMinutes: CLEANUP_MINUTES, lateMinutes: LATE_MINUTES,
+        createdAt: now.getTime(), requestKey: idempotencyKey, requestHash,
+      });
+      const row = await tx.get(findByCode, [code]);
+      return { reservation: publicReservation(row, now), replayed: false };
+    }, { lockSchedule: true });
+  }
+
+  // FR-RES-004, FR-RES-007: a late lookup changes the reported status while the original hold remains.
+  async function lookup(credentials) {
+    return publicReservation(await matchingReservation(database, credentials), clock());
+  }
+
+  // FR-RES-005: releasing the hold and marking the reservation canceled happen together.
+  async function cancel(credentials) {
+    return database.transaction(async tx => {
+      const row = await matchingReservation(tx, credentials);
+      const now = clock();
+      if (row.status === 'canceled') return publicReservation(row, now);
+      if (row.status !== 'confirmed' && row.status !== 'needs-attention') {
+        throw reservationError(409, 'CANCEL_NOT_ALLOWED', 'Đặt bàn này không thể hủy ở trạng thái hiện tại.');
+      }
+
+      await tx.run(finishCancellation, [now.getTime(), row.code]);
+      return publicReservation({ ...row, status: 'canceled' }, now);
+    }, { lockSchedule: true });
+  }
+
+  return { getConfig, create, lookup, cancel };
 }

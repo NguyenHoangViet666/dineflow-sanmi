@@ -1,0 +1,14 @@
+15/12/2026 · Kiểm tra bổ sung trên máy phát triển · Chrome
+Các trang local dùng dữ liệu demo. Bài thử có đăng nhập trên tablet trỏ vào MySQL kiểm thử riêng.
+Các bước đối chiếu này được ghi riêng, không cộng vào 49 nhóm duyệt tự động.
+
+week5-state [ 'heroImage', 'categories' ]
+Trang chủ PASS
+Thực đơn PASS
+Đặt bàn PASS
+Tra cứu PASS
+Web nhân viên PASS
+Tablet PASS
+Ứng dụng khách PASS
+OK 7 pages
+PASS Expo Web phát triển · Tablet đăng nhập với API kiểm thử riêng, soạn nháp, tải lại, khôi phục ghi chú và gửi một suất tới đúng một phiếu bếp. Không có lỗi console hoặc ngoại lệ JavaScript.

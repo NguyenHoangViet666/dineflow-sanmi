@@ -1,0 +1,15 @@
+✔ SANMI week 4 · Web nhân viên trên MySQL (13905.3684ms)
+ℹ PASS AC-SRS-003, 013 · lọc tên, giờ, trạng thái, check-in, mở B03, phân quyền
+ℹ PASS AC-SRS-006, 007, 013 · KDS giới hạn HOT, bộ lọc, ghi chú, trạng thái từng suất, báo lỗi bếp
+ℹ PASS AC-SRS-010, 011, R-19, R-20 · quản lý duyệt hủy, đổi trạm, dừng trạm, sửa giá, giá chốt giữ nguyên
+ℹ PASS FR-BIL-001, 006, FR-KIT-006 · chặn hóa đơn còn suất, hủy tính tiền, chế biến phiếu cũ, mở lại trạm
+ℹ PASS AC-SRS-005, 010, 015, 020 · 784000 VND, khách đưa 800000, thừa 16000, khiếu nại, chuyển khoản có đối chiếu
+ℹ PASS AC-SRS-016, 017 · chờ dọn → sẵn sàng, khách vãng lai và đóng không thu, 2 hóa đơn và 2 giao dịch. Giao diện 390 và 1366 px.
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15327.1436

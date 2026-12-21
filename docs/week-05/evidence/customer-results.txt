@@ -1,0 +1,11 @@
+msedge 159.0.4402.55 Customer Web and Expo Web, date 2026-12-20
+PASS NFR-USE-002 360×800 + 1366×900, 4 pages without horizontal overflow
+PASS FR-RES-001 Web retry after lost menu response, availability filter, empty state and reset
+PASS FR-RES-001 Web matches API for 44 prices/statuses, shared hours, unaccented cuisine search
+PASS FR-RES-002 Web calendar retry, invalid phone rejected, other fields preserved
+PASS FR-RES-003 Web no second 8-person table at 18:30, editing preserves draft
+PASS FR-RES-004/005 Web keep, refresh, reconcile cancellation after lost reply, reject wrong phone
+PASS FR-RES-001 Expo Web menu retry, unaccented search, sold-out item excluded, filter reset
+PASS AC-SRS-023 Expo Web invalid phone rejected, lost creation response replayed as HTTP 200, same key and code
+PASS AC-SRS-021 Expo Web → Web booking, lookup, cancel and refresh on tab re-entry
+PASS AC-SRS-021 Web → Expo Web wrong phone rejected, cancel reply lost, both clients refresh to canceled

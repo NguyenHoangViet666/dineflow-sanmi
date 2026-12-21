@@ -1,0 +1,9 @@
+GET /healthz 200 {"status":"ok","service":"dineflow-api","mode":"week4-service"}
+GET /api/v1/menu 200 categories=4 items=44
+MySQL 9.2.0
+Migrations 001-reservations, 002-operations, 003-service
+dining_tables 6
+reservations 1
+menu_items 44
+kitchen_stations 3
+employees 0

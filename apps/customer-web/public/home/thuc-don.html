@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#110c0a">
+  <meta name="sanmi-reservation-mode" content="demo">
   <meta name="description" content="Khám phá thực đơn SANMI với 44 món Hàn Quốc, Trung Quốc, Nhật Bản và bàn trà Đông Á.">
   <title>Thực đơn — SANMI</title>
   <link rel="icon" type="image/png" href="./assets/sanmi.png?v=2">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./thuc-don.css">
+  <script src="./reservation-client.js" defer></script>
   <script src="./thuc-don.js" defer></script>
   <script src="./motion.js" defer></script>
 </head>
@@ -42,7 +44,8 @@
           </div>
           <h1 id="catalog-title">Thực đơn</h1>
           <p class="catalog-lead">Từ vỉ nướng Hàn Quốc, chảo lửa Tứ Xuyên đến nồi dashi Nhật Bản. Xem trước để chọn món gọi tại bàn.</p>
-          <p class="catalog-note">Danh mục món, mức giá và trạng thái phục vụ hiện là dữ liệu minh họa.</p>
+          <p class="catalog-note" data-menu-note role="status">Giá và tình trạng món là dữ liệu minh họa. Món tạm hết được đánh dấu bên dưới.</p>
+          <p class="catalog-hours" data-menu-hours><a href="./dat-ban.html">Xem khung giờ nhận đặt bàn</a></p>
         </div>
         <figure class="catalog-cover-photo">
           <picture>
@@ -75,7 +78,11 @@
             <button type="button" data-menu-reset aria-label="Xóa tìm kiếm và bộ lọc" hidden>Xóa lọc</button>
           </div>
         </form>
-        <p class="catalog-count" data-menu-count>44 món</p>
+        <div class="catalog-results">
+          <p class="catalog-count" data-menu-count>44 món</p>
+          <label class="catalog-toggle" data-menu-stock-filter hidden><input type="checkbox" data-menu-available>Chỉ món còn bán</label>
+          <button type="button" class="catalog-refresh" data-menu-refresh hidden>Làm mới thực đơn</button>
+        </div>
         <p class="catalog-sr" role="status" aria-live="polite" data-menu-status></p>
         <p class="catalog-empty" data-menu-empty hidden>Không tìm thấy món phù hợp. Hãy thử từ khóa khác hoặc chuyển sang gian bếp khác.</p>
 
@@ -366,7 +373,7 @@
               </div>
               <img class="entry-photo" src="./assets/menu-photos/nhat/katsudon.webp" width="560" height="420" loading="lazy" decoding="async" alt="Bát cơm Katsudon với thịt heo tẩm bột chiên và trứng">
             </article>
-            <article class="catalog-entry" id="dish-karaage" data-menu-item data-search="gà chiên">
+            <article class="catalog-entry" id="dish-karaage" data-menu-item data-menu-availability="sold-out" data-search="gà chiên">
               <div class="entry-copy">
                 <div class="entry-line">
                   <h3>Karaage</h3>

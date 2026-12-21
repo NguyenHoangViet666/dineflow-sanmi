@@ -1,0 +1,1651 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DineFlow SANMI API tuần 3",
+    "version": "1.0.0",
+    "description": "Hợp đồng HTTP JSON cho khách trên Web và Android, Web lễ tân và tablet bồi bàn. Mốc thời gian API và hành vi chi tiết theo mô tả mỗi thao tác."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:5000",
+      "description": "Máy chủ phát triển chạy cục bộ"
+    }
+  ],
+  "security": [],
+  "tags": [
+    {
+      "name": "Hệ thống",
+      "description": "Trạng thái dịch vụ và thông tin phiên bản."
+    },
+    {
+      "name": "Khách",
+      "description": "Thực đơn và lượt đặt dùng chung cho Web và Android."
+    },
+    {
+      "name": "Đăng nhập",
+      "description": "Cấp và thu hồi token nhân viên."
+    },
+    {
+      "name": "Lễ tân",
+      "description": "Tiếp đón, check-in và phân công bồi bàn."
+    },
+    {
+      "name": "Bồi bàn",
+      "description": "Các phiên do người đăng nhập phụ trách."
+    }
+  ],
+  "paths": {
+    "/healthz": {
+      "get": {
+        "tags": [
+          "Hệ thống"
+        ],
+        "operationId": "getHealth",
+        "summary": "Kiểm tra tiến trình API",
+        "responses": {
+          "200": {
+            "description": "API đang chạy.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/info": {
+      "get": {
+        "tags": [
+          "Hệ thống"
+        ],
+        "operationId": "getInfo",
+        "summary": "Đọc thông tin phiên bản DineFlow",
+        "responses": {
+          "200": {
+            "description": "Thông tin nhà hàng và ứng dụng.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Info"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/menu": {
+      "get": {
+        "tags": [
+          "Khách"
+        ],
+        "operationId": "getMenu",
+        "summary": "Đọc thực đơn SANMI",
+        "description": "Ảnh dùng đường dẫn bắt đầu bằng /home/assets/ trên cùng máy chủ. Giá tính theo số nguyên đồng Việt Nam. Dữ liệu danh mục chia sẻ với Customer Web.",
+        "responses": {
+          "200": {
+            "description": "Thực đơn theo nhóm.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Menu"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/api/v1/reservations/config": {
+      "get": {
+        "tags": [
+          "Khách"
+        ],
+        "operationId": "getReservationConfig",
+        "summary": "Đọc khung giờ và giới hạn đặt bàn",
+        "description": "Ngày ISO YYYY-MM-DD và giờ HH:mm theo múi giờ nhà hàng.",
+        "responses": {
+          "200": {
+            "description": "Thông số hiện hành.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReservationConfig"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/api/v1/reservations": {
+      "post": {
+        "tags": [
+          "Khách"
+        ],
+        "operationId": "createReservation",
+        "summary": "Tạo lượt đặt bàn",
+        "description": "FR-RES-002/003, AC-SRS-001/002/023. Máy chủ tự chọn bàn. Lượt tạo mới trả 201, thử lại cùng khóa và dữ liệu chuẩn hóa trả 200 với cùng mã. Thử lại cùng khóa nhưng thay đổi nội dung trả 409.",
+        "responses": {
+          "200": {
+            "description": "Kết quả đã lưu cho cùng khóa.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReservationResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Lượt đặt đã được tạo.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReservationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReservationCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reservations/lookup": {
+      "post": {
+        "tags": [
+          "Khách"
+        ],
+        "operationId": "lookupReservation",
+        "summary": "Tra cứu bằng mã và số điện thoại",
+        "description": "FR-RES-004/008, AC-SRS-021. Thông tin không khớp trả 404 với lỗi chung.",
+        "responses": {
+          "200": {
+            "description": "Thông tin lượt đặt sau thao tác.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReservationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReservationCredentials"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reservations/cancel": {
+      "post": {
+        "tags": [
+          "Khách"
+        ],
+        "operationId": "cancelReservation",
+        "summary": "Hủy một lượt đặt chưa check-in",
+        "description": "FR-RES-005/008, AC-SRS-021. Cần khớp mã và số điện thoại. Lượt đã hủy trả lại trạng thái hiện tại.",
+        "responses": {
+          "200": {
+            "description": "Thông tin lượt đặt sau thao tác.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReservationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReservationCredentials"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Đăng nhập"
+        ],
+        "operationId": "loginEmployee",
+        "summary": "Đăng nhập nhân viên",
+        "description": "FR-ADM-004. Máy chủ dùng lỗi thông tin đăng nhập chung cho 401. Tài khoản đang khóa sau 5 lần nhập sai trả 423 trong 15 phút. Token Bearer có hạn 12 giờ.",
+        "responses": {
+          "200": {
+            "description": "Token và hồ sơ nhân viên.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "description": "Tài khoản phải đổi mật khẩu hoặc nguồn Web không được cho phép.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "423": {
+            "description": "Tài khoản đang bị khóa tạm.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "Đăng nhập"
+        ],
+        "operationId": "logoutEmployee",
+        "summary": "Đăng xuất và thu hồi token",
+        "responses": {
+          "204": {
+            "description": "Đăng xuất thành công."
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "security": [
+          {
+            "employeeBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reception/overview": {
+      "get": {
+        "tags": [
+          "Lễ tân"
+        ],
+        "operationId": "getReceptionOverview",
+        "summary": "Đọc lịch đặt, bàn, bồi bàn và phiên",
+        "description": "FR-RES-006, FR-TAB-001, AC-SRS-013. Chỉ dành cho lễ tân.",
+        "responses": {
+          "200": {
+            "description": "Snapshot màn hình tiếp đón.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceptionOverview"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "description": "Ngày lịch đặt theo múi giờ nhà hàng. Bỏ trống để dùng ngày hiện tại. Bàn và phiên phản ánh hiện trạng.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "security": [
+          {
+            "employeeBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reception/reservations/{code}/late-decision": {
+      "post": {
+        "tags": [
+          "Lễ tân"
+        ],
+        "operationId": "decideLateReservation",
+        "summary": "Giữ tiếp hoặc hủy lượt đặt quá giờ",
+        "description": "FR-RES-007. Giữ tiếp lưu quyết định và lịch giữ hiện tại. Hủy giải phóng lịch. Thao tác ghi nhận người thực hiện, thời điểm và lý do.",
+        "responses": {
+          "200": {
+            "description": "Lượt đặt sau quyết định.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReceptionReservationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ReservationCode"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LateDecisionInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "employeeBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reception/check-in": {
+      "post": {
+        "tags": [
+          "Lễ tân"
+        ],
+        "operationId": "checkInReservation",
+        "summary": "Check-in lượt đặt và giao phiên",
+        "description": "FR-TAB-003/005, AC-SRS-003. Gửi số khách thực tế và ID bồi bàn. Khi bỏ trống mã bàn, hệ thống ưu tiên bàn ban đầu nếu còn phù hợp rồi phân bổ lại. Check-in và phân công ghi cùng giao dịch. Chỉ check-in trong ngày lịch của lượt đặt theo múi giờ nhà hàng.",
+        "responses": {
+          "200": {
+            "description": "Lượt đặt đã gắn phiên còn mở. Phản hồi trả phiên hiện tại, phân công lại dùng thao tác riêng.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Phiên đã mở và bồi bàn đã được phân công.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckInInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "employeeBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reception/walk-ins": {
+      "post": {
+        "tags": [
+          "Lễ tân"
+        ],
+        "operationId": "openWalkIn",
+        "summary": "Mở phiên cho khách vãng lai",
+        "description": "FR-TAB-002/004, AC-SRS-004. Khi thiếu mã bàn, máy chủ tìm bàn đủ chỗ, không có phiên mở và không trùng lịch giữ trong khoảng sử dụng và dọn. Cùng khóa, cùng nội dung trả phiên đã tạo trước đó. Khóa thử lại có phạm vi theo lễ tân mở phiên.",
+        "responses": {
+          "200": {
+            "description": "Yêu cầu đã được xử lý trước đó.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResult"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Phiên đã mở và bồi bàn đã được phân công.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WalkInInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "employeeBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/reception/sessions/{id}/assignment": {
+      "patch": {
+        "tags": [
+          "Lễ tân"
+        ],
+        "operationId": "assignWaiter",
+        "summary": "Phân công lại bồi bàn của phiên",
+        "description": "FR-TAB-005, AC-SRS-013/014. Phiên phải còn mở và tài khoản mới phải là bồi bàn hoạt động.",
+        "responses": {
+          "200": {
+            "description": "Phiên với phân công hiện tại.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "employeeBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/waiter/sessions": {
+      "get": {
+        "tags": [
+          "Bồi bàn"
+        ],
+        "operationId": "listAssignedSessions",
+        "summary": "Liệt kê phiên được giao cho bồi bàn đã đăng nhập",
+        "description": "FR-ORD-001, AC-SRS-013. Danh sách chỉ gồm các phiên đang mở thuộc người gọi.",
+        "responses": {
+          "200": {
+            "description": "Các phiên được giao.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionsResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "security": [
+          {
+            "employeeBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/waiter/sessions/{id}": {
+      "get": {
+        "tags": [
+          "Bồi bàn"
+        ],
+        "operationId": "getAssignedSession",
+        "summary": "Đọc chi tiết phiên được giao",
+        "description": "FR-ORD-001, AC-SRS-013. Kiểm tra quyền đến từng phiên.",
+        "responses": {
+          "200": {
+            "description": "Chi tiết phiên có quyền xem.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "description": "Không tìm thấy phiên đang mở được giao cho người gọi.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/SessionId"
+          }
+        ],
+        "security": [
+          {
+            "employeeBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "employeeBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Token nhân viên do API đăng nhập phát hành."
+      }
+    },
+    "parameters": {
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9._-]{1,128}$"
+        }
+      },
+      "ReservationCode": {
+        "name": "code",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/ReservationCode"
+        }
+      },
+      "SessionId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "mode"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "service": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          }
+        }
+      },
+      "Info": {
+        "type": "object",
+        "required": [
+          "restaurant",
+          "product",
+          "model",
+          "apiVersion",
+          "implementation",
+          "apps"
+        ],
+        "properties": {
+          "restaurant": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "apiVersion": {
+            "type": "string"
+          },
+          "implementation": {
+            "type": "string"
+          },
+          "apps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Menu": {
+        "type": "object",
+        "required": [
+          "heroImage",
+          "categories"
+        ],
+        "properties": {
+          "heroImage": {
+            "type": "string"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MenuCategory"
+            }
+          }
+        }
+      },
+      "MenuCategory": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "items"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "han",
+              "trung",
+              "nhat",
+              "do-uong"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MenuItem"
+            }
+          }
+        }
+      },
+      "MenuItem": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "price",
+          "image",
+          "keywords",
+          "availability"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "price": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "image": {
+            "type": "string"
+          },
+          "keywords": {
+            "type": "string"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "available",
+              "sold-out"
+            ]
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "ReservationCode": {
+        "type": "string",
+        "examples": [
+          "SM-A1B2C3D4"
+        ]
+      },
+      "ReservationStatus": {
+        "type": "string",
+        "enum": [
+          "confirmed",
+          "canceled",
+          "checked-in",
+          "needs-attention",
+          "no-show"
+        ]
+      },
+      "ReservationCreate": {
+        "type": "object",
+        "required": [
+          "name",
+          "phone",
+          "date",
+          "time",
+          "guests"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 9,
+            "maxLength": 24
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          "guests": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "ReservationCredentials": {
+        "type": "object",
+        "required": [
+          "code",
+          "phone"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ReservationCode"
+          },
+          "phone": {
+            "type": "string"
+          }
+        }
+      },
+      "ReservationConfig": {
+        "type": "object",
+        "required": [
+          "timeZone",
+          "minDate",
+          "maxDate",
+          "timeSlots",
+          "serviceHours",
+          "maxGuests",
+          "lateMinutes",
+          "serviceMinutes",
+          "cleanupMinutes"
+        ],
+        "properties": {
+          "timeZone": {
+            "type": "string"
+          },
+          "minDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "maxDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "timeSlots": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+            }
+          },
+          "serviceHours": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "opens",
+                "closes"
+              ],
+              "properties": {
+                "opens": {
+                  "type": "string",
+                  "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+                },
+                "closes": {
+                  "type": "string",
+                  "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+                }
+              }
+            }
+          },
+          "maxGuests": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "lateMinutes": {
+            "type": "integer"
+          },
+          "serviceMinutes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cleanupMinutes": {
+            "type": "integer"
+          }
+        }
+      },
+      "Reservation": {
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "phone",
+          "date",
+          "time",
+          "guests",
+          "status",
+          "lateMinutes"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ReservationCode"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          "guests": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReservationStatus"
+          },
+          "lateMinutes": {
+            "type": "integer"
+          }
+        }
+      },
+      "ReservationResult": {
+        "type": "object",
+        "required": [
+          "reservation"
+        ],
+        "properties": {
+          "reservation": {
+            "$ref": "#/components/schemas/Reservation"
+          }
+        }
+      },
+      "ReceptionReservation": {
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "date",
+          "time",
+          "guests",
+          "status",
+          "tableCode",
+          "lateDecision"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ReservationCode"
+          },
+          "name": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          "guests": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReservationStatus"
+          },
+          "tableCode": {
+            "type": "string"
+          },
+          "lateDecision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "hold",
+              null
+            ]
+          }
+        }
+      },
+      "ReceptionReservationResult": {
+        "type": "object",
+        "required": [
+          "reservation"
+        ],
+        "properties": {
+          "reservation": {
+            "$ref": "#/components/schemas/ReceptionReservation"
+          }
+        }
+      },
+      "LateDecisionInput": {
+        "type": "object",
+        "required": [
+          "decision",
+          "reason"
+        ],
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "hold",
+              "cancel"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          }
+        }
+      },
+      "LoginInput": {
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "LoginResult": {
+        "type": "object",
+        "required": [
+          "token",
+          "expiresAt",
+          "employee"
+        ],
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "employee": {
+            "$ref": "#/components/schemas/Employee"
+          }
+        }
+      },
+      "Employee": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "receptionist",
+              "waiter",
+              "kitchen",
+              "cashier",
+              "manager",
+              "admin"
+            ]
+          }
+        }
+      },
+      "Waiter": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "Session": {
+        "type": "object",
+        "required": [
+          "id",
+          "tableCode",
+          "guests",
+          "reservationCode",
+          "status",
+          "waiter",
+          "openedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "tableCode": {
+            "type": "string"
+          },
+          "guests": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Số khách thực tế. Giá trị 0 chỉ áp dụng cho dữ liệu phiên cũ thiếu thông tin trước migration 002."
+          },
+          "reservationCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open"
+            ]
+          },
+          "waiter": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Waiter"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "openedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ReceptionOverview": {
+        "type": "object",
+        "required": [
+          "date",
+          "reservations",
+          "tables",
+          "waiters",
+          "sessions"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "reservations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceptionReservation"
+            }
+          },
+          "tables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DiningTable"
+            }
+          },
+          "waiters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Waiter"
+            }
+          },
+          "sessions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Session"
+            }
+          }
+        }
+      },
+      "DiningTable": {
+        "type": "object",
+        "required": [
+          "code",
+          "capacity",
+          "status"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "capacity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "reserved",
+              "occupied"
+            ]
+          }
+        }
+      },
+      "CheckInInput": {
+        "type": "object",
+        "required": [
+          "reservationCode",
+          "guests",
+          "waiterId"
+        ],
+        "properties": {
+          "reservationCode": {
+            "$ref": "#/components/schemas/ReservationCode"
+          },
+          "guests": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "waiterId": {
+            "type": "string"
+          },
+          "tableCode": {
+            "type": "string"
+          }
+        }
+      },
+      "WalkInInput": {
+        "type": "object",
+        "required": [
+          "guests",
+          "waiterId"
+        ],
+        "properties": {
+          "tableCode": {
+            "type": "string"
+          },
+          "guests": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "waiterId": {
+            "type": "string"
+          }
+        }
+      },
+      "AssignmentInput": {
+        "type": "object",
+        "required": [
+          "waiterId"
+        ],
+        "properties": {
+          "waiterId": {
+            "type": "string"
+          }
+        }
+      },
+      "SessionResult": {
+        "type": "object",
+        "required": [
+          "session"
+        ],
+        "properties": {
+          "session": {
+            "$ref": "#/components/schemas/Session"
+          }
+        }
+      },
+      "SessionsResult": {
+        "type": "object",
+        "required": [
+          "sessions"
+        ],
+        "properties": {
+          "sessions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Session"
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "Error500": {
+        "description": "Không xử lý được yêu cầu.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "Tài khoản không có quyền hoặc nguồn Web không được cho phép.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error400": {
+        "description": "Dữ liệu hoặc định danh đầu vào không hợp lệ.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "Trạng thái nghiệp vụ xung đột, không còn bàn phù hợp hoặc khóa thử lại đã dùng cho lệnh khác.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error413": {
+        "description": "Body JSON vượt giới hạn.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error415": {
+        "description": "Yêu cầu phải có Content-Type application/json.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "Không tìm thấy đối tượng thuộc phạm vi truy cập.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "Thông tin đăng nhập hoặc token không hợp lệ.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+14/12/2026 · Android API 36 · MySQL 9.2.0 · B03
+Đã lược các yêu cầu GET lặp lại khi tự làm mới danh sách và chi tiết bàn.
+
+Android QA ready B03 guests 4
+GET /api/v1/reservations/config 200
+GET /api/v1/reservations/config 200
+MySQL {"totals":{"bookings":0,"batches":0,"tickets":0,"portions":0},"bookings":[],"orders":[]}
+GET /api/v1/reservations/config 200
+GET /api/v1/reservations/config 200
+POST /api/v1/reservations 201
+Disconnected after commit /api/v1/reservations
+MySQL {"totals":{"bookings":1,"batches":0,"tickets":0,"portions":0},"bookings":[{"code":"SM-QWR1P1DG","date":"2026-12-14","time":"18:30","guests":4,"status":"confirmed"}],"orders":[]}
+GET /api/v1/reservations/config 200
+POST /api/v1/reservations 200
+MySQL {"totals":{"bookings":1,"batches":0,"tickets":0,"portions":0},"bookings":[{"code":"SM-QWR1P1DG","date":"2026-12-14","time":"18:30","guests":4,"status":"confirmed"}],"orders":[]}
+POST /api/v1/auth/login 200
+MySQL {"totals":{"bookings":1,"batches":0,"tickets":0,"portions":0},"bookings":[{"code":"SM-QWR1P1DG","date":"2026-12-14","time":"18:30","guests":4,"status":"confirmed"}],"orders":[]}
+GET /api/v1/auth/session 200
+POST /api/v1/waiter/sessions/1/order-batches 201
+Disconnected after commit /api/v1/waiter/sessions/1/order-batches
+POST /api/v1/waiter/sessions/1/order-batches 200
+MySQL {"totals":{"bookings":1,"batches":1,"tickets":2,"portions":2},"bookings":[{"code":"SM-QWR1P1DG","date":"2026-12-14","time":"18:30","guests":4,"status":"confirmed"}],"orders":[{"batch":1,"name":"Bulgogi","note":"It ngot","amount":189000,"station":"HOT"},{"batch":1,"name":"Kimchi jjigae","note":"It cay","amount":139000,"station":"NOODLE"}]}

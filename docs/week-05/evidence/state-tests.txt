@@ -1,0 +1,37 @@
+
+> dineflow-sanmi@0.1.0 test:state
+> node --experimental-strip-types --test docs/week-05/test/state.test.mjs
+
+(node:17992) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<repo>/apps/shared/session.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <repo>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17992) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<repo>/apps/customer-mobile/bookingState.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <repo>\apps\customer-mobile\package.json.
+(node:17992) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<repo>/apps/waiter-mobile/draftStore.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <repo>\apps\waiter-mobile\package.json.
+✔ C01 FR-RES-002 reject bad phone placement and lengths, allow domestic and international notation (1.7924ms)
+✔ C02 FR-RES-002 reject invalid fields and a slot that elapsed on the review screen (3.2428ms)
+✔ C03 unfinished guest form expires after 24 hours, uncertain booking still uses its original key (1.1369ms)
+✔ C04 guest form skips damaged values and a slow edit cannot resurrect a cleared form (28.3682ms)
+✔ C05 FR-ORD-002 persist portions and independent notes without credentials, contact, image or menu descriptions (0.9083ms)
+✔ C06 FR-ORD-007 changes and deletion are isolated by dining session, even if a table number is reused (0.2897ms)
+✔ C07 ERR-05 persist a pending request but never trust a previous 404 across restarts (0.2318ms)
+✔ C08 AC-SRS-012 60 portions and 240 Vietnamese characters per note survive a disk round trip (0.5654ms)
+✔ C09 invalid draft records are quarantined without silently posting or overwriting (1.5612ms)
+✔ C10 FR-ORD-001 drafts are partitioned by API and waiter (0.8531ms)
+✔ C11 delayed write, quota failure, retry and stale editor do not replace a newer draft (26.7731ms)
+✔ C12 session recovery checks server role, never restores a password or trusts a cached identity (2.7347ms)
+✔ C13 NFR-REL-002 offline start keeps identity hidden, retry revalidates, 401 and logout clear local access (5.0958ms)
+✔ C14 expired credentials fail closed, stale login result cannot undo logout (23.9902ms)
+✔ C15 FR-ADM-003 client verifies length, reuse and matching confirmation (0.6114ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 337.5949

@@ -23,6 +23,8 @@
   const cancelError = find("[data-lookup-cancel-error]");
   const cancelActions = find("[data-lookup-cancel-actions]");
   const cancel = find("[data-lookup-cancel]");
+  const refresh = find("[data-lookup-refresh]");
+  const rebook = find("[data-lookup-rebook]");
   const confirmation = find("[data-lookup-confirm]");
   const confirmTitle = find("[data-lookup-confirm-title]");
   const cancelConfirm = find("[data-lookup-cancel-confirm]");
@@ -34,7 +36,7 @@
       title: "Chi tiết đặt bàn",
       label: "Đã xác nhận",
       tone: "success",
-      note: store.api ? "Lượt đặt bàn đã được ghi nhận trong DineFlow cục bộ." : "Vui lòng đến nhà hàng vào giờ đã đặt.",
+      note: "Vui lòng đến nhà hàng vào giờ đã đặt.",
     },
     canceled: {
       title: "Đặt bàn đã hủy",
@@ -46,13 +48,13 @@
       title: "Chi tiết đặt bàn",
       label: "Đã nhận bàn",
       tone: "success",
-      note: store.api ? "DineFlow đã ghi nhận lượt đặt này nhận bàn." : "Bàn đã được nhận. Nếu cần hỗ trợ, vui lòng trao đổi với nhân viên tại nhà hàng.",
+      note: "Bàn đã được nhận. Nếu cần hỗ trợ, vui lòng trao đổi với nhân viên tại nhà hàng.",
     },
     "needs-attention": {
       title: "Chi tiết đặt bàn",
       label: "Cần kiểm tra chỗ",
       tone: "warning",
-      note: "Lượt đặt đã qua thời gian giữ bàn theo cấu hình DineFlow.",
+      note: "Đã quá thời gian giữ bàn. Vui lòng liên hệ lễ tân để kiểm tra chỗ.",
     },
     "no-show": {
       title: "Chi tiết đặt bàn",
@@ -80,7 +82,7 @@
 
   function setPending(value) {
     operation = value;
-    for (const button of [submit, fill, cancel, keep, cancelConfirm]) button.disabled = value !== null;
+    for (const button of [submit, fill, cancel, keep, cancelConfirm, refresh]) button.disabled = value !== null;
     code.readOnly = phone.readOnly = value !== null;
     lookupPending.hidden = value !== "lookup";
     cancelPending.hidden = value !== "cancel";
@@ -105,7 +107,7 @@
     setError(feedback, "Không tìm thấy đặt bàn phù hợp. Kiểm tra mã đặt bàn và số điện thoại rồi thử lại.");
   }
 
-  function showResult(record, returnToCancel = false) {
+  function showResult(record, returnToCancel = false, focus = true) {
     current = record;
     const state = states[record.status];
     const badge = find("[data-lookup-status]");
@@ -122,26 +124,55 @@
     time.dateTime = record.time;
     time.textContent = record.time;
     find("[data-reservation-guests]").textContent = record.guests + " khách";
-    find("[data-lookup-result-note]").textContent = state.note;
+    find("[data-lookup-result-note]").textContent = store.api && record.status === "confirmed"
+      ? `SANMI giữ bàn thêm ${record.lateMinutes} phút sau giờ hẹn. Nếu đến muộn hơn, vui lòng liên hệ lễ tân.`
+      : state.note;
+    refresh.hidden = !store.api;
+    rebook.hidden = record.status !== "canceled";
     cancelActions.hidden = !canCancel(record);
     setError(cancelError, "");
     showSection(result);
-    (returnToCancel && !cancelActions.hidden ? cancel : resultTitle).focus();
+    if (focus) (returnToCancel && !cancelActions.hidden ? cancel : resultTitle).focus();
   }
+
+  async function refreshDetail() {
+    if (operation || !credentials || !current || !store.api || !confirmation.hidden) return;
+    setPending("lookup");
+    try {
+      showResult(await store.lookup(credentials), false, false);
+    } catch (error) {
+      if (error.status === 404) showNoMatch();
+      else {
+        cancelActions.hidden = true;
+        setError(cancelError, "Đang hiển thị dữ liệu lần trước. Chọn Làm mới để kiểm tra lại.");
+      }
+    } finally {
+      setPending(null);
+    }
+  }
+
+  refresh.addEventListener("click", refreshDetail);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) void refreshDetail();
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) void refreshDetail();
+  });
 
   async function lookupSubmitted(event) {
     event.preventDefault();
     if (operation) return;
     clearResult();
-    const submittedCode = code.value.trim();
+    const submittedCode = code.value.trim().toUpperCase();
+    const wrongCode = !/^SM-[A-Z0-9]{4,20}$/.test(submittedCode);
     const submittedPhone = phone.value.trim();
     const digits = submittedPhone.replace(/[^0-9]/g, "");
-    const wrongPhone = !/^[+(). 0-9-]+$/.test(submittedPhone) || digits.length < 9 || digits.length > 15;
+    const wrongPhone = !/^\+?[(). 0-9-]+$/.test(submittedPhone) || digits.length < 9 || digits.length > 15;
 
-    fieldError(code, submittedCode ? "" : "Nhập mã đặt bàn.");
+    fieldError(code, !submittedCode ? "Nhập mã đặt bàn." : wrongCode ? "Kiểm tra mã đặt bàn dạng SM-…" : "");
     fieldError(phone, !submittedPhone ? "Nhập số điện thoại." : wrongPhone ? "Kiểm tra định dạng số điện thoại." : "");
-    if (!submittedCode || wrongPhone) {
-      (!submittedCode ? code : phone).focus();
+    if (wrongCode || wrongPhone) {
+      (wrongCode ? code : phone).focus();
       return;
     }
 
@@ -218,15 +249,15 @@
     setError(confirmError, "");
     setPending("cancel");
     try {
-      let updated;
-      try {
-        updated = await store.cancel(credentials);
-      } catch (error) {
-        if (error.code !== "CANCEL_NOT_ALLOWED") throw error;
+      // Look up the committed state even if the cancellation reply never reached the browser.
+      if (store.api) {
+        await store.cancel(credentials).catch(() => undefined);
+        await refreshAfterCancel();
+      } else {
+        const updated = await store.cancel(credentials);
+        if (updated?.status === "canceled") showResult(updated);
+        else await refreshAfterCancel();
       }
-      if (updated?.status === "canceled") showResult(updated);
-      else if (updated) throw new Error("Invalid cancellation");
-      else await refreshAfterCancel();
     } catch (error) {
       if (error.status === 404) showNoMatch();
       else {
@@ -243,7 +274,8 @@
   if (prefilled) code.value = prefilled.trim().slice(0, code.maxLength);
   form.hidden = false;
   if (store.api) {
-    find("[data-lookup-mode]").textContent = "Xem và hủy lượt đặt bàn đã ghi nhận trên hệ thống DineFlow cục bộ.";
+    find("[data-lookup-mode]").textContent = "Tra cứu lượt đặt từ Web hoặc ứng dụng SANMI";
+    find("[data-lookup-sample] .eyebrow").textContent = "Hướng dẫn";
     find("#lookup-sample-title").textContent = "Thông tin cần để tra cứu";
     find("[data-lookup-sample-note]").textContent = "Dùng mã bạn nhận được sau khi đặt bàn và số điện thoại đã dùng khi đặt.";
     find("[data-lookup-fixture]").remove();

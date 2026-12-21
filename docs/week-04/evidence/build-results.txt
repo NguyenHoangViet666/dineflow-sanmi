@@ -1,0 +1,84 @@
+
+> @sanmi/customer-mobile@1.0.0 typecheck
+> tsc --noEmit
+
+Exit code 0
+
+> @sanmi/waiter-mobile@1.0.0 typecheck
+> tsc --noEmit
+
+Exit code 0
+
+> @sanmi/staff-web@0.0.0 lint
+> oxlint
+
+Exit code 0
+
+> @sanmi/staff-web@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 23 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.54 kB │ gzip:  0.36 kB
+dist/assets/index-CHBgM64n.css   15.31 kB │ gzip:  4.00 kB
+dist/assets/index-e3sDqZ89.js   262.50 kB │ gzip: 80.02 kB
+
+✓ built in 381ms
+Exit code 0
+
+customer-android
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Android Bundled 5224ms apps\customer-mobile\index.ts (623 modules)
+
+› Assets (2):
+..\customer-web\public\home\assets\hero-table-mobile.webp (45KB)
+..\customer-web\public\home\assets\sanmi-mark.png (12KB)
+
+› android bundles (1):
+_expo/static/js/android/index-da96ebc5366a94efaf506063b27846c7.hbc (1.6MB)
+
+› Files (1):
+metadata.json (278B)
+
+Exported: customer-export-android
+
+waiter-android
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Android Bundled 21576ms apps\waiter-mobile\index.ts (617 modules)
+
+› Assets (1):
+..\customer-web\public\home\assets\sanmi-mark.png (12KB)
+
+› android bundles (1):
+_expo/static/js/android/index-8b6a008a11d86257251732cf9aaa483f.hbc (1.6MB)
+
+› Files (1):
+metadata.json (213B)
+
+Exported: waiter-export-android
+
+customer-web
+Expo Autolinking module resolution enabled
+Starting Metro Bundler
+
+Web Bundled 1024ms apps\customer-mobile\index.ts (255 modules)
+
+› Assets (2):
+..\customer-web\public\home\assets\hero-table-mobile.9ff4ee63c489ac8578ffcfd5690e8fe7.webp (45KB)
+..\customer-web\public\home\assets\sanmi-mark.1f7ae2ff13174de4e143542fa69c475b.png (12KB)
+
+› web bundles (1):
+_expo/static/js/web/index-8af9d0895304f56177ea9e8d01001889.js (531KB)
+
+› Files (2):
+index.html (1.2KB)
+metadata.json (49B)
+
+Exported: customer-export-web

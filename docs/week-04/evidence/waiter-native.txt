@@ -1,0 +1,22 @@
+{
+  id: 1,
+  tableCode: 'B03',
+  guests: 4,
+  reservationCode: 'SM-J57KX0AW',
+  status: 'open',
+  version: 1,
+  waiter: { id: 'demo-waiter', name: 'Bồi bàn An' },
+  openedAt: '2026-12-13T03:38:40.611Z'
+}
+HOT 1 Bulgogi  ready 189000
+NOODLE 2 Ramen  ready 179000
+BAR 3 Trà xanh nóng  ready 49000
+{
+  id: 1,
+  billId: 1,
+  amountVnd: 417000,
+  changeVnd: 583000,
+  method: 'cash'
+}
+B03 cleaning
+B03 available, no active session
