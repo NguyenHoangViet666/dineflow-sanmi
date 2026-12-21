@@ -209,22 +209,36 @@ function Reception({ token, onExpired }: { token: string; onExpired: () => void 
   useEffect(() => {
     const controller = new AbortController();
     const params = date ? `?date=${encodeURIComponent(date)}` : '';
-    void request<Overview>(`/reception/overview${params}`, { token, signal: controller.signal })
-      .then(next => {
-        if (controller.signal.aborted) return;
-        setOverview(next);
-        setLoadError('');
-      })
-      .catch(error => {
-        if (controller.signal.aborted) return;
-        if (statusFrom(error) === 401) onExpired();
-        else setLoadError(messageFrom(error));
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-    return () => controller.abort();
-  }, [date, revision, token, onExpired]);
+    let timer: number | undefined;
+    function update() {
+      if (document.hidden) {
+        timer = window.setTimeout(update, 1200);
+        return;
+      }
+      void request<Overview>(`/reception/overview${params}`, { token, signal: controller.signal })
+        .then(next => {
+          if (controller.signal.aborted) return;
+          setOverview(next);
+          setLoadError('');
+        })
+        .catch(error => {
+          if (controller.signal.aborted) return;
+          if (statusFrom(error) === 401) onExpired();
+          else setLoadError(messageFrom(error));
+        })
+        .finally(() => {
+          if (!controller.signal.aborted) {
+            setLoading(false);
+            timer = window.setTimeout(update, 1200);
+          }
+        });
+    }
+    if (!saving) update();
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [date, revision, token, onExpired, saving]);
 
   function refresh() {
     setLoading(true);

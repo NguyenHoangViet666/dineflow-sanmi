@@ -21,6 +21,8 @@ Week 5 adds guest form recovery, employee session checks and password changes, a
 
 Week 6 validates cross-channel reservations through check-in, two order batches, KDS, payment and cleaning in one MySQL schema. See docs/week-06 and npm run test:week6.
 
+Week 7 adds a role-scoped waiter snapshot, per-station ticket events and foreground refresh. See docs/week-07 and npm run test:week7.
+
 ## Development rules
 - Preserve BRD/SRS identifiers when creating work items or tests.
 - Apply MySQL migrations and keep database credentials in environment variables.

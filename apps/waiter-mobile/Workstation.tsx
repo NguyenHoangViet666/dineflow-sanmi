@@ -8,7 +8,11 @@ import { OrderEditor } from './OrderEditor';
 import { SessionDetails, statuses } from './SessionDetails';
 
 const emptyDraft: Draft = { portions: [] };
-const refreshInterval = 10_000;
+type KitchenEvent = {
+  eventId: number; entityId: number; sessionId: number; name: string; tableCode: string;
+  type: 'OrderItemReady' | 'OrderItemPreparing' | 'OrderItemNeedsResolution';
+};
+type Live = { sessions: Session[]; events: KitchenEvent[] };
 
 type Snapshot<T> = { path: string | null; data?: T; error?: string; loading: boolean };
 
@@ -27,6 +31,7 @@ function useSnapshot<T>(path: string | null, token: string, revision: number, on
     const { signal } = controller;
     let timer: ReturnType<typeof setTimeout>;
     async function load(endpoint: string) {
+      if (AppState.currentState === 'background') return;
       try {
         const data = await request<T>(endpoint, { token, signal });
         if (!signal.aborted) {
@@ -43,7 +48,7 @@ function useSnapshot<T>(path: string | null, token: string, revision: number, on
         if (status === 403 || status === 404) recent.current.delete(endpoint);
         set({ path: endpoint, error: getMessage(error), loading: false, data: recent.current.get(endpoint) });
       }
-      if (!signal.aborted) timer = setTimeout(() => void load(endpoint), refreshInterval);
+      if (!signal.aborted) timer = setTimeout(() => void load(endpoint), endpoint === '/waiter/menu' ? 10_000 : 1200);
     }
     set(old => old.path === path ? { ...old, loading: true } : { path, loading: true });
     void load(path);
@@ -66,7 +71,8 @@ export function Workstation({ auth, onExpired, logout }: { auth: Auth; onExpired
   const refresh = useCallback(() => setRevision(value => value + 1), []);
   const { width } = useWindowDimensions();
   const wide = width >= 820;
-  const list = useSnapshot<{ sessions: Session[] }>('/waiter/sessions', auth.token, revision, onExpired);
+  const list = useSnapshot<Live>('/waiter/live', auth.token, revision, onExpired);
+  const alerts = list.error ? [] : list.data?.events.filter(e => e.type !== 'OrderItemPreparing') ?? [];
   const detail = useSnapshot<{ session: Service }>(
     selectedId === null ? null : '/waiter/sessions/' + selectedId, auth.token, revision, onExpired,
   );
@@ -83,7 +89,11 @@ export function Workstation({ auth, onExpired, logout }: { auth: Auth; onExpired
     const subscription = AppState.addEventListener('change', state => {
       if (state === 'active') refresh();
     });
-    return () => subscription.remove();
+    if (Platform.OS === 'web') window.addEventListener('online', refresh);
+    return () => {
+      subscription.remove();
+      if (Platform.OS === 'web') window.removeEventListener('online', refresh);
+    };
   }, [refresh]);
 
   function leave() {
@@ -147,6 +157,11 @@ export function Workstation({ auth, onExpired, logout }: { auth: Auth; onExpired
         </View>
       </View>
       {offline && <Message>{errors[0] + ' Chọn Làm mới để cập nhật.'}</Message>}
+      {alerts.length > 0 && <ScrollView style={{ maxHeight: 100 }} accessibilityLabel="Thông báo từ bếp">
+        {alerts.map(event => <Message key={event.eventId} positive={event.type === 'OrderItemReady'}>
+          {`Bàn ${event.tableCode} · Suất #${event.entityId} · ${event.name} · ${event.type === 'OrderItemReady' ? 'Sẵn sàng phục vụ' : 'Bếp cần hỗ trợ'}`}
+        </Message>)}
+      </ScrollView>}
       {!!notice && <Message positive>{notice}</Message>}
       {drafts.state === 'failed' && <View style={[ui.row, { paddingHorizontal: 12 }]}>
         <View style={ui.flex}><Message>Chưa lưu được trên thiết bị. Giữ ứng dụng mở và thử lưu lại trước khi gửi.</Message></View>

@@ -121,3 +121,7 @@ Công cụ mở nguồn ở chế độ chỉ đọc và ghi vào database đíc
 ## Tuần 6 · Tích hợp API
 
 [Luồng đặt bàn đến thanh toán và dọn bàn](docs/week-06/README.md) · [Ảnh và nhật ký](docs/week-06/evidence). Chạy `npm run test:week6` với MySQL QA riêng.
+
+## Tuần 7 · Đồng bộ bếp và máy bồi bàn
+
+[API, kiểm thử và minh chứng thiết bị](docs/week-07/README.md). Chạy `npm run test:week7` trên MySQL QA để kiểm tra các luồng tuần trước và đồng bộ theo trạm.

@@ -15,8 +15,9 @@ if (!/^sanmi_test[a-z0-9_]{0,27}$/.test(db.database)) throw Error('Cần tiền 
 createRequire(import.meta.url).resolve('playwright-core');
 
 const root = process.cwd();
-const week6 = process.argv.includes('--week6');
-const dir = mkdtempSync(join(tmpdir(), week6 ? 'sanmi-week6-' : 'sanmi-week5-'));
+const week7 = process.argv.includes('--week7');
+const week6 = week7 || process.argv.includes('--week6');
+const dir = mkdtempSync(join(tmpdir(), week7 ? 'sanmi-week7-' : week6 ? 'sanmi-week6-' : 'sanmi-week5-'));
 const evidence = join(dir,'evidence');
 mkdirSync(evidence);
 console.log('QA ' + dir);
@@ -84,5 +85,6 @@ const cases = [
   ['tablet-state',['docs/week-05/test/browser.mjs','tablet'],10],
 ];
 if (week6) cases.push(['integration',['docs/week-06/flow.mjs'],7]);
+if (week7) cases.push(['live',['docs/week-07/live.mjs'],5]);
 for (const [label,args,expected] of cases) run(label,args,{log:label,expected});
 console.log('PASS ' + cases.reduce((n,[,,count])=>n+count,0) + ' nhóm trình duyệt. Minh chứng tại ' + evidence);

@@ -64,14 +64,16 @@ export function useDesk<T>({ token, onExpired }: Access, read: Reader<T>) {
     function update() {
       if (!document.hidden) void refresh(true);
     }
-    const timer = window.setInterval(update, 12000);
+    const timer = window.setInterval(update, 1200);
     document.addEventListener('visibilitychange', update);
+    window.addEventListener('online', update);
     return () => {
       mounted.current = false;
       window.clearTimeout(kickoff);
       current.current?.abort();
       clearInterval(timer);
       document.removeEventListener('visibilitychange', update);
+      window.removeEventListener('online', update);
     };
   }, [refresh]);
 

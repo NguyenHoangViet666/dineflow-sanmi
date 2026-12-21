@@ -367,3 +367,59 @@ test('W5-08 FR-ORD-010 reject invalid draft versions and deny a former waiter af
   await api('waiter', order, payload, 404, 'lost-assignment');
   assert.equal((await api('waiter2','/waiter/sessions/1')).session.batches.length,0);
 });
+
+test('W7-01 FR-CORE-002 EX-24 independent stations and repeatable ready events', async t => {
+  const { api, start, dish, cook, serveItem } = await setup(t);
+  await start();
+  const body = { expectedSessionVersion: 1, items: [dish('bulgogi'),dish('ramen')] };
+  const { batch } = await api('waiter',order,body,201,'week7');
+  const hot = () => api('kitchen2','/kitchen/stations/HOT/tickets');
+  const live = async () => (await api('waiter','/waiter/live')).events;
+  assert.deepEqual(await live(), []);
+  const ticket = (await hot()).events[0];
+  assert.equal(ticket.entityId,batch.id);
+  assert.equal(ticket.stationCode,'HOT');
+  await api('waiter',order,body,200,'week7');
+  assert.deepEqual((await hot()).events,[ticket]);
+  await api('kitchen2','/kitchen/stations/NOODLE/tickets',undefined,403);
+  const first = await cook(batch.items[0],'preparing');
+  await cook(batch.items[1],'preparing');
+  const done = await cook(first,'ready');
+  const snapshot = await live();
+  assert.deepEqual(snapshot.map(e => e.type),['OrderItemReady','OrderItemPreparing']);
+  assert.equal(snapshot[0].entityId,done.id);
+  assert.equal(snapshot[0].version,done.version);
+  assert.ok(Date.parse(snapshot[0].occurredAt));
+  assert.deepEqual(await live(),snapshot);
+  await serveItem(done);
+  assert.deepEqual(await live(),snapshot.slice(1));
+  assert.deepEqual((await hot()).events,[]);
+});
+
+test('W7-02 R-34 waiter permissions follow assignment, including unresolved issues', async t => {
+  const { api, open, cook, patch } = await setup(t);
+  await cook(await open(),'issue',200,'Hết nguyên liệu');
+  const live = user => api(user,'/waiter/live');
+  const before = await live('waiter');
+  assert.equal(before.events[0].type,'OrderItemNeedsResolution');
+  assert.deepEqual(await live('waiter2'),{sessions:[],events:[]});
+  await api('cashier','/waiter/live',undefined,403);
+  await api(null,'/waiter/live',undefined,401);
+  await patch('receptionist','/reception/sessions/1/assignment',{waiterId:'demo-waiter-2'});
+  assert.deepEqual(await live('waiter'),{sessions:[],events:[]});
+  assert.deepEqual((await live('waiter2')).events,before.events);
+});
+
+test('W7-03 R-34 no dirty reads during an uncommitted serve, rollback keeps the alert', async t => {
+  const { api, open, cook, database } = await setup(t);
+  const done = await cook(await cook(await open(),'preparing'),'ready');
+  const read = async () => (await api('waiter','/waiter/live')).events;
+  const events = await read();
+  assert.equal(events.length,1);
+  await assert.rejects(database.transaction(async tx => {
+    await tx.run("UPDATE order_items SET state='served' WHERE id=?",[done.id]);
+    assert.deepEqual(await read(),events);
+    throw Error('intentional rollback');
+  }), /intentional rollback/);
+  assert.deepEqual(await read(),events);
+});

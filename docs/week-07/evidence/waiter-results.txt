@@ -1,0 +1,9 @@
+Chromium 159.0.8154.110 · Expo Web 1280×900, 390×844 · QA API 127.0.0.1:5002
+PASS AC-SRS-012 | offline draft editable, no KDS batch on reconnect
+PASS FR-ORD-001–004, 007 | role guard, 44 products, search, filters, unavailable, remove, allergy, session draft
+PASS AC-SRS-006/008 | 5 portions to 3 stations, lost post-commit response, GET recovered exactly 1 batch
+PASS ERR-04 | disabled HOT rejected next batch, retained editable draft and previous tickets
+PASS ERR-05, AC-SRS-008 | aborted before commit, GET 404, same key and body retry created one more batch
+PASS AC-SRS-005/007/010 | two batches, direct and approved cancellations, billing lock, four served, one bill VND 586000
+PASS AC-SRS-017 | responsive 390px, paid session awaiting clean-up, released after confirmation
+PASS 7/7 groups, no uncaught browser errors

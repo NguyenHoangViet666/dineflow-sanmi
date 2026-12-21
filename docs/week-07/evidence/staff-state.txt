@@ -1,0 +1,9 @@
+DineFlow • staff • Chromium 159.0.8154.110 • 1366 × 900
+PASS S01 AC-SRS-013 Tài khoản bồi bàn không được giữ phiên trên Web nhân viên.
+PASS S02 FR-ADM-003 Đổi mật khẩu bắt buộc, chặn xác nhận lệch, lưu một sự kiện và yêu cầu đăng nhập lại.
+PASS S03 NFR-SEC-003 F5 phục hồi phiên lễ tân qua máy chủ, không lưu mật khẩu.
+PASS S04 NFR-REL-002 Mất mạng khi mở lại không lộ bảng điều hành, thử lại phục hồi quyền.
+PASS S05 FR-ADM-002 Phiên hết hạn khi đang làm việc đưa về đăng nhập, F5 không vào lại.
+PASS S06 Đăng xuất thu ngân xóa phiên của thẻ trình duyệt và thu hồi quyền ở MySQL.
+PASS S07 FR-ADM-004 Sau năm lần nhập sai, Web hiển thị khóa tạm 15 phút.
+Đạt 7/7 nhóm, không có lỗi JavaScript chưa xử lý.

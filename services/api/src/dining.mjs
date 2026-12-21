@@ -292,6 +292,29 @@ export function createDiningRoutes(db, catalog, clock = () => new Date()) {
     ctx.current = await session(ctx.tx, Number(id), ctx.actor);
     return fn(ctx, ...args);
   };
+  // FR-CORE-002. The assignment and actionable events share one committed snapshot.
+  route('waiter', 'GET', 'live', read(async ({ tx, actor }) => {
+    const sessions = await tx.all(selectSessions +
+      ' WHERE s.waiter_id=? AND s.released_at_ms IS NULL ORDER BY s.starts_at_ms,s.id', [actor.id]);
+    const events = sessions.length ? await tx.all(`
+      SELECT a.id AS eventId, a.occurred_at_ms AS occurred, i.id AS entityId, i.version,
+             i.name, i.state, s.id AS sessionId, s.table_code AS tableCode, t.station_code AS stationCode
+      FROM dining_sessions s
+      JOIN order_batches b ON b.session_id=s.id
+      JOIN kitchen_tickets t ON t.batch_id=b.id
+      JOIN order_items i ON i.ticket_id=t.id
+      JOIN staff_actions a ON a.session_id=s.id AND a.action='kitchen'
+        AND a.details_json->>'$.itemId'=CAST(i.id AS CHAR)
+        AND a.details_json->>'$.state'=i.state
+      LEFT JOIN cancellation_requests c ON c.pending_item=i.id
+      WHERE s.waiter_id=? AND s.released_at_ms IS NULL AND c.id IS NULL
+        AND i.state IN ('ready','preparing','issue')
+      ORDER BY a.id DESC`, [actor.id]) : [];
+    const types = { ready: 'OrderItemReady', preparing: 'OrderItemPreparing', issue: 'OrderItemNeedsResolution' };
+    return { sessions: sessions.map(sessionView), events: events.map(({ occurred, state, ...event }) => ({
+      ...event, type: types[state], occurredAt: new Date(occurred).toISOString(),
+    })) };
+  }));
   const sid = 'sessions/([1-9][0-9]{0,14})';
   const number = '([1-9][0-9]{0,14})';
   const code = '([A-Z]{1,16})';
@@ -314,7 +337,11 @@ export function createDiningRoutes(db, catalog, clock = () => new Date()) {
     if (!(await stations(tx, actor.id)).some(s => s.code === station)) throw forbidden();
     const rows = await tx.all(itemQuery + ` WHERE t.station_code=? AND s.released_at_ms IS NULL
       ORDER BY b.id,i.id`, [station]);
-    return { tickets: group(rows, true).filter(t => !t.items.every(final)) };
+    const tickets = group(rows, true).filter(t => !t.items.every(final));
+    return { tickets, events: tickets.map(ticket => ({
+      eventId: 'ticket-' + ticket.id, type: 'OrderBatchSubmitted', entityId: ticket.batchId,
+      version: 1, stationCode: station, occurredAt: ticket.createdAt,
+    })) };
   }));
   route('kitchen', 'PATCH', 'stations/' + code + '/items/' + number,
     (ctx, stationCode, id) => updateItem(ctx, { stationCode, id: Number(id), action: 'kitchen' }));

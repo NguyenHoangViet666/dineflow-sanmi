@@ -1,0 +1,8 @@
+DiningSessionOpened · 168 ms
+PASS W7-04 · B03 tự xuất hiện trên máy bồi bàn
+OrderBatchSubmitted · 859 ms
+PASS W7-05 · KDS HOT tự nhận đúng một suất, không lộ NOODLE
+OrderItemReady · 106 ms
+PASS W7-06 · một thông báo sau nhiều lần đọc, Ramen đang chế biến
+PASS W7-07 · khôi phục đúng hai suất khi có mạng, phục vụ xong chỉ còn Ramen
+PASS W7-08 NFR-CAP-001 · 20 phiên đồng thời · P95 90 ms · max 91 ms
